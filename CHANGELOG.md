@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.0 — 2026-12-12
+
+- Redesigned Aurora Glass, Abyssal Bloom and Neon Circuit under their existing install names.
+- Added Ink Passage, Olive Grove, Silk Peony, Lunar Orbit, Trail Atlas, Indigo Tide and Lantern Lane.
+- Added local, light- and dark-specific illustrations that scroll with the note. Use the `nk-plain` CSS class to hide them.
+- Replaced floating overlays and workspace geometry overrides with native panes. Improved narrow tables, focus visibility and text contrast.
+- Added twenty desktop previews and expanded build checks to cover four text colors against five surfaces per scheme.
+
 ## 1.1.0 — 2026-10-20
 
 - Initial public release of Aurora Glass, Abyssal Bloom, and Neon Circuit.

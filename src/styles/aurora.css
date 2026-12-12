@@ -1,0 +1,27 @@
+body.theme-light, body.theme-dark {
+  --tag-radius: 2em;
+  --nk-sheen: linear-gradient(112deg, var(--nk-tint), var(--nk-bg) 48%, var(--nk-wash));
+}
+.workspace-leaf-content[data-type="markdown"] .view-content {
+  background-image: var(--nk-sheen);
+  background-size: 150% 100%;
+}
+.mod-sidedock .nav-file-title.is-active {
+  background-image: linear-gradient(105deg, var(--nk-hover), var(--nk-wash));
+  box-shadow: inset 0 0 0 1px var(--nk-border);
+}
+.markdown-rendered .callout[data-callout="tip"] {
+  background-image: linear-gradient(105deg, var(--nk-tint), var(--nk-wash));
+  box-shadow: inset 0 1px #ffffff20;
+}
+.markdown-rendered h2 {
+  padding-bottom: .28em;
+  border-bottom: 1px solid;
+  border-image: linear-gradient(90deg, var(--nk-accent), var(--nk-secondary) 28%, transparent) 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .workspace-leaf-content[data-type="markdown"] .view-content {
+    animation: nk-sheen 26s ease-in-out infinite alternate;
+  }
+  @keyframes nk-sheen { to { background-position: 100% 50%; } }
+}

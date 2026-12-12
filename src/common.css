@@ -1,0 +1,236 @@
+/* NK collection · local fonts and CSS only · no network requests. */
+body.theme-light, body.theme-dark {
+  --nk-faint: var(--nk-muted);
+  --nk-tint: color-mix(in srgb, var(--nk-accent) 8%, var(--nk-bg));
+  --nk-wash: color-mix(in srgb, var(--nk-secondary) 8%, var(--nk-bg));
+  --color-accent: var(--nk-accent);
+  --color-accent-1: var(--nk-accent);
+  --color-accent-2: var(--nk-secondary);
+  --background-primary: var(--nk-bg);
+  --background-primary-alt: var(--nk-side);
+  --background-secondary: var(--nk-side);
+  --background-secondary-alt: var(--nk-deep);
+  --background-modifier-border: var(--nk-border);
+  --background-modifier-border-hover: var(--nk-muted);
+  --background-modifier-border-focus: var(--nk-accent);
+  --background-modifier-form-field: var(--nk-raised);
+  --background-modifier-form-field-hover: var(--nk-hover);
+  --background-modifier-hover: var(--nk-hover);
+  --background-modifier-active-hover: var(--nk-hover);
+  --background-modifier-success: color-mix(in srgb, var(--nk-accent) 20%, transparent);
+  --text-normal: var(--nk-text);
+  --text-muted: var(--nk-muted);
+  --text-faint: var(--nk-faint);
+  --text-accent: var(--nk-accent);
+  --text-accent-hover: var(--nk-secondary);
+  --text-on-accent: var(--nk-bg);
+  --text-selection: color-mix(in srgb, var(--nk-accent) 24%, transparent);
+  --interactive-normal: var(--nk-raised);
+  --interactive-hover: var(--nk-hover);
+  --interactive-accent: var(--nk-accent);
+  --interactive-accent-hover: var(--nk-secondary);
+  --interactive-success: var(--nk-accent);
+  --link-color: var(--nk-accent);
+  --link-color-hover: var(--nk-secondary);
+  --link-external-color: var(--nk-secondary);
+  --link-external-color-hover: var(--nk-accent);
+  --link-decoration: underline;
+  --link-decoration-thickness: 1px;
+  --link-unresolved-color: var(--nk-secondary);
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-color: var(--nk-secondary);
+  --link-decoration-hover: underline;
+  --checkbox-color: var(--nk-accent);
+  --checkbox-color-hover: var(--nk-secondary);
+  --checkbox-border-color: var(--nk-muted);
+  --checklist-done-color: var(--nk-muted);
+  --checkbox-marker-color: var(--nk-bg);
+  --checkbox-radius: 4px;
+  --nav-item-color: var(--nk-muted);
+  --nav-item-background-selected: var(--nk-hover);
+  --nav-item-background-active: var(--nk-hover);
+  --nav-item-color-active: var(--nk-accent);
+  --nav-item-background-hover: color-mix(in srgb, var(--nk-hover) 65%, transparent);
+  --nav-item-color-hover: var(--nk-text);
+  --nav-item-weight-active: 600;
+  --tab-background-active: var(--nk-bg);
+  --tab-text-color: var(--nk-muted);
+  --tab-text-color-active: var(--nk-accent);
+  --tab-text-color-focused-active: var(--nk-accent);
+  --tab-text-color-focused-active-current: var(--nk-accent);
+  --tab-outline-color: var(--nk-border);
+  --titlebar-background: var(--nk-deep);
+  --titlebar-background-focused: var(--nk-deep);
+  --titlebar-text-color-focused: var(--nk-text);
+  --ribbon-background: var(--nk-deep);
+  --status-bar-background: var(--nk-deep);
+  --status-bar-border-color: var(--nk-border);
+  --status-bar-text-color: var(--nk-muted);
+  --status-bar-radius: var(--nk-inner);
+  --modal-background: var(--nk-bg);
+  --modal-border-color: var(--nk-border);
+  --modal-radius: var(--nk-radius);
+  --menu-background: var(--nk-raised);
+  --menu-radius: var(--nk-inner);
+  --prompt-background: var(--nk-bg);
+  --prompt-border-color: var(--nk-border);
+  --search-result-background: var(--nk-raised);
+  --search-result-background-hover: var(--nk-hover);
+  --icon-color: var(--nk-muted);
+  --icon-color-hover: var(--nk-accent);
+  --icon-color-active: var(--nk-accent);
+  --icon-color-focused: var(--nk-accent);
+  --scrollbar-thumb-bg: color-mix(in srgb, var(--nk-muted) 28%, transparent);
+  --scrollbar-active-thumb-bg: color-mix(in srgb, var(--nk-accent) 45%, transparent);
+  --code-background: var(--nk-code);
+  --code-normal: var(--nk-text);
+  --code-comment: var(--nk-muted);
+  --code-function: var(--nk-accent);
+  --code-keyword: var(--nk-secondary);
+  --code-string: var(--nk-accent);
+  --code-value: var(--nk-secondary);
+  --code-property: var(--nk-muted);
+  --code-radius: var(--nk-inner);
+  --tag-color: var(--nk-accent);
+  --tag-color-hover: var(--nk-secondary);
+  --tag-background: var(--nk-tint);
+  --tag-background-hover: var(--nk-wash);
+  --tag-radius: var(--nk-inner);
+  --blockquote-border-color: var(--nk-accent);
+  --blockquote-border-thickness: 3px;
+  --blockquote-background-color: color-mix(in srgb, var(--nk-hover) 45%, transparent);
+  --table-header-background: var(--nk-hover);
+  --table-header-color: var(--nk-accent);
+  --table-header-weight: 600;
+  --table-border-color: var(--nk-border);
+  --table-row-background-hover: color-mix(in srgb, var(--nk-hover) 50%, transparent);
+  --table-row-alt-background: color-mix(in srgb, var(--nk-side) 45%, transparent);
+  --hr-color: var(--nk-border);
+  --indentation-guide-color: color-mix(in srgb, var(--nk-border) 60%, transparent);
+  --indentation-guide-color-active: var(--nk-accent);
+  --graph-line: var(--nk-border);
+  --graph-node: var(--nk-accent);
+  --graph-node-tag: var(--nk-secondary);
+  --graph-node-unresolved: var(--nk-faint);
+  --graph-node-focused: var(--nk-text);
+  --canvas-background: var(--nk-deep);
+  --canvas-card-label-color: var(--nk-muted);
+  --h1-color: var(--nk-text);
+  --h2-color: var(--nk-accent);
+  --h3-color: var(--nk-secondary);
+  --h4-color: var(--nk-text);
+  --h5-color: var(--nk-muted);
+  --h6-color: var(--nk-muted);
+  --h1-size: 1.86em;
+  --heading-spacing: 1.6em;
+  --h2-size: 1.37em;
+  --h3-size: 1.18em;
+  --h1-weight: 650;
+  --h2-weight: 600;
+  --h3-weight: 600;
+  --inline-title-color: var(--nk-text);
+  --inline-title-size: 1.95em;
+  --inline-title-line-height: 1.35;
+  --inline-title-margin-bottom: .46em;
+  --inline-title-weight: 650;
+  --p-spacing: 1em;
+  --table-line-height: 1.58;
+  --table-text-size: calc(var(--font-text-size) * .94);
+  --table-header-border-color: var(--nk-border);
+  --callout-padding: 14px 18px;
+  --callout-radius: var(--nk-inner);
+  --callout-border-width: 1px;
+  --callout-border-opacity: .22;
+  --callout-blend-mode: normal;
+  --metadata-divider-width: 1px;
+  --metadata-divider-color: var(--nk-border);
+  --metadata-label-text-color: var(--nk-muted);
+  --radius-s: var(--nk-inner);
+  --radius-m: var(--nk-inner);
+  --radius-l: var(--nk-radius);
+  --input-radius: var(--nk-inner);
+  --button-radius: var(--nk-inner);
+  --font-monospace-theme: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+}
+
+/* Keep artwork in normal flow. No positioned layers above CodeMirror or tab handles. */
+@media screen and (forced-colors: none) {
+  body.show-inline-title .workspace-leaf-content[data-type="markdown"]
+  :is(.mod-header, .cm-sizer):has(> .inline-title)::before {
+    content: "";
+    display: var(--nk-cover-display, block);
+    flex-shrink: 0;
+    width: 100%;
+    max-width: 1080px;
+    aspect-ratio: 900 / 156;
+    margin: 0 auto 1.25em;
+    background: var(--nk-cover) center / cover no-repeat;
+    border-radius: var(--nk-radius);
+    pointer-events: none;
+    user-select: none;
+  }
+  .nk-plain { --nk-cover-display: none; }
+}
+.workspace-leaf-content[data-type="markdown"] .inline-title {
+  overflow-wrap: anywhere;
+  letter-spacing: var(--nk-tracking, -.015em);
+}
+.workspace-leaf-content[data-type="markdown"] .view-content {
+  background-color: var(--nk-bg);
+}
+.workspace-split.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner {
+  box-shadow: inset 0 -2px var(--nk-accent);
+}
+.mod-sidedock .nav-folder-title { color: var(--nk-text); font-weight: 600; }
+.nav-file-title.is-active { box-shadow: inset 3px 0 var(--nk-accent); }
+.markdown-rendered a.internal-link, .cm-hmd-internal-link {
+  text-underline-offset: .2em;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+}
+.markdown-rendered blockquote {
+  padding: .55em 1em;
+  border-radius: 0 var(--nk-inner) var(--nk-inner) 0;
+}
+.markdown-rendered pre { border: 1px solid var(--nk-border); }
+.markdown-rendered :not(pre) > code { color: var(--nk-secondary); }
+.markdown-rendered .callout-title { color: var(--nk-text); }
+.markdown-rendered .callout-content > p:first-child { margin-top: .42em; }
+.markdown-rendered .callout-content > :last-child { margin-bottom: 0; }
+.callout[data-callout="tip"] {
+  --callout-title-color: var(--nk-accent);
+}
+.callout[data-callout="tip"] .callout-icon { color: var(--nk-accent); }
+.markdown-rendered .callout[data-callout="tip"] {
+  background-color: var(--nk-tint);
+  border-color: var(--nk-border);
+}
+.markdown-rendered .callout[data-callout="tip"] .callout-title { color: var(--nk-accent); }
+.markdown-rendered :is(td, th) { padding: .42em .85em; }
+.markdown-rendered hr { margin: 2em 0; }
+
+@media screen and (max-width: 740px) {
+  .workspace-leaf-content[data-type="markdown"] {
+    --file-margins: 20px 18px;
+    --file-margins-x: 18px;
+    --file-margins-y: 20px;
+    --inline-title-size: 1.65em;
+    --h1-size: 1.55em;
+    --h2-size: 1.25em;
+    --callout-padding: 10px 12px;
+    --nk-radius: var(--nk-inner);
+  }
+  .markdown-rendered :is(td, th) { padding: .35em .38em; }
+}
+@media print {
+  body.theme-dark, body.theme-light {
+    --nk-bg: white;
+    --nk-side: white;
+    --nk-hover: #efefef;
+    --nk-text: black;
+    --nk-muted: #444;
+    --nk-code: #f5f5f5;
+    --nk-border: #aaa;
+    --nk-accent: #124467;
+    --nk-secondary: #553066;
+  }
+}

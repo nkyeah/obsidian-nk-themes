@@ -1,0 +1,19 @@
+body.theme-light, body.theme-dark {
+  --inline-title-size: 1.85em;
+  --h2-size: 1.23em;
+  --tag-border-width: 1px;
+  --tag-border-color: var(--nk-border);
+  --metadata-divider-width: 1px;
+  --table-header-background: var(--nk-accent);
+  --table-header-color: var(--nk-bg);
+  --checkbox-radius: 2px;
+}
+.markdown-rendered h2 {
+  padding-inline-start: .65em;
+  border-inline-start: .22em solid var(--nk-secondary);
+}
+.markdown-rendered .callout[data-callout="tip"] { border-style: dashed; border-color: var(--nk-muted); }
+.status-bar, .nav-folder-title, .metadata-property-key, .markdown-rendered th {
+  font-family: var(--font-monospace);
+}
+.nav-file-title.is-active { box-shadow: inset 3px 0 var(--nk-secondary); }

@@ -1,74 +1,152 @@
-"""Build, validate, and package NK themes using Python's standard library."""
-from pathlib import Path
+"""Build, validate and package offline Obsidian themes with Python 3.9+."""
+
 import argparse
 import json
+import re
 import sys
 import zipfile
+from pathlib import Path
+from textwrap import indent
+from urllib.parse import unquote
+from xml.etree import ElementTree
 
-ROOT=Path(__file__).absolute().parents[1]
-sys.path.insert(0,str(ROOT/'src'))
-from themes import COLLECTION, COMMON, END, KEYS, SPECIAL, VERSION
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "src"
+sys.path.insert(0, str(SRC))
+from scenes import illustration
+from themes import COLLECTION, MIN_APP, SANS, VERSION
 
-def render(spec):
-    chunks=[f'/* {spec["name"]} | {spec["title"]} | v{VERSION} | MIT License */']
-    for mode in ('dark','light'):
-        palette=dict(zip(KEYS,spec[mode]))
-        rows=[f'body.theme-{mode} {{']+[f'  --nk-{k}: {v};' for k,v in palette.items()]
-        rows += [f'  --nk-code: {palette["deep"] if mode=="dark" else palette["side"]};',
-                 f'  --nk-radius: {spec["radius"]};',f'  --nk-inner: {spec["inner"]};',f'  --nk-gap: {spec["gap"]};',
-                 f'  --font-text-theme: {spec["font"]};',
-                 '  --font-interface-theme: "Segoe UI Variable", "Segoe UI", "Microsoft YaHei", sans-serif;']
-        rows += [f'  --h{i}-font: {spec["heading"]};' for i in range(1,7)]
-        rows += [f'  --inline-title-font: {spec["heading"]};','}']
-        chunks.append('\n'.join(rows))
-    chunks += [COMMON,SPECIAL[spec['id']],END]
-    return '\n\n'.join(chunks)
+
+def css(spec):
+    blocks = [f"/* {spec.name} | {spec.title} | v{VERSION} | MIT License */"]
+    for mode in ("dark", "light"):
+        palette = spec.palette(mode)
+        props = {f"nk-{key}": value for key, value in palette.items()}
+        props["nk-code"] = "var(--nk-deep)" if mode == "dark" else "var(--nk-side)"
+        props["nk-radius"] = f"{spec.radius}px"
+        props["nk-inner"] = f"{spec.inner}px"
+        props["file-line-width"] = f"{spec.width}px"
+        props["line-height-normal"] = spec.leading
+        props["font-text-theme"] = spec.font
+        props["font-interface-theme"] = SANS
+        props["inline-title-font"] = spec.heading
+        props.update({f"h{i}-font": spec.heading for i in range(1, 7)})
+        rows = [f"  --{key}: {value};" for key, value in props.items()]
+        blocks.append(f"body.theme-{mode} {{\n" + "\n".join(rows) + "\n}")
+    blocks.append((SRC / "common.css").read_text(encoding="utf8").strip())
+    styles = (SRC / "styles" / f"{spec.id}.css").read_text(encoding="utf8").strip()
+    blocks.append("@media screen {\n" + indent(styles, "  ") + "\n}")
+    # Keep large SVG values after editable rules, outside the inherited body token set.
+    for mode in ("dark", "light"):
+        art = illustration(spec.scene, mode)
+        blocks.append(
+            f"body.theme-{mode} :is(.mod-header, .cm-sizer)::before {{\n  --nk-cover: {art};\n}}"
+        )
+    return "\n\n".join(blocks) + "\n"
+
 
 def luminance(color):
-    channels=[int(color[i:i+2],16)/255 for i in (1,3,5)]
-    linear=[v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4 for v in channels]
-    return sum(v*w for v,w in zip(linear,(.2126,.7152,.0722)))
+    channels = [int(color[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+    linear = [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in channels]
+    return sum(v * w for v, w in zip(linear, (0.2126, 0.7152, 0.0722)))
+
+
+def validate(spec):
+    for mode in ("dark", "light"):
+        colors = spec.palette(mode)
+        for surface in ("bg", "side", "raised", "hover", "deep"):
+            for ink in ("text", "muted", "accent", "secondary"):
+                a, b = sorted(luminance(colors[k]) for k in (surface, ink))
+                ratio = (b + 0.05) / (a + 0.05)
+                if ratio < 4.5:
+                    raise SystemExit(f"{spec.id} {mode} {ink} on {surface}: {ratio:.2f} < 4.5")
+
+
+def validate_stylesheet(name, stylesheet):
+    urls = re.findall(r'url\("data:image/svg\+xml,([^"]+)"\)', stylesheet)
+    if len(set(urls)) != 2 or stylesheet.count('url("data:image/svg+xml,') != 2:
+        raise SystemExit(f"{name}: expected distinct dark and light illustrations")
+    for data in urls:
+        image = ElementTree.fromstring(unquote(data))
+        if image.get("viewBox") != "0 0 900 156":
+            raise SystemExit(f"{name}: wrong illustration aspect ratio")
+    if re.search(r"@import|url\(\s*['\"]?(?:https?:)?//", stylesheet, re.IGNORECASE):
+        raise SystemExit(f"{name}: unexpected network dependency")
+
+
+def files(spec):
+    manifest = {
+        "name": spec.name,
+        "version": VERSION,
+        "minAppVersion": MIN_APP,
+        "author": "nkyeah",
+        "authorUrl": "https://github.com/nkyeah",
+    }
+    versions = {VERSION: MIN_APP}
+    if spec.id in ("aurora", "ocean", "cyber"):
+        versions = {"1.1.0": "1.10.6", **versions}
+    stylesheet = css(spec)
+    validate_stylesheet(spec.name, stylesheet)
+    return {
+        "theme.css": stylesheet,
+        "manifest.json": json.dumps(manifest, indent=2) + "\n",
+        "versions.json": json.dumps(versions, indent=2) + "\n",
+    }
+
+
+def package(output):
+    dist = ROOT / "dist"
+    dist.mkdir(exist_ok=True)
+    with zipfile.ZipFile(
+        dist / f"NK-Obsidian-Themes-{VERSION}.zip", "w", zipfile.ZIP_DEFLATED
+    ) as bundle:
+        for spec, paths in output:
+            with zipfile.ZipFile(
+                dist / f"{spec.id}-{VERSION}.zip", "w", zipfile.ZIP_DEFLATED
+            ) as archive:
+                for p in paths:
+                    archive.write(p, Path(spec.name) / p.name)
+                    bundle.write(p, p.relative_to(ROOT))
+                archive.write(ROOT / "LICENSE", Path(spec.name) / "LICENSE")
+        # Link to the preview gallery without adding several MB to the theme bundle.
+        readme = (ROOT / "README.md").read_text(encoding="utf8")
+        remote = f"https://raw.githubusercontent.com/nkyeah/obsidian-nk-themes/v{VERSION}/"
+        bundle.writestr("README.md", readme.replace("](screenshots/", f"]({remote}screenshots/"))
+        bundle.write(ROOT / "LICENSE", "LICENSE")
+    print("Packages:", dist)
+
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--check',action='store_true',help='Verify tracked CSS is reproducible and text contrast passes 4.5:1')
-    parser.add_argument('--package',action='store_true',help='Write per-theme and collection ZIPs in dist/')
-    args=parser.parse_args()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Fail on stale generated files")
+    parser.add_argument("--package", action="store_true", help="Write release ZIPs in dist/")
+    args = parser.parse_args()
+    if len(COLLECTION) != len({t.id for t in COLLECTION}) or len(COLLECTION) != len(
+        {t.name for t in COLLECTION}
+    ):
+        raise SystemExit("Duplicate theme ID or name")
+    output = []
     for spec in COLLECTION:
-        for mode in ('dark','light'):
-            bg,text=spec[mode][0],spec[mode][3]
-            a,b=sorted((luminance(bg),luminance(text)))
-            if (b+.05)/(a+.05)<4.5:
-                raise SystemExit(f'Insufficient text contrast: {spec["name"]} ({mode})')
-        folder=ROOT/'themes'/spec['name']
-        expected={
-            'theme.css':render(spec),
-            'manifest.json':json.dumps(dict(name=spec['name'],version=VERSION,minAppVersion='1.10.6',author='newkingyeah',authorUrl='https://github.com/newkingyeah'),ensure_ascii=False,indent=2),
-            'versions.json':json.dumps({VERSION:'1.10.6'},indent=2)+'\n',
-        }
+        validate(spec)
+        folder = ROOT / "themes" / spec.name
         if not args.check:
-            folder.mkdir(parents=True,exist_ok=True)
-        for filename,content in expected.items():
-            target=folder/filename
+            folder.mkdir(parents=True, exist_ok=True)
+        paths = []
+        for filename, content in files(spec).items():
+            target = folder / filename
             if args.check:
-                if not target.exists() or target.read_text(encoding='utf-8')!=content:
-                    raise SystemExit(f'Out of date: {target.relative_to(ROOT)}; run python scripts/build.py')
+                if not target.exists() or target.read_text(encoding="utf8") != content:
+                    raise SystemExit(
+                        f"Out of date: {target.relative_to(ROOT)}. Run python scripts/build.py"
+                    )
             else:
-                target.write_text(content,encoding='utf-8')
-        print(f'OK {spec["name"]} {VERSION}')
+                target.write_bytes(content.encode("utf8"))
+            paths.append(target)
+        output.append((spec, paths))
+        print("OK", spec.name, VERSION)
     if args.package:
-        dist=ROOT/'dist'
-        dist.mkdir(exist_ok=True)
-        for spec in COLLECTION:
-            with zipfile.ZipFile(dist/f'{spec["id"]}-{VERSION}.zip','w',zipfile.ZIP_DEFLATED) as archive:
-                for p in (ROOT/'themes'/spec['name']).iterdir():
-                    if p.is_file():archive.write(p,Path(spec['name'])/p.name)
-                archive.write(ROOT/'LICENSE',Path(spec['name'])/'LICENSE')
-        with zipfile.ZipFile(dist/f'NK-Obsidian-Themes-{VERSION}.zip','w',zipfile.ZIP_DEFLATED) as archive:
-            for p in (ROOT/'themes').rglob('*'):
-                if p.is_file():archive.write(p,p.relative_to(ROOT))
-            archive.write(ROOT/'README.md','README.md')
-            archive.write(ROOT/'LICENSE','LICENSE')
-        print('Packages:',dist)
+        package(output)
 
-if __name__=='__main__':main()
+
+if __name__ == "__main__":
+    main()
