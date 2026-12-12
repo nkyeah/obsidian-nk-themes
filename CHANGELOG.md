@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.1.0 — 2026-12-12
+
+- Updated Silk Peony alone. All nine other theme directories remain at 4.0.0.
+- Redrew the peony with folded petals and gold stamens. Its masthead opens in stages without shifting the title, body or text cursor.
+- Added scroll progress for each pane, plus feedback for tabs, folders, heading rules and task checkboxes. Reduced motion keeps the artwork static and disables scroll progress.
+- Wrapped Markdown table rows in narrow source panes, leaving the Live Preview grid unchanged.
+- Added per-theme versioning and a `--theme petal` build option.
+
 ## 4.0.0 — 2026-12-12
 
 - Gave each theme a separate layout for navigation, tabs, note headers, callouts and tables. The ten install names are unchanged.

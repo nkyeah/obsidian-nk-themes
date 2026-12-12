@@ -2,9 +2,15 @@
 
 十款 Obsidian 主题，均支持浅色、深色和离线使用。可以先用同一篇笔记试试 **花序** 的杂志刊头、**脉冲** 的紧凑工作台和 **蓝调** 的页边标题。
 
-[下载全部主题 · v4.0.0](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.0.0/NK-Obsidian-Themes-4.0.0.zip)　·　[单款下载与实机截图](#预览)　·　[安装](#安装)
+[下载花序 · v4.1.0](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.1.0/petal-4.1.0.zip)　·　[下载整套 · v4.1.0](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.1.0/NK-Obsidian-Themes-4.1.0.zip)　·　[单款下载与实机截图](#预览)　·　[安装](#安装)
 
 [隐藏页首图形后的灰度对比](screenshots/layouts.png)　·　[更新记录](CHANGELOG.md)
+
+**花序 4.1**　打开笔记，牡丹和枝叶在页首先后展开。滚动时，每个分栏顶部都有独立的进度线。[看 6 秒实机演示](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.1.0/Silk-Peony-4.1.0.mp4)
+
+![花序页首动效演示](screenshots/petal-motion.gif)
+
+本次只更新花序。已安装 v4.0 的用户可以只覆盖 `NK - Silk Peony` 文件夹。其他九款仍为 v4.0.0。
 
 ![同一篇笔记在十款主题中的版式](screenshots/collection.png)
 
@@ -48,9 +54,11 @@
 | --- | --- |
 | ![Abyssal Bloom dark](screenshots/ocean-dark.png) | ![Abyssal Bloom light](screenshots/ocean-light.png) |
 
-### [Silk Peony · 花序](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.0.0/petal-4.0.0.zip)
+### [Silk Peony · 花序](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.1.0/petal-4.1.0.zip)
 
-花形图案、居中衬线标题和两侧细线组成刊头。普通二级标题后接横线，提示框采用双线边框，适合整理成篇的随笔。
+刊头用层叠花瓣、金色花蕊与枝叶围住居中的衬线标题。切换标签页时，下划线从中间展开。展开目录、悬停章节标题或勾选任务时也会有短暂反馈。正文和输入位置保持稳定。
+
+开启页眉后，阅读视图、实时预览和源码模式都能显示滚动进度。没有滚动空间的短笔记不显示进度。开启系统的「减少动态效果」后，花序会保留静态图案，停用进入动画和进度线。
 
 | 深色 · Dark | 浅色 · Light |
 | --- | --- |
@@ -118,9 +126,10 @@ body { --nk-cover-display: none; }
 
 清单声明的最低版本为 1.10.6。本次实测环境为 Windows、Obsidian 1.15.1 和默认核心插件。
 
-- 在 1240 px 和 390 px 宽的桌面窗口中，检查了十款主题的深浅配色、阅读视图、实时预览和源码模式，共 120 组布局。
+- v4.1.0 的花序在 1240、820、540、390 和 320 px 下实测了深浅两种配色和三种视图，共 30 组。另测双分栏进度、窄栏源码表格编辑与撤销、减少动态效果和新标签页按钮。
+- v4.0.0 在 1240 px 和 390 px 宽的桌面窗口中，检查了十款主题的深浅配色、阅读视图、实时预览和源码模式，共 120 组布局。
 - 另测了分栏、输入与撤销、任务勾选、章节折叠、提示框折叠、命令面板、新标签页、标题开关、减少动态效果及长标题换行。
-- 390 px 测试使用桌面应用的窄视口。未在 iOS、Android、macOS、Linux、最低版本或所有第三方插件组合中验证。
+- 窄窗测试使用桌面应用的模拟视口。未在 iOS、Android、macOS、Linux、最低版本或所有第三方插件组合中验证。
 
 ## 从源码构建
 
@@ -130,6 +139,8 @@ body { --nk-cover-display: none; }
 python scripts/build.py
 python scripts/build.py --check --package
 ```
+
+只构建单款时，使用 `python scripts/build.py --theme petal`，然后运行 `python scripts/build.py --theme petal --check --package`。单款包使用各自的版本号，合集包使用 `VERSION`。
 
 在 `src/themes.py` 修改调色板、字体和行宽，在 `src/common.css` 修改通用样式。每款主题的工作区、排版和交互都在 `src/styles/<id>.css` 中单独定义，例如 `src/styles/petal.css` 对应花序。页首图形在 `src/marks.py`。更新源码后重新生成并提交 `themes/`。
 

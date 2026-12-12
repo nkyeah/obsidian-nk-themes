@@ -18,7 +18,7 @@ from themes import COLLECTION, MIN_APP, SANS, VERSION
 
 
 def css(spec):
-    blocks = [f"/* {spec.name} | {spec.title} | v{VERSION} | MIT License */"]
+    blocks = [f"/* {spec.name} | {spec.title} | v{spec.version} | MIT License */"]
     for mode in ("dark", "light"):
         palette = spec.palette(mode)
         props = {f"nk-{key}": value for key, value in palette.items()}
@@ -78,12 +78,13 @@ def validate_stylesheet(name, stylesheet):
 def files(spec):
     manifest = {
         "name": spec.name,
-        "version": VERSION,
+        "version": spec.version,
         "minAppVersion": MIN_APP,
         "author": "nkyeah",
         "authorUrl": "https://github.com/nkyeah",
     }
-    versions = {"2.0.0": "1.10.6", "3.0.0": "1.10.6", VERSION: MIN_APP}
+    versions = {"2.0.0": "1.10.6", "3.0.0": "1.10.6", "4.0.0": "1.10.6"}
+    versions[spec.version] = MIN_APP
     if spec.id in ("aurora", "ocean", "cyber"):
         versions = {"1.1.0": "1.10.6", **versions}
     stylesheet = css(spec)
@@ -98,29 +99,35 @@ def files(spec):
 def package(output):
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
+    for spec, paths in output:
+        with zipfile.ZipFile(
+            dist / f"{spec.id}-{spec.version}.zip", "w", zipfile.ZIP_DEFLATED
+        ) as archive:
+            for p in paths:
+                archive.write(p, Path(spec.name) / p.name)
+            archive.write(ROOT / "LICENSE", Path(spec.name) / "LICENSE")
+    if len(output) != len(COLLECTION):
+        return
     with zipfile.ZipFile(
         dist / f"NK-Obsidian-Themes-{VERSION}.zip", "w", zipfile.ZIP_DEFLATED
     ) as bundle:
-        for spec, paths in output:
-            with zipfile.ZipFile(
-                dist / f"{spec.id}-{VERSION}.zip", "w", zipfile.ZIP_DEFLATED
-            ) as archive:
-                for p in paths:
-                    archive.write(p, Path(spec.name) / p.name)
-                    bundle.write(p, p.relative_to(ROOT))
-                archive.write(ROOT / "LICENSE", Path(spec.name) / "LICENSE")
+        for _, paths in output:
+            for p in paths:
+                bundle.write(p, p.relative_to(ROOT))
         # Link to the preview gallery without adding several MB to the theme bundle.
         readme = (ROOT / "README.md").read_text(encoding="utf8")
         remote = f"https://raw.githubusercontent.com/nkyeah/obsidian-nk-themes/v{VERSION}/"
         bundle.writestr("README.md", readme.replace("](screenshots/", f"]({remote}screenshots/"))
         bundle.write(ROOT / "LICENSE", "LICENSE")
-    print("Packages:", dist)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Fail on stale generated files")
     parser.add_argument("--package", action="store_true", help="Write release ZIPs in dist/")
+    parser.add_argument(
+        "--theme", choices=[t.id for t in COLLECTION], help="Build only this theme, without a bundle"
+    )
     args = parser.parse_args()
     if len(COLLECTION) != len({t.id for t in COLLECTION}) or len(COLLECTION) != len(
         {t.name for t in COLLECTION}
@@ -128,6 +135,8 @@ def main():
         raise SystemExit("Duplicate theme ID or name")
     output = []
     for spec in COLLECTION:
+        if args.theme and spec.id != args.theme:
+            continue
         validate(spec)
         folder = ROOT / "themes" / spec.name
         if not args.check:
@@ -138,15 +147,16 @@ def main():
             if args.check:
                 if not target.exists() or target.read_text(encoding="utf8") != content:
                     raise SystemExit(
-                        f"Out of date: {target.relative_to(ROOT)}. Run python scripts/build.py"
+                        f"Out of date: {target.relative_to(ROOT)}. Run python scripts/build.py --theme {spec.id}"
                     )
             else:
                 target.write_bytes(content.encode("utf8"))
             paths.append(target)
         output.append((spec, paths))
-        print("OK", spec.name, VERSION)
+        print("OK", spec.name, spec.version)
     if args.package:
         package(output)
+        print("Packages:", ROOT / "dist")
 
 
 if __name__ == "__main__":

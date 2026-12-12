@@ -66,10 +66,30 @@ def ocean(dark):
 
 
 def petal(dark):
-    art = gradient("f", "#ffbb9c", "#fa6e89", "#d42964", direction='x2=".15" y2="1"')
-    for i in range(10):
-        art += f'<path transform="rotate({36 * i} 48 48)" fill="url(#f)" d="M48 49C6 22 39 -13 54 12Q60 23 48 49Z"/>'
-    return art + '<circle cx="48" cy="48" r="11" fill="#ffcf62"/>'
+    """Overlapping lobes with a folded lip and a small gold stamen cluster."""
+    outer = ("#ffcbbd", "#ec8595", "#a83760") if dark else ("#ffd4c3", "#f9949b", "#b52955")
+    inner = ("#ffdfc2", "#ff8890", "#b63455") if dark else ("#ffe0bf", "#ff8586", "#c63755")
+    art = gradient("silk", *outer, direction='x1=".25" x2=".65" y2=".92"')
+    art += gradient("coral", *inner, direction='x1=".65" x2=".28" y2=".94"')
+    art += """
+    <defs>
+      <g id="fan">
+        <path fill="url(#silk)" d="M48 51C38 40 19 34 24 16Q27 6 37 9
+          Q42 0 50 6Q61 1 66 12C73 27 62 41 48 51Z"/>
+        <path fill="#fff3df" opacity=".4" d="M27 16Q29 7 38 11Q43 3 50 8Q60 3 65 13
+          Q57 7 51 11Q43 6 40 14Q34 11 27 16"/>
+      </g>
+      <path id="fold" fill="url(#coral)" d="M48 51Q25 42 30 24Q34 16 42 20Q50 11 56 19
+        Q64 17 65 26C65 38 57 46 48 51Z"/>
+      <g id="stamen" fill="#ffdf8a">
+        <path stroke="#ffe6a8" stroke-width="1.5" d="M48 49L49 38"/>
+        <circle cx="49" cy="38" r="2.3"/>
+      </g>
+    </defs>"""
+    for shape, count, angle in [("fan", 7, 9), ("fold", 5, 32), ("stamen", 9, 3)]:
+        for i in range(count):
+            art += f'<use href="#{shape}" transform="rotate({angle + i * 360 / count:.1f} 48 48)"/>'
+    return art + '<circle cx="48" cy="48" r="6" fill="#ffbd56"/>'
 
 
 def ink(dark):
