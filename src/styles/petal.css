@@ -26,8 +26,49 @@ body.theme-light, body.theme-dark {
   --nk-selected-shadow: none;
   --checkbox-radius: 50%;
 }
-.mod-sidedock .nav-folder-title { font: 600 1.06em var(--inline-title-font); letter-spacing: .07em; }
-.mod-sidedock .nav-folder { border-bottom: 1px solid var(--nk-border); }
+/* Reserve the floral ornament and chapter rule for the first level.
+   A smaller, hollow bud distinguishes a subsection from a file diamond. */
+.nav-files-container .nav-folder-title[data-path]:not([data-path*="/"]) {
+  font-family: var(--inline-title-font);
+  font-size: 1.09em;
+  font-weight: 650;
+  letter-spacing: .07em;
+  color: var(--nk-accent);
+  box-shadow: inset 0 -1px var(--nk-border);
+}
+.nav-files-container .nav-folder-title[data-path*="/"] {
+  --nav-item-parent-padding: 6px 10px 6px 24px;
+  font-size: var(--nav-item-size);
+  font-weight: 550;
+  color: var(--nk-text);
+}
+.nav-files-container .nav-folder-title[data-path] .nav-folder-title-content:not([contenteditable])::before {
+  content: "";
+  display: inline-block;
+  vertical-align: -.05em;
+  margin-inline-end: .57em;
+  width: .86em;
+  height: .86em;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, var(--nk-side) 12%, transparent 16%),
+    radial-gradient(ellipse 23% 31% at 50% 30%, currentColor 91%, transparent),
+    radial-gradient(ellipse 23% 31% at 50% 70%, currentColor 91%, transparent),
+    radial-gradient(ellipse 31% 23% at 30% 50%, currentColor 91%, transparent),
+    radial-gradient(ellipse 31% 23% at 70% 50%, currentColor 91%, transparent);
+}
+.nav-files-container .nav-folder-title[data-path*="/"] .nav-folder-title-content:not([contenteditable])::before {
+  width: .54em;
+  height: .54em;
+  margin-inline-end: .72em;
+  vertical-align: .11em;
+  background: none;
+  border: 1px solid var(--nk-accent);
+  border-radius: 60% 0;
+}
+.nav-files-container .nav-folder:has(.nav-file-title.is-active) > .nav-folder-title[data-path*="/"] {
+  color: var(--nk-accent);
+}
 .mod-sidedock .nav-file-title-content:not([contenteditable])::before {
   mask: none; width: .37em; height: .37em; vertical-align: .17em;
   margin-inline-end: .86em; transform: rotate(45deg); opacity: .55;
@@ -85,16 +126,6 @@ body.theme-light, body.theme-dark {
 .markdown-preview-view .el-table > table tr:last-child td { border-bottom: 3px double var(--nk-border); }
 .empty-state-container .empty-state-action-list .empty-state-action {
   border-radius: 0; border-width: 0 0 1px; background: transparent;
-}
-
-/* In small source panes, wrap a Markdown table row at its separators. Keep
-   Live Preview's native editing grid and column handles untouched. */
-@container nk-note (max-width: 480px) {
-  .markdown-source-view.mod-cm6:not(.is-live-preview) .cm-content .cm-line.HyperMD-table-row {
-    min-width: 0;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
 }
 
 /* State markers remain legible without animation. */
@@ -224,36 +255,5 @@ body.theme-light, body.theme-dark {
       transition: translate .22s ease;
     }
     .empty-state-action-list .empty-state-action:hover .text-button-icon { translate: 3px; }
-  }
-
-  /* A timeline belongs to one leaf, so a second pane never drives this one.
-     If a note fits entirely in its view there is no active timeline. */
-  @supports (timeline-scope: --nk-page) and (animation-timeline: --nk-page) {
-    .workspace-leaf-content[data-type="markdown"] { timeline-scope: --nk-page; }
-    .workspace-leaf-content[data-type="markdown"][data-mode="preview"] > .view-content
-    > .markdown-reading-view > .markdown-preview-view,
-    .workspace-leaf-content[data-type="markdown"][data-mode="source"] > .view-content
-    > .markdown-source-view > .cm-editor > .cm-scroller {
-      scroll-timeline: --nk-page block;
-    }
-    .workspace-leaf-content[data-type="markdown"]:is([data-mode="source"],[data-mode="preview"]) > .view-header::after {
-      content: "";
-      position: absolute;
-      pointer-events: none;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 2px;
-      border-radius: 2px;
-      background: linear-gradient(90deg, var(--nk-hover), var(--nk-accent));
-      transform: scaleX(0);
-      transform-origin: left;
-      animation: nk-petal-progress auto linear both;
-      animation-timeline: --nk-page;
-    }
-    @keyframes nk-petal-progress {
-      from { transform: scaleX(0); }
-      to { transform: scaleX(1); }
-    }
   }
 }

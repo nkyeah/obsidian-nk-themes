@@ -1,4 +1,4 @@
-/* NK - Indigo Tide | 蓝调 | v4.0.0 | MIT License */
+/* NK - Indigo Tide | 蓝调 | v4.3.0 | MIT License */
 
 body.theme-dark {
   --nk-bg: #1b2027;
@@ -442,12 +442,126 @@ body.theme-light, body.theme-dark {
 }
 
 @media screen {
+  /* File explorer geometry. Preserve the full-width hit areas maintained by
+     Obsidian and draw the hierarchy inside its native indentation. */
+  .nav-files-container {
+    container: nk-index / inline-size;
+    padding-inline: 9px;
+    /* Obsidian caches a negative inline margin when it mounts each row.
+       Changing the indent on resize would shift the hit area off the edge. */
+    --nav-item-children-padding-start: 5px;
+    --nav-item-children-margin-start: 10px;
+    --nk-guide: color-mix(in srgb, var(--nav-item-color) 25%, transparent);
+    --nk-path: color-mix(in srgb, var(--nav-item-color) 64%, transparent);
+  }
+  .nav-files-container .nav-folder-children {
+    --nk-branch: var(--nk-guide);
+    border-inline-start-color: var(--nk-branch);
+  }
+  .nav-files-container .nav-folder-children:has(.nav-file-title.is-active) {
+    --nk-branch: var(--nk-path);
+  }
+  .nav-files-container .nav-folder-children > .tree-item {
+    position: relative;
+  }
+  /* Draw the small elbow just before the chevron, never over a control. */
+  .nav-files-container .nav-folder-children > .tree-item::before {
+    content: "";
+    position: absolute;
+    top: var(--nk-branch-y, 15px);
+    inset-inline-start: calc(-1 * var(--nav-item-children-padding-start) - 1px);
+    width: calc(var(--nav-item-children-padding-start) + 4px);
+    height: 1px;
+    background-color: var(--nk-branch);
+    pointer-events: none;
+  }
+  .nav-files-container .nav-folder-children > .nav-file::before {
+    top: var(--nk-file-branch-y, 14px);
+    width: calc(var(--nav-item-children-padding-start) + 16px);
+  }
+  .workspace-leaf.mod-active .nav-files-container
+  :is(.nav-folder-title,.nav-file-title):is(.has-focus,.is-selected,:focus-visible) {
+    outline: 1px solid currentColor;
+    outline-offset: -2px;
+  }
+  @container nk-index (max-width: 210px) {
+    .nav-files-container .nav-folder-children .nav-folder-children
+    .nav-folder-title .nav-folder-title-content:not([contenteditable])::before,
+    .nav-files-container .nav-folder-children .nav-folder-children
+    .nav-file-title .nav-file-title-content:not([contenteditable])::before {
+      display: none;
+    }
+    .nav-files-container .nav-folder-children :is(.nav-folder-title,.nav-file-title) {
+      padding-inline-end: 4px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .nav-files-container .nav-folder-children { transition: border-color .2s ease; }
+    .nav-files-container .nav-folder-children > .tree-item::before { transition: background-color .2s ease; }
+  }
+
+  /* Only raw Markdown needs this. Leave Live Preview's grid, resize handles
+     and text selections to Obsidian. */
+  @container nk-note (max-width: 480px) {
+    .markdown-source-view.mod-cm6:not(.is-live-preview) .cm-content .cm-line.HyperMD-table-row {
+      min-width: 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    /* Short notes without a scroll range leave the progress line hidden.
+       A split pane must never bind to the timeline of its neighbour. */
+    @supports (timeline-scope: --nk-page) and (animation-timeline: --nk-page) {
+      .workspace-leaf-content[data-type="markdown"] { timeline-scope: --nk-page; }
+      .workspace-leaf-content[data-type="markdown"][data-mode="preview"] > .view-content
+      > .markdown-reading-view > .markdown-preview-view,
+      .workspace-leaf-content[data-type="markdown"][data-mode="source"] > .view-content
+      > .markdown-source-view > .cm-editor > .cm-scroller {
+        scroll-timeline: --nk-page block;
+      }
+      .workspace-leaf-content[data-type="markdown"]:is([data-mode="source"],[data-mode="preview"]) > .view-header::after {
+        content: "";
+        position: absolute;
+        pointer-events: none;
+        inset-block-end: 0;
+        inset-inline-start: 0;
+        width: 100%;
+        height: var(--nk-meter-height, 2px);
+        border-radius: var(--nk-meter-radius, 2px);
+        background: var(--nk-meter-paint, linear-gradient(90deg, var(--nk-hover), var(--nk-accent)));
+        transform: scaleX(0);
+        transform-origin: left;
+        animation: nk-page-progress auto linear both;
+        animation-timeline: --nk-page;
+      }
+      .workspace-leaf-content[data-type="markdown"]:dir(rtl) > .view-header::after {
+        transform-origin: right;
+      }
+      @keyframes nk-page-progress {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+    }
+    .workspace-leaf-content[data-type="markdown"] input.task-list-item-checkbox {
+      transition: scale .26s cubic-bezier(.2,1.55,.4,1), box-shadow .3s ease, background-color .14s;
+    }
+    .workspace-leaf-content[data-type="markdown"] input.task-list-item-checkbox:active {
+      scale: .81;
+      box-shadow: 0 0 0 .32em var(--nk-tint);
+      transition-duration: .06s;
+    }
+  }
+
   /* A journal spread. On wide readers, short section labels hang in the inner margin. */
   body.theme-light, body.theme-dark {
     --nk-gesture: translate(4px,-2px) rotate(-5deg);
     --nk-tracking: .055em;
     --nk-mark-size: 54px;
     --nk-mark-margin: 0 0 8px;
+    --nk-meter-height: 3px;
+    --nk-meter-radius: 0;
+    --nk-meter-paint: linear-gradient(var(--nk-accent) 1px, transparent 1px 2px, var(--nk-accent) 2px);
     --inline-title-size: 2.18em;
     --inline-title-weight: 600;
     --nav-item-radius: 0;
@@ -473,10 +587,69 @@ body.theme-light, body.theme-dark {
     --blockquote-border-thickness: 0px;
   }
   .mod-root .workspace-tab-header.is-active :is(.workspace-tab-header-inner-title,.workspace-tab-header-inner-close-button) { color: var(--nk-bg); }
+  .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-inner {
+    background-image: linear-gradient(var(--nk-bg) 0 0);
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: 0 1px;
+  }
+  .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner {
+    background-size: 70% 1px;
+  }
   .mod-sidedock { --tab-background-active: var(--nk-hover); }
-  .mod-sidedock .nav-folder-title { font: 600 15px var(--inline-title-font); color: var(--nk-accent); }
+  /* The two rules of the masthead repeat at the start of each volume.
+     Sections have a square index point; individual sheets have a hairline. */
+  .nav-files-container .nav-folder-title[data-path]:not([data-path*="/"]) {
+    font-family: var(--inline-title-font);
+    font-size: 15px;
+    letter-spacing: .045em;
+    font-weight: 650;
+    color: var(--nk-accent);
+    box-shadow: inset 0 1px var(--nk-border);
+  }
+  .nav-files-container .nav-folder-title[data-path*="/"] {
+    --nav-item-parent-padding: 6px 6px 6px 24px;
+    font-size: var(--nav-item-size);
+    font-weight: 550;
+    color: var(--nk-text);
+  }
+  .nav-files-container .nav-folder-title[data-path] .nav-folder-title-content:not([contenteditable])::before {
+    content: "";
+    display: inline-block;
+    pointer-events: none;
+    width: .95em;
+    height: .39em;
+    vertical-align: .16em;
+    margin-inline-end: .52em;
+    border-block: solid currentColor;
+    border-block-width: 2px 1px;
+  }
+  .nav-files-container .nav-folder-title[data-path*="/"] .nav-folder-title-content:not([contenteditable])::before {
+    width: .56em;
+    height: .56em;
+    margin-inline-end: .78em;
+    vertical-align: .1em;
+    border: 1px solid var(--nk-accent);
+  }
+  .nav-files-container .nav-folder:not(.is-collapsed) > .nav-folder-title[data-path*="/"]
+  .nav-folder-title-content:not([contenteditable])::before {
+    background-color: var(--nk-accent);
+  }
+  .nav-files-container .nav-folder:has(.nav-file-title.is-active) > .nav-folder-title {
+    color: var(--nk-accent);
+  }
+  .nav-files-container .nav-folder:has(.nav-file-title.is-active) > .nav-folder-title:not([data-path*="/"]) {
+    background-color: var(--nk-hover);
+    box-shadow: inset 0 1px var(--nk-accent);
+  }
   .mod-sidedock .nav-file-title-content:not([contenteditable])::before {
     mask: none; width: .9em; height: 1px; vertical-align: .27em;
+    transform-origin: left;
+    transform: scaleX(.58);
+  }
+  .mod-sidedock .nav-file-title:is(:hover,.has-focus,.is-active) .nav-file-title-content::before {
+    opacity: 1;
+    transform: scaleX(1.2);
   }
   .workspace-leaf-content[data-type="markdown"] .inline-title { padding-bottom: .36em; border-bottom: 4px double var(--nk-accent); }
   .markdown-rendered .callout[data-callout="tip"] {
@@ -484,38 +657,110 @@ body.theme-light, body.theme-dark {
     padding: 12px 0; border-width: 1px 0;
     border-block-color: var(--nk-border); border-radius: 0;
   }
-  .markdown-preview-view .el-table > table thead tr th { border-block: 1.5px solid var(--nk-text); }
-  .markdown-preview-view .el-table > table tbody tr:last-child td { border-bottom: 1.5px solid var(--nk-text); }
+  .markdown-preview-view :is(.el-table, .el-table > .table-wrapper) > table { font-variant-numeric: tabular-nums; }
+  .markdown-preview-view :is(.el-table, .el-table > .table-wrapper) > table thead tr th {
+    border-block: 1.5px solid var(--nk-text);
+  }
+  .markdown-preview-view :is(.el-table, .el-table > .table-wrapper) > table tbody tr:last-child td {
+    border-bottom: 1.5px solid var(--nk-text);
+  }
+  .markdown-preview-view :is(.el-table, .el-table > .table-wrapper) > table tbody tr:is(:hover,:focus-within) td {
+    background-color: var(--nk-tint);
+  }
+  .markdown-preview-view :is(.el-table, .el-table > .table-wrapper) > table tbody tr td:is(:hover,:focus-within) {
+    background-color: var(--nk-hover);
+  }
   .markdown-rendered blockquote { text-align: center; color: var(--nk-muted); }
   @container nk-note (min-width: 890px) {
     .markdown-preview-view.is-readable-line-width {
       --file-line-width: 854px;
-      --nk-mark-margin: 0 0 -54px -170px;
+      --nk-mark-margin: 0 0 -54px -146px;
     }
-    .markdown-preview-view.is-readable-line-width .markdown-preview-sizer {
+    .markdown-preview-view.is-readable-line-width:dir(rtl) { --nk-mark-margin: 0 -146px -54px 0; }
+    .markdown-preview-view.is-readable-line-width > .markdown-preview-sizer {
       padding-inline-start: 170px;
-      background: linear-gradient(var(--nk-border),var(--nk-border)) 139px top / 1px 100% no-repeat;
+      background: linear-gradient(var(--nk-border),var(--nk-border)) 145px top / 1px 100% no-repeat;
     }
-    .markdown-preview-view.is-readable-line-width .el-h2 { margin-inline-start: -170px; }
-    .markdown-preview-view.is-readable-line-width .el-h2 h2 {
+    .markdown-preview-view.is-readable-line-width > .markdown-preview-sizer:dir(rtl) {
+      background-position: right 145px top 0;
+    }
+    /* Keep a gutter for the native fold handle. A collapsed section never
+       borrows vertical space from the next section's label. */
+    .markdown-preview-view.is-readable-line-width > .markdown-preview-sizer > .el-h2 {
+      margin-inline-start: -146px;
+    }
+    .markdown-preview-view.is-readable-line-width > .markdown-preview-sizer > .el-h2 > h2 {
       padding-block-start: .5em; border-top: 2px solid var(--nk-accent);
       margin-block-end: .5em;
-      width: 114px; overflow-wrap: anywhere;
+      width: 108px; overflow-wrap: anywhere;
       font-size: 1.12em;
     }
-    .markdown-preview-view.is-readable-line-width .el-h2:has(+ :is(.el-p,.el-div,.el-table,.el-ul)) h2 {
+    .markdown-preview-view.is-readable-line-width > .markdown-preview-sizer >
+    .el-h2:not(.is-collapsed):not(:has(.is-collapsed)):has(+ :is(.el-p,.el-div,.el-table,.el-ul)) > h2 {
       margin-block-end: -1.65em;
     }
     .markdown-source-view.mod-cm6.is-readable-line-width { --file-line-width: 704px; }
   }
   .markdown-rendered .internal-link { text-decoration-style: dotted; }
   .mod-sidedock .nav-file-title:not(.is-active):hover { box-shadow: inset 0 -1px var(--nk-muted); }
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    @keyframes nk-tide-swell {
+      from { clip-path: inset(0 100% 0 0); transform: translate(-5%,6%); }
+      60% { clip-path: inset(0); transform: translate(1%,-5%); }
+      to { clip-path: inset(0); transform: translate(0); }
+    }
+    body.show-inline-title .workspace-leaf .workspace-leaf-content[data-type="markdown"][data-mode="preview"]
+    .mod-header:has(> .inline-title)::before,
+    body.show-inline-title .workspace-leaf.mod-active .workspace-leaf-content[data-type="markdown"][data-mode="source"]
+    .cm-sizer:has(> .inline-title)::before,
+    .workspace-leaf.mod-active .empty-state-container:has(> .empty-state-action-list)::before {
+      animation: nk-tide-swell .8s cubic-bezier(.25,.58,.3,1) backwards;
+      transition: rotate .4s cubic-bezier(.2,1.8,.4,1), translate .38s ease;
+    }
+    body.show-inline-title .workspace-leaf.mod-active .workspace-leaf-content[data-type="markdown"]
+    :is(.mod-header,.cm-sizer):has(> .inline-title:is(:hover,:focus-visible))::before,
+    .workspace-leaf.mod-active .empty-state-container:has(.empty-state-action:is(:hover,:focus-visible))::before {
+      rotate: -6deg;
+      translate: 4px -2px;
+    }
+    .mod-sidedock .nav-file-title-content:not([contenteditable])::before {
+      transition: transform .24s ease, opacity .18s ease;
+    }
+    .nav-files-container .nav-folder-title-content:not([contenteditable])::before {
+      transition: background-color .2s ease, transform .32s ease;
+    }
+    .nav-files-container .nav-folder.is-collapsed > .nav-folder-title:not([data-path*="/"])
+    .nav-folder-title-content:not([contenteditable])::before {
+      transform: scaleX(.64);
+    }
+    .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-inner {
+      transition: background-size .35s cubic-bezier(.15,.73,.26,1), background-color .15s ease;
+    }
+    .markdown-preview-view :is(.el-table, .el-table > .table-wrapper) > table tbody td {
+      transition: background-color .18s ease;
+    }
+    .markdown-preview-view .callout[data-callout="tip"] { transition: border-color .3s ease; }
+    .markdown-preview-view .callout[data-callout="tip"]:is(:hover,:focus-within) { border-block-color: var(--nk-accent); }
+    @container nk-note (min-width: 890px) {
+      .markdown-preview-view.is-readable-line-width > .markdown-preview-sizer > .el-h2 > h2 {
+        border-top-color: transparent;
+        background:
+          linear-gradient(var(--nk-accent) 0 0) left top / 34% 2px no-repeat border-box,
+          linear-gradient(var(--nk-border) 0 0) left top / 100% 2px no-repeat border-box;
+        transition: background-size .35s ease;
+      }
+      .markdown-preview-view.is-readable-line-width > .markdown-preview-sizer >
+      .el-h2:is(:hover, :focus-within, :has(+ :is(.el-p,.el-div,.el-table,.el-ul):hover)) > h2 {
+        background-size: 100% 2px, 100% 2px;
+      }
+    }
+  }
 }
 
 body.theme-dark :is(.mod-header, .cm-sizer, .empty-state-container)::before {
-  --nk-cover: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 40c19 5 26 -52 46 -24S73 35 90 20M6 44c19 3 26 -50 46 -22S73 37 90 24M6 48c19 1 26 -48 46 -20S73 39 90 28M6 52c19 -1 26 -46 46 -18S73 41 90 32M6 56c19 -3 26 -44 46 -16S73 43 90 36M6 60c19 -5 26 -42 46 -14S73 45 90 40M6 64c19 -7 26 -40 46 -12S73 47 90 44M6 68c19 -9 26 -38 46 -10S73 49 90 48M6 72c19 -11 26 -36 46 -8S73 51 90 52M6 76c19 -13 26 -34 46 -6S73 53 90 56%22 stroke=%22%23a4caff%22 stroke-width=%222.4%22 fill=%22none%22/%3E%3C/svg%3E");
+  --nk-cover: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3ClinearGradient id=%22indigo%22 x2=%221%22 y2=%22.3%22%3E%3Cstop offset=%220.000%22 stop-color=%22%23c8d6ff%22/%3E%3Cstop offset=%220.500%22 stop-color=%22%237faceb%22/%3E%3Cstop offset=%221.000%22 stop-color=%22%23c8d6ff%22/%3E%3C/linearGradient%3E%3Cpath d=%22M5 48C30 43 29 11 50 19S69 53 91 32M5 53C30 48 29 16 50 24S69 58 91 37M5 58C30 53 29 21 50 29S69 63 91 42M5 63C30 58 29 26 50 34S69 68 91 47M5 68C30 63 29 31 50 39S69 73 91 52M5 73C30 68 29 36 50 44S69 78 91 57M5 78C30 73 29 41 50 49S69 83 91 62M5 83C30 78 29 46 50 54S69 88 91 67%22 stroke=%22url(%23indigo)%22 stroke-width=%222.75%22 fill=%22none%22/%3E%3Ccircle cx=%2271%22 cy=%2216%22 r=%229%22 fill=%22%23dea766%22/%3E%3C/svg%3E");
 }
 
 body.theme-light :is(.mod-header, .cm-sizer, .empty-state-container)::before {
-  --nk-cover: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 40c19 5 26 -52 46 -24S73 35 90 20M6 44c19 3 26 -50 46 -22S73 37 90 24M6 48c19 1 26 -48 46 -20S73 39 90 28M6 52c19 -1 26 -46 46 -18S73 41 90 32M6 56c19 -3 26 -44 46 -16S73 43 90 36M6 60c19 -5 26 -42 46 -14S73 45 90 40M6 64c19 -7 26 -40 46 -12S73 47 90 44M6 68c19 -9 26 -38 46 -10S73 49 90 48M6 72c19 -11 26 -36 46 -8S73 51 90 52M6 76c19 -13 26 -34 46 -6S73 53 90 56%22 stroke=%22%232a5289%22 stroke-width=%222.4%22 fill=%22none%22/%3E%3C/svg%3E");
+  --nk-cover: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3ClinearGradient id=%22indigo%22 x2=%221%22 y2=%22.3%22%3E%3Cstop offset=%220.000%22 stop-color=%22%23283d77%22/%3E%3Cstop offset=%220.500%22 stop-color=%22%233e77ba%22/%3E%3Cstop offset=%221.000%22 stop-color=%22%23283d77%22/%3E%3C/linearGradient%3E%3Cpath d=%22M5 48C30 43 29 11 50 19S69 53 91 32M5 53C30 48 29 16 50 24S69 58 91 37M5 58C30 53 29 21 50 29S69 63 91 42M5 63C30 58 29 26 50 34S69 68 91 47M5 68C30 63 29 31 50 39S69 73 91 52M5 73C30 68 29 36 50 44S69 78 91 57M5 78C30 73 29 41 50 49S69 83 91 62M5 83C30 78 29 46 50 54S69 88 91 67%22 stroke=%22url(%23indigo)%22 stroke-width=%222.75%22 fill=%22none%22/%3E%3Ccircle cx=%2271%22 cy=%2216%22 r=%229%22 fill=%22%23dea766%22/%3E%3C/svg%3E");
 }

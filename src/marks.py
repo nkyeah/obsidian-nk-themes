@@ -15,53 +15,52 @@ def gradient(name, *colors, radial=False, direction='x2=".85" y2="1"'):
     return f'<{tag} id="{name}" {direction}>{stops}</{tag}>'
 
 
-def eyes(x, y, spacing=11, ink="#152529"):
-    return (
-        f'<g fill="{ink}" transform="translate({x} {y})">'
-        f'<ellipse rx="2.2" ry="4"/><ellipse cx="{spacing}" rx="2.2" ry="4"/></g>'
-    )
-
-
 def atlas(dark):
-    # Four different silhouettes sit on one baseline.
+    """Four cut-paper compass points, each with a folded edge."""
+    blue, red = ("#7cb5ff", "#ff8a79") if dark else ("#397cfa", "#f46150")
     return f"""
-    <path fill="{"#79aaff" if dark else "#3478f6"}" d="M4 44A40 40 0 0 1 44 4h2v40q0 2-2 2H4Z"/>
-    <circle cx="71" cy="25" r="21" fill="#ffba24"/>
-    <path d="M4 50H46V71A21 21 0 0 1 4 71Z" fill="#ff6655"/>
-    <path d="M50 50H55Q92 50 92 87V92H87Q50 92 50 55Z" fill="#16b77c"/>
-    {eyes(69, 24, 10)}
-    """
+    <path fill="{blue}" d="M5 42Q5 9 40 5Q46 4 46 10V43Q46 46 43 46H10Q5 46 5 42Z"/>
+    <path fill="#a2dbff" d="M24 46Q26 24 46 22V43Q46 46 43 46Z"/>
+    <path fill="#ffc339" d="M52 6H66Q91 6 91 31V44L52 6Z"/>
+    <path fill="#f3a300" d="M52 6L91 44H62Q52 44 52 34Z"/>
+    <path fill="{red}" d="M5 52H44V70Q44 90 24 90Q5 90 5 70Z"/>
+    <path fill="#ffac82" d="M5 52H44L24 71Z"/>
+    <path fill="#16ac79" d="M51 51Q92 47 91 91Q50 94 51 51Z"/>
+    <path fill="#71d495" d="M51 51Q92 47 91 91Z"/>"""
 
 
 def aurora(dark):
-    # A continuous folded loop, with the changing edges drawn as separate ribbons.
-    a = gradient("a", "#a2ebff", "#4389ff", "#4731ce", direction='x2=".3" y2="1"')
-    b = gradient("b", "#693aff", "#9172ff", "#f6acdd", direction='x1=".8" y1="1" x2=".2" y2="0"')
-    c = gradient("c", "#a5edff", "#5c9bff", "#7f49f3", direction='x1="1" y1=".2" x2="0" y2=".9"')
+    """A continuous band. The three overlapping passes have different sheens."""
+    sky = "#cdf8ff" if dark else "#a3edff"
     return (
-        a
-        + b
-        + c
+        gradient("ice", sky, "#7392fc", "#4131bb", direction='x1=".2" x2=".8" y2=".85"')
+        + gradient("iris", "#dbb6ff", "#9978ff", "#4521bf", direction='x1=".8" x2=".3" y2="1"')
+        + gradient("glass", "#80ebff", "#5b86ec", "#8c43ed", direction='x1="1" x2="0" y2=".8"')
         + """
-    <path fill="url(#a)" d="M5 55 24 19C30 7 41 3 51 8L82 23C67 18 57 26 51 37L30 77C26 86 17 85 12 77L6 67Q2 61 5 55Z"/>
-    <path fill="url(#b)" d="M40 6Q47 5 52 9L80 22Q98 31 89 49L73 80C81 57 62 47 45 39L24 29Q19 27 23 20Q29 8 40 6Z"/>
-    <path fill="url(#c)" d="M10 74Q17 82 32 75L66 58Q77 53 75 46L89 29Q96 37 89 50L73 81Q66 94 51 91L24 85Q14 83 10 74Z"/>
-    <path fill="none" stroke="#fff" opacity=".58" d="M24 22Q30 6 44 7M14 78Q23 83 40 74L67 60"/>
-    """
+    <path fill="url(#ice)" d="M8 61 28 18C35 5 48 5 57 12L78 30Q57 16 48 38L35 70Q19 96 8 78Q4 70 8 61Z"/>
+    <path fill="url(#iris)" d="M27 22Q38 0 55 10L82 28Q95 36 88 52L73 80Q80 61 59 48L33 33Q24 28 27 22Z"/>
+    <path fill="url(#glass)" d="M7 72Q15 83 35 72L72 52Q87 43 84 30Q96 40 86 56L71 82Q65 92 51 90L23 86Q10 84 7 72Z"/>
+    <path fill="none" stroke="#fff" stroke-width="1.6" opacity=".58"
+      d="M10 61 28 22Q37 2 55 12M12 78Q22 82 40 71L72 54Q83 48 85 40M35 33 65 51"/>
+    <path fill="#a5ceff" d="M77 1Q77 11 88 11Q77 12 77 22Q75 12 66 11Q76 11 77 1Z"/>
+    <circle cx="14" cy="29" r="3" fill="#a683fa"/>"""
     )
 
 
 def ocean(dark):
+    """A droplet with a translucent tide inside and three rising bubbles."""
+    base = "#3cbbd5" if dark else "#117f9f"
     return (
-        gradient("a", "#b4ffeb", "#26dac3", "#02a4af", "#237cc6", radial=True)
-        + gradient("b", "#b6edff", "#76baff", "#4576db", radial=True)
+        gradient("pool", "#b9ffeb", "#49deca", base, radial=True)
+        + gradient("tide", "#75edd3", "#049baf", "#256ab5", direction='x2="0" y2="1"')
+        + gradient("foam", "#f2feff", "#8edcec", "#368bcd", radial=True)
         + """
-    <circle cx="75" cy="19" r="13" fill="url(#b)"/>
-    <circle cx="49" cy="9" r="5" fill="#4ad5ca"/>
-    <path fill="url(#a)" d="M19 27C34 10 55 16 67 36S94 63 74 80S15 94 8 68Q2 47 19 27Z"/>
-    <path fill="none" stroke="white" opacity=".6" stroke-width="3.5" d="M18 48Q20 36 32 30"/>
-    """
-        + eyes(40, 48, 14)
+    <path id="drop" d="M7 58C6 39 21 29 35 13Q40 7 46 13C56 25 78 41 78 60C78 101 7 102 7 58Z" fill="url(#pool)"/>
+    <path d="M7 58Q22 43 42 54T78 56C81 101 6 102 7 58Z" fill="url(#tide)"/>
+    <path d="M8 59Q23 44 42 55T77 56" fill="none" stroke="#d9fff6" stroke-width="2.4"/>
+    <path d="M17 46Q19 40 29 31M50 84Q62 82 67 73" fill="none" stroke="white" opacity=".72" stroke-width="4"/>
+    <g fill="url(#foam)"><circle cx="75" cy="20" r="12"/><circle cx="87" cy="42" r="5"/>
+    <circle cx="56" cy="7" r="4"/></g><circle cx="70" cy="16" r="2.5" fill="#fff"/>"""
     )
 
 
@@ -93,76 +92,77 @@ def petal(dark):
 
 
 def ink(dark):
+    """An off-centre, open whirl of concentric pen strokes."""
     color = "#f2f2f2" if dark else "#181818"
-    rings = []
-    for i in range(19):
-        a = i * pi / 19
-        x, y = 48 + 10 * cos(2 * a), 48 + 10 * sin(2 * a)
-        rings.append(
-            f'<ellipse transform="translate({x:.2f} {y:.2f}) rotate({i * 180 / 19:.2f})" rx="35" ry="19"/>'
+    strokes = []
+    for i in range(9):
+        r = 41 - 2.9 * i
+        # Vary the length and centre of each stroke to open the lower edge.
+        a, b = -0.43 + i * 0.16, 5.04 + i * 0.09
+        cx, cy = 46 + i * 0.62, 48 + 0.38 * i
+        strokes.append(
+            f'<path stroke-width="{2.4 - i * 0.115:.2f}" '
+            f'd="M{cx + r * cos(a):.2f} {cy + r * sin(a):.2f} A{r:.2f} {r:.2f} 0 1 1 '
+            f'{cx + r * cos(b):.2f} {cy + r * sin(b):.2f}"/>'
         )
-    return f'<g fill="none" stroke="{color}" stroke-width="1.65">{"".join(rings)}</g>'
+    return (
+        f'<g fill="none" stroke="{color}" transform="rotate(43 48 48)">{"".join(strokes)}</g>'
+        f'<circle cx="81" cy="58" r="6" fill="{color}"/>'
+    )
 
 
 def cyber(dark):
-    ink = "#b7eb91" if dark else "#164832"
-    art = ""
-    for i in range(12):
-        x = 7.3 + i * 7.4
-        h = 5 + 55 * (0.5 + 0.5 * sin(i * 0.64 - 1.12)) ** 2 + 14 * (i / 11)
-        y = 48 - h / 2 + 5 * sin(i * 0.62)
-        art += f'<rect x="{x:.1f}" y="{y:.1f}" width="4.9" height="{h:.1f}" rx="2.45" fill="{ink}"/>'
-    return art
+    """Two offset signal traces. End caps stay visible when the icon is small."""
+    ink, glint = ("#c2f79c", "#59cca4") if dark else ("#145636", "#279c82")
+    bars = []
+    for i, height in enumerate((9, 20, 40, 16, 49, 82, 61, 25, 38, 20, 8)):
+        x = 8 + i * 8
+        start = 48 - height / 2
+        bars.append(
+            f'<path d="M{x} {start:.1f}v{height * 0.62:.1f}" stroke="{ink}"/>'
+            f'<path d="M{x} {start + height * 0.62 + 2:.1f}V{start + height + 2:.1f}" stroke="{glint}"/>'
+        )
+    return f'<g stroke-width="4.5" stroke-linecap="butt">{"".join(bars)}</g>'
 
 
 def orbit(dark):
-    fill = (
-        ["#fff", "#d0e4ff", "#536497", "#151d39", "#a6b2d3"]
-        if dark
-        else ["#fff", "#d5e3ff", "#8ea5df", "#344377", "#1d284f"]
-    )
+    light = "#a0bcff" if dark else "#8298d2"
     return (
-        gradient("metal", *fill, radial=True)
-        + gradient("edge", "#7089c6", "#f5fbff", "#405487")
-        + """
-    <g transform="rotate(-31 48 48)">
-    <ellipse cx="48" cy="48" rx="48" ry="12" fill="none" stroke="url(#edge)" stroke-width="3"/>
-    <circle cx="48" cy="48" r="33" fill="url(#metal)"/>
-    <path d="M1 47C0 63 96 63 95 47" fill="none" stroke="url(#edge)" stroke-width="3.6"/>
-    <circle cx="85" cy="59" r="5" fill="#729fff"/>
-    </g>"""
+        gradient("globe", "#fff", "#c5d9ff", light, "#485b99", "#1b244e", radial=True)
+        + gradient("edge", "#7996db", "#f3f8ff", "#718cc7")
+        + f"""
+    <g transform="rotate(-30 48 48)">
+    <ellipse cx="48" cy="48" rx="51" ry="13" fill="none" stroke="url(#edge)" stroke-width="3"/>
+    <circle cx="48" cy="48" r="32" fill="url(#globe)"/>
+    <path d="M17 42Q49 35 79 42M17 48Q49 40 79 48" fill="none" stroke="#e8f3ff" opacity=".22" stroke-width="2"/>
+    <path d="M-3 48C-2 65 98 65 99 48" fill="none" stroke="url(#edge)" stroke-width="4.3"/>
+    <path d="M0 52Q21 68 84 59" fill="none" stroke="{light}" stroke-width="1.4"/>
+    <circle cx="86" cy="58" r="4.8" fill="#8098fc"/>
+    </g>
+    <path fill="{light}" d="M17 6Q17 16 27 16Q17 16 17 27Q16 16 6 16Q16 16 17 6Z"/>
+    <circle cx="84" cy="76" r="2.8" fill="{light}"/>"""
     )
 
 
 def town(dark):
-    # A hand-cut, uneven sun printed in a single ink.
-    ink = "#f49f74" if dark else "#d16840"
-    ends = [
-        (50, 4),
-        (65, 12),
-        (82, 16),
-        (85, 32),
-        (93, 47),
-        (84, 64),
-        (79, 81),
-        (61, 84),
-        (48, 94),
-        (33, 84),
-        (16, 81),
-        (11, 64),
-        (3, 51),
-        (9, 34),
-        (16, 18),
-        (34, 11),
-    ]
-    strokes = ""
-    for i, (x, y) in enumerate(ends):
-        angle = i * pi / 8
-        dx, dy = 3.4 * cos(angle), 3.4 * sin(angle)
-        strokes += f"M{x - dx:.1f} {y - dy:.1f}l{2 * dx:.1f} {2 * dy:.1f}L{48 + 13 * sin(angle):.1f} {48 - 13 * cos(angle):.1f}Z"
+    """A sunrise over two hills, built from three overlapping ink washes."""
+    terra, ridge = ("#fc9567", "#df754a") if dark else ("#d36b3e", "#a4442d")
+    rays = []
+    for i in range(11):
+        a = pi * (1.0 + i / 10)
+        length = 44 if i % 2 else 40
+        rays.append(
+            f"M{48 + 32 * cos(a):.2f} {51 + 32 * sin(a):.2f}"
+            f"L{48 + length * cos(a):.2f} {51 + length * sin(a):.2f}"
+        )
     return (
-        f'<circle cx="48" cy="48" r="25" fill="{ink}"/><path d="{strokes}" stroke="{ink}" fill="{ink}" stroke-width="2.6"/>'
-        + eyes(46, 46, 13, "#38241f")
+        gradient("day", "#ffd476", "#ffab59", terra, direction='x2="0" y2="1"')
+        + f"""
+    <path fill="none" stroke="{terra}" stroke-width="3.8" d="{"".join(rays)}"/>
+    <path fill="url(#day)" d="M22 54A26 26 0 1 1 74 54Z"/>
+    <path fill="{terra}" d="M5 63Q24 50 51 61Q67 67 91 59Q66 76 44 68Q21 61 5 68Z"/>
+    <path fill="{ridge}" d="M12 75Q26 66 47 74T85 73Q68 87 44 81Q27 74 12 79Z"/>
+    <path stroke="{terra}" d="M36 88h19" stroke-width="3"/>"""
     )
 
 
@@ -193,11 +193,17 @@ def grove(dark):
 
 
 def tide(dark):
-    ink = "#a4caff" if dark else "#2a5289"
-    waves = ""
-    for i in range(10):
-        waves += f"M6 {40 + i * 4}c19 {5 - i * 2} 26 {-52 + i * 2} 46 {-24 + i * 2}S73 {35 + i * 2} 90 {20 + i * 4}"
-    return f'<path d="{waves}" stroke="{ink}" stroke-width="2.4" fill="none"/>'
+    """An engraved swell beneath a small amber moon."""
+    ink, sea = ("#c8d6ff", "#7faceb") if dark else ("#283d77", "#3e77ba")
+    waves = []
+    for i in range(8):
+        y = 48 + 5 * i
+        waves.append(f"M5 {y}C30 {y - 5} 29 {y - 37} 50 {y - 29}S69 {y + 5} 91 {y - 16}")
+    return (
+        gradient("indigo", ink, sea, ink, direction='x2="1" y2=".3"')
+        + f'<path d="{"".join(waves)}" stroke="url(#indigo)" stroke-width="2.75" fill="none"/>'
+        + '<circle cx="71" cy="16" r="9" fill="#dea766"/>'
+    )
 
 
 MARKS = {f.__name__: f for f in (atlas, aurora, ocean, petal, ink, cyber, orbit, town, grove, tide)}

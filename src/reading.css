@@ -1,0 +1,52 @@
+/* Only raw Markdown needs this. Leave Live Preview's grid, resize handles
+   and text selections to Obsidian. */
+@container nk-note (max-width: 480px) {
+  .markdown-source-view.mod-cm6:not(.is-live-preview) .cm-content .cm-line.HyperMD-table-row {
+    min-width: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  /* Short notes without a scroll range leave the progress line hidden.
+     A split pane must never bind to the timeline of its neighbour. */
+  @supports (timeline-scope: --nk-page) and (animation-timeline: --nk-page) {
+    .workspace-leaf-content[data-type="markdown"] { timeline-scope: --nk-page; }
+    .workspace-leaf-content[data-type="markdown"][data-mode="preview"] > .view-content
+    > .markdown-reading-view > .markdown-preview-view,
+    .workspace-leaf-content[data-type="markdown"][data-mode="source"] > .view-content
+    > .markdown-source-view > .cm-editor > .cm-scroller {
+      scroll-timeline: --nk-page block;
+    }
+    .workspace-leaf-content[data-type="markdown"]:is([data-mode="source"],[data-mode="preview"]) > .view-header::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      inset-block-end: 0;
+      inset-inline-start: 0;
+      width: 100%;
+      height: var(--nk-meter-height, 2px);
+      border-radius: var(--nk-meter-radius, 2px);
+      background: var(--nk-meter-paint, linear-gradient(90deg, var(--nk-hover), var(--nk-accent)));
+      transform: scaleX(0);
+      transform-origin: left;
+      animation: nk-page-progress auto linear both;
+      animation-timeline: --nk-page;
+    }
+    .workspace-leaf-content[data-type="markdown"]:dir(rtl) > .view-header::after {
+      transform-origin: right;
+    }
+    @keyframes nk-page-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+  }
+  .workspace-leaf-content[data-type="markdown"] input.task-list-item-checkbox {
+    transition: scale .26s cubic-bezier(.2,1.55,.4,1), box-shadow .3s ease, background-color .14s;
+  }
+  .workspace-leaf-content[data-type="markdown"] input.task-list-item-checkbox:active {
+    scale: .81;
+    box-shadow: 0 0 0 .32em var(--nk-tint);
+    transition-duration: .06s;
+  }
+}

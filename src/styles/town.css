@@ -1,7 +1,9 @@
 /* A quiet book page, generous inner margins and a narrow cloth bookmark. */
 body.theme-light, body.theme-dark {
-  --nk-gesture: rotate(15deg) scale(1.06);
-  --nk-mark-size: 50px;
+  --nk-gesture: translateY(-3px) scale(1.07);
+  --nk-mark-size: 58px;
+  --nk-mark-margin: 0 0 5px;
+  --nk-meter-paint: linear-gradient(90deg, var(--nk-border), #da965d 68%, var(--nk-accent));
   --nk-tracking: .015em;
   --inline-title-size: 2.04em;
   --inline-title-weight: 575;
@@ -14,6 +16,7 @@ body.theme-light, body.theme-dark {
   --tag-border-width: 1px;
   --tag-color: var(--nk-muted);
   --nav-item-radius: 3px;
+  --nav-item-parent-padding: 8px 8px 8px 24px;
   --nav-item-padding: 6px 8px 6px 24px;
   --nav-item-background-active: var(--nk-hover);
   --nav-item-color-active: var(--nk-text);
@@ -29,28 +32,99 @@ body.theme-light, body.theme-dark {
   --code-background: var(--nk-side);
   --callout-padding: 9px 18px;
 }
-.mod-root .workspace-tab-header, .mod-sidedock .nav-folder-title { font-family: var(--inline-title-font); }
-.mod-sidedock .nav-folder-title { font-size: 15px; letter-spacing: .04em; }
+.mod-root .workspace-tab-header { font-family: var(--inline-title-font); }
+/* A bound volume, a thin pamphlet, and the bookmark of the open page. */
+.nav-files-container .nav-folder-title[data-path]:not([data-path*="/"]) {
+  font-family: var(--inline-title-font);
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: .035em;
+  color: var(--nk-accent);
+}
+.nav-files-container .nav-folder-title[data-path*="/"] {
+  --nav-item-parent-padding: 6px 8px 6px 24px;
+  color: var(--nk-text);
+  font-size: var(--nav-item-size);
+  font-weight: 550;
+}
+.nav-files-container .nav-folder-title[data-path] .nav-folder-title-content:not([contenteditable])::before {
+  content: "";
+  display: inline-block;
+  margin-inline-end: .58em;
+  width: .73em;
+  height: .95em;
+  vertical-align: -.1em;
+  border-radius: 2px 1px 1px 2px;
+  background:
+    linear-gradient(var(--nk-side) 0 0) 32% center / 1px 100% no-repeat,
+    linear-gradient(var(--nk-side) 0 0) right 1px bottom 1px / 74% 1px no-repeat,
+    currentColor;
+  pointer-events: none;
+}
+.nav-files-container .nav-folder-title[data-path*="/"] .nav-folder-title-content:not([contenteditable])::before {
+  width: .62em;
+  height: .78em;
+  vertical-align: -.04em;
+  background: none;
+  border: 1px solid currentColor;
+  border-inline-start-width: 2px;
+  opacity: .75;
+}
+.nav-files-container .nav-folder:has(.nav-file-title.is-active) > .nav-folder-title {
+  color: var(--nk-accent);
+}
+.nav-files-container .nav-folder:has(.nav-file-title.is-active) > .nav-folder-title:not([data-path*="/"]) {
+  box-shadow: inset 3px 0 var(--nk-accent);
+  background-image: linear-gradient(90deg, var(--nk-tint), transparent);
+}
 .mod-sidedock .nav-file-title-content:not([contenteditable])::before {
   width: .57em; height: .94em; vertical-align: 0; mask: none; opacity: .4;
   clip-path: polygon(0 0,100% 0,100% 100%,50% 70%,0 100%);
 }
 .mod-sidedock .nav-file-title.is-active .nav-file-title-content::before { color: var(--nk-accent); opacity: 1; }
+/* Two inset stitches on the fore edge leave the tab's hit targets intact. */
+.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-inner {
+  background-image: linear-gradient(var(--nk-accent) 0 0), linear-gradient(var(--nk-border) 0 0);
+  background-position: 1px center, 5px center;
+  background-size: 2px 0, 1px 0;
+  background-repeat: no-repeat;
+}
+.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background-size: 2px 75%, 1px 75%;
+}
 .markdown-rendered .callout[data-callout="tip"] {
   border: none; border-inline-start: 2px solid var(--nk-accent);
-  background: transparent; border-radius: 0;
+  background: linear-gradient(90deg, var(--nk-tint), transparent) left center / 54% 100% no-repeat;
+  border-radius: 0;
 }
 .markdown-rendered .callout-title { font-family: var(--font-text); }
 .markdown-rendered blockquote { color: var(--nk-muted); }
-.markdown-preview-view .el-table > table :is(td, th) { font-variant-numeric: tabular-nums; }
-.markdown-preview-view .el-table > table th { border-block: 1px solid var(--nk-muted); color: var(--nk-text); }
-.markdown-rendered hr { width: 25%; margin-inline: auto; }
+.markdown-preview-view :is(.el-table, .el-table > .table-wrapper) > table :is(td, th) {
+  font-variant-numeric: tabular-nums;
+}
+.markdown-preview-view :is(.el-table, .el-table > .table-wrapper) > table th {
+  border-block: 1px solid var(--nk-muted);
+  color: var(--nk-text);
+}
+@media (forced-colors: none) {
+  .markdown-rendered hr {
+    width: 30%;
+    height: 9px;
+    margin-inline: auto;
+    border: none;
+    background:
+      radial-gradient(circle at center, var(--nk-accent) 3px, transparent 3.5px),
+      linear-gradient(90deg, transparent, var(--nk-border) 25%, var(--nk-border) calc(50% - 10px),
+        transparent calc(50% - 10px) calc(50% + 10px), var(--nk-border) calc(50% + 10px),
+        var(--nk-border) 75%, transparent) center / 100% 1px no-repeat;
+  }
+}
 @container nk-note (min-width: 820px) {
   .markdown-preview-view.is-readable-line-width,
   .markdown-source-view.mod-cm6.is-readable-line-width .cm-scroller {
     background: linear-gradient(90deg, var(--nk-side) calc(50% - 390px),
       var(--nk-border) calc(50% - 390px) calc(50% - 389px),
-      var(--nk-bg) calc(50% - 389px) calc(50% + 389px),
+      var(--nk-tint) calc(50% - 389px), var(--nk-bg) calc(50% - 372px) calc(50% + 389px),
       var(--nk-border) calc(50% + 389px) calc(50% + 390px), var(--nk-side) calc(50% + 390px));
   }
 }
@@ -60,7 +134,48 @@ body.theme-light, body.theme-dark {
     background: var(--nk-raised); box-shadow: 4px 4px var(--nk-side), 5px 5px var(--nk-border);
   }
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .mod-sidedock .nav-file-title-content::before { transform-origin: center top; transition: transform .2s ease; }
-  .mod-sidedock .nav-file-title:hover .nav-file-title-content::before { transform: scaleY(1.18); }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @keyframes nk-town-sunrise {
+    from { opacity: .1; transform: translateY(35%); clip-path: inset(0 0 35%); }
+    to { opacity: 1; transform: translateY(0); clip-path: inset(0); }
+  }
+  body.show-inline-title .workspace-leaf .workspace-leaf-content[data-type="markdown"][data-mode="preview"]
+  .mod-header:has(> .inline-title)::before,
+  body.show-inline-title .workspace-leaf.mod-active .workspace-leaf-content[data-type="markdown"][data-mode="source"]
+  .cm-sizer:has(> .inline-title)::before,
+  .workspace-leaf.mod-active .empty-state-container:has(> .empty-state-action-list)::before {
+    animation: nk-town-sunrise .78s cubic-bezier(.22,.65,.21,1) backwards;
+    transition: translate .36s ease, scale .36s ease;
+  }
+  body.show-inline-title .workspace-leaf.mod-active .workspace-leaf-content[data-type="markdown"]
+  :is(.mod-header,.cm-sizer):has(> .inline-title:is(:hover,:focus-visible))::before,
+  .workspace-leaf.mod-active .empty-state-container:has(.empty-state-action:is(:hover,:focus-visible))::before {
+    translate: 0 -3px;
+    scale: 1.07;
+  }
+  .nav-files-container .nav-folder-title-content:not([contenteditable])::before {
+    transform-origin: left bottom;
+    transition: rotate .28s cubic-bezier(.22,.9,.3,1.4);
+  }
+  .nav-files-container .nav-folder:not(.is-collapsed) > .nav-folder-title .nav-folder-title-content::before {
+    rotate: -9deg;
+  }
+  .mod-sidedock .nav-file-title-content:not([contenteditable])::before {
+    transform-origin: center top;
+    transition: transform .22s ease, opacity .22s ease;
+  }
+  .mod-sidedock .nav-file-title:is(:hover,.has-focus,.is-active) .nav-file-title-content::before {
+    transform: scaleY(1.16);
+    opacity: 1;
+  }
+  .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-inner {
+    transition: background-size .32s ease, background-color .18s ease, box-shadow .2s ease;
+  }
+  .markdown-preview-view .callout[data-callout="tip"] { transition: background-size .42s ease; }
+  .markdown-preview-view .callout[data-callout="tip"]:is(:hover,:focus-within) { background-size: 100% 100%; }
+  .markdown-preview-view a.internal-link {
+    background: linear-gradient(var(--nk-hover) 0 0) left 88% / 0% .48em no-repeat;
+    transition: background-size .3s ease;
+  }
+  .markdown-preview-view a.internal-link:is(:hover,:focus-visible) { background-size: 100% .48em; }
 }

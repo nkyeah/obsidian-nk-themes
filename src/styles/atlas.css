@@ -1,7 +1,7 @@
 /* Color-coded file rail and a large, single-surface Material notebook. */
 body.theme-light, body.theme-dark {
   --nk-gesture: translateY(-4px) rotate(-10deg);
-  --nk-mark-size: 46px;
+  --nk-mark-size: 48px;
   --nk-mark-margin: 0 0 calc(-1 * var(--nk-mark-size));
   --nk-title-inset: 62px 0;
   --inline-title-weight: 620;
@@ -19,7 +19,14 @@ body.theme-light, body.theme-dark {
   --callout-radius: 20px;
   --tag-radius: 24px;
   --blockquote-border-thickness: 0px;
-  --nk-toolbar-gap: 8px;
+  --nk-blue: #4285ef;
+  --nk-red: #ed6858;
+  --nk-yellow: #ebb023;
+  --nk-green: #25a275;
+  --nk-meter-paint: linear-gradient(90deg, var(--nk-blue) 25%, var(--nk-red) 25% 50%,
+    var(--nk-yellow) 50% 75%, var(--nk-green) 75%);
+  --nk-meter-height: 3px;
+  --nk-meter-radius: 3px;
 }
 body.theme-light { --nk-honey: #78500c; }
 body.theme-dark { --nk-honey: #ffdf9d; }
@@ -35,20 +42,68 @@ body.theme-dark { --nk-honey: #ffdf9d; }
   }
 }
 .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-title { color: var(--nk-accent); }
+.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background-image: var(--nk-meter-paint);
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 32px 2px;
+}
 .mod-sidedock .nav-header .nav-buttons-container {
   background: var(--nk-hover);
-  width: fit-content; margin-inline: auto; padding: 4px 10px;
+  width: fit-content; margin-inline: auto; padding: 4px 6px;
   border-radius: 30px;
 }
-.mod-sidedock .nav-folder { --nk-folder: #4285ef; }
-.mod-sidedock .nav-folder:nth-child(4n+2) { --nk-folder: #ef705d; }
-.mod-sidedock .nav-folder:nth-child(4n+3) { --nk-folder: #edac20; }
-.mod-sidedock .nav-folder:nth-child(4n+4) { --nk-folder: #29a476; }
-.mod-sidedock .nav-folder-title-content:not([contenteditable])::before {
-  content: ""; display: inline-block; width: 14px; height: 11px;
-  margin-inline-end: .62em; background: var(--nk-folder);
+/* A parent and its descendants share a swatch. Only the parent gets a tile. */
+.nav-files-container { --nk-folder: var(--nk-blue); }
+.nav-files-container .nav-folder:nth-child(4n+2):has(> .nav-folder-title[data-path]:not([data-path*="/"])) {
+  --nk-folder: var(--nk-red);
+}
+.nav-files-container .nav-folder:nth-child(4n+3):has(> .nav-folder-title[data-path]:not([data-path*="/"])) {
+  --nk-folder: var(--nk-yellow);
+}
+.nav-files-container .nav-folder:nth-child(4n+4):has(> .nav-folder-title[data-path]:not([data-path*="/"])) {
+  --nk-folder: var(--nk-green);
+}
+.nav-files-container .nav-folder-title[data-path]:not([data-path*="/"]) {
+  font-size: 14.5px;
+  font-weight: 650;
+  background-color: color-mix(in srgb, var(--nk-folder) 10%, var(--nk-side));
+  border-radius: 8px 18px 18px 8px;
+  margin-block: 4px 3px;
+}
+.nav-files-container .nav-folder-title-content:not([contenteditable])::before {
+  content: "";
+  display: inline-block;
+  width: 1.08em;
+  height: .92em;
+  vertical-align: -.07em;
+  margin-inline-end: .6em;
+  background: linear-gradient(color-mix(in srgb, var(--nk-folder) 84%, black) 35%, var(--nk-folder) 35%);
   border-radius: 2px;
-  clip-path: polygon(0 0,40% 0,55% 18%,100% 18%,100% 100%,0 100%);
+  clip-path: polygon(0 0, 40% 0, 55% 18%, 100% 18%, 100% 100%, 0 100%);
+}
+.nav-files-container .nav-folder-title[data-path*="/"] {
+  font-size: 13.5px;
+  font-weight: 560;
+  padding-block: 6px;
+}
+.nav-files-container .nav-folder-title[data-path*="/"] .nav-folder-title-content:not([contenteditable])::before {
+  width: .84em;
+  height: .78em;
+  background: transparent;
+  border: 2px solid color-mix(in srgb, var(--nk-folder) 80%, var(--nk-text));
+  border-radius: 2px 4px;
+  clip-path: none;
+  vertical-align: -.015em;
+}
+.nav-files-container .nav-folder:has(.nav-file-title.is-active) > .nav-folder-title {
+  color: var(--nk-accent);
+}
+.nav-files-container .nav-folder:has(.nav-file-title.is-active) > .nav-folder-title:not([data-path*="/"]) {
+  box-shadow: inset 3px 0 var(--nk-folder);
+}
+.nav-files-container .nav-folder-title[data-path]:not([data-path*="/"]):is(:hover,.has-focus) {
+  background-color: color-mix(in srgb, var(--nk-folder) 17%, var(--nk-side));
 }
 .mod-sidedock .nav-file-title.is-active:is(:hover, .has-focus) {
   color: var(--nk-bg); background: var(--nk-accent);
@@ -61,14 +116,21 @@ body.theme-dark { --nk-honey: #ffdf9d; }
   --tag-color: var(--nk-honey);
   --tag-background: color-mix(in srgb, #f9b523 15%, var(--nk-bg));
 }
+.markdown-rendered .tag:nth-of-type(4) {
+  --tag-color: var(--nk-text);
+  --tag-background: color-mix(in srgb, var(--nk-red) 14%, var(--nk-bg));
+}
 .markdown-rendered blockquote { border-radius: 14px; }
 .markdown-rendered .callout[data-callout="tip"] .callout-title { gap: 8px; }
 @container nk-note (min-width: 560px) {
   .markdown-rendered .callout[data-callout="tip"] .callout-content { padding-inline-start: 24px; }
 }
-.markdown-preview-view .el-table > table > thead > tr > th:nth-child(n) { background: var(--nk-side); color: var(--nk-text); border: 0; }
-.markdown-preview-view .el-table > table th:first-child { border-radius: 12px 0 0 12px; }
-.markdown-preview-view .el-table > table th:last-child { border-radius: 0 12px 12px 0; }
+.markdown-preview-view :is(.el-table, .el-table > .table-wrapper) > table > thead > tr > th:nth-child(n) {
+  background: var(--nk-side); color: var(--nk-text); border: 0;
+}
+.markdown-preview-view .el-table th:first-child { border-radius: 12px 0 0 12px; }
+.markdown-preview-view .el-table th:last-child { border-radius: 0 12px 12px 0; }
+.markdown-preview-view .el-table th:only-child { border-radius: 12px; }
 @container nk-start (min-height: 380px) and (min-width: 540px) {
   .empty-state-container:has(> .empty-state-action-list) { width: 472px; }
   .empty-state-container .empty-state-action-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -78,7 +140,56 @@ body.theme-dark { --nk-honey: #ffdf9d; }
   }
   .empty-state-action-list .empty-state-action:first-child { background-color: var(--nk-hover); }
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .mod-sidedock .nav-folder-title-content::before { transition: transform .18s ease; }
-  .mod-sidedock .nav-folder-title:hover .nav-folder-title-content::before { transform: translateY(-1px) rotate(-8deg); }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  /* Reveal one quadrant at a time. The four masks overlap at fractional zoom. */
+  @keyframes nk-atlas-assemble {
+    0%   { mask-size: 0 0, 0 0, 0 0, 0 0; transform: scale(.8) rotate(-12deg); }
+    28%  { mask-size: 51% 51%, 24% 24%, 0 0, 0 0; }
+    48%  { mask-size: 51% 51%, 51% 51%, 0 0, 33% 33%; }
+    70%  { mask-size: 51% 51%, 51% 51%, 38% 38%, 51% 51%; transform: scale(1.04) rotate(2deg); }
+    100% { mask-size: 51% 51%, 51% 51%, 51% 51%, 51% 51%; transform: none; }
+  }
+  @keyframes nk-atlas-swatch {
+    from { background-size: 0 2px; }
+    65% { background-size: 48px 2px; }
+    to { background-size: 32px 2px; }
+  }
+  body.show-inline-title .workspace-leaf .workspace-leaf-content[data-type="markdown"][data-mode="preview"]
+  .mod-header:has(> .inline-title)::before,
+  body.show-inline-title .workspace-leaf.mod-active .workspace-leaf-content[data-type="markdown"][data-mode="source"]
+  .cm-sizer:has(> .inline-title)::before,
+  .workspace-leaf.mod-active .empty-state-container:has(> .empty-state-action-list)::before {
+    --nk-tile: linear-gradient(black 0 0);
+    mask-image: var(--nk-tile), var(--nk-tile), var(--nk-tile), var(--nk-tile);
+    mask-position: left top, right top, left bottom, right bottom;
+    mask-repeat: no-repeat;
+    mask-size: 51% 51%;
+    animation: nk-atlas-assemble .6s cubic-bezier(.24,.74,.3,1) backwards;
+    transition: rotate .25s ease;
+  }
+  .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner {
+    animation: nk-atlas-swatch .36s ease-out;
+  }
+  .nav-files-container .nav-folder-title-content::before {
+    transition: transform .24s ease, border-radius .24s ease;
+    transform-origin: left bottom;
+  }
+  .nav-files-container .nav-folder:not(.is-collapsed) > .nav-folder-title .nav-folder-title-content::before {
+    transform: skewX(-9deg);
+  }
+  .markdown-preview-view .el-table tbody tr td { transition: background-color .14s ease; }
+  @media (hover: hover) {
+    body.show-inline-title .workspace-leaf-content[data-type="markdown"]
+    :is(.mod-header,.cm-sizer):has(> .inline-title:is(:hover,:focus-visible))::before,
+    .empty-state-container:has(.empty-state-action:is(:hover,:focus-visible))::before { rotate: 9deg; }
+    .nav-files-container .nav-folder-title:hover .nav-folder-title-content::before {
+      transform: translateY(-1px) rotate(-6deg);
+    }
+    .markdown-rendered a.tag:hover { box-shadow: inset 0 0 0 1px currentColor; }
+    .markdown-preview-view .el-table tbody tr:hover td { background-color: var(--nk-tint); }
+    .empty-state-action-list .empty-state-action .text-button-icon {
+      transition: scale .23s cubic-bezier(.2,1.45,.55,1);
+    }
+    .empty-state-action-list .empty-state-action:hover .text-button-icon { scale: 1.16; }
+  }
 }

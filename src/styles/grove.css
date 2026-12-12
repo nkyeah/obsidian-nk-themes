@@ -33,8 +33,7 @@ body.theme-light, body.theme-dark {
   --nk-guide: color-mix(in srgb, var(--nk-muted) 28%, var(--nk-side));
   --nav-indentation-guide-color: var(--nk-guide);
   --nav-indentation-guide-color-active: var(--nk-accent);
-  --nav-item-children-padding-start: 6px;
-  --nav-item-children-margin-start: 12px;
+  --nk-path: color-mix(in srgb, var(--nk-accent) 62%, var(--nk-side));
   --nav-item-margin-bottom: 2px;
   --nav-item-parent-padding: 6px 8px 6px 24px;
   --nav-item-padding: 5px 8px 5px 24px;
@@ -42,7 +41,6 @@ body.theme-light, body.theme-dark {
   --nav-item-weight-active: 600;
   --nk-selected-shadow: none;
   --nav-item-background-active: transparent;
-  container: nk-index / inline-size;
 }
 .nav-files-container .nav-folder-title {
   --nk-index: var(--nk-accent);
@@ -123,30 +121,6 @@ body.theme-light, body.theme-dark {
 .nav-files-container .nav-file-title.is-active .nav-file-title-content:not([contenteditable])::before {
   opacity: 1;
 }
-/* The native indentation and full-width hit areas stay intact. Branches
-   start on the same border no matter how many directories are open. */
-.nav-files-container .nav-folder-children {
-  --nk-line: var(--nk-guide);
-  border-inline-start-color: var(--nk-line);
-}
-.nav-files-container .nav-folder-children:has(.nav-file-title.is-active) {
-  --nk-line: color-mix(in srgb, var(--nk-accent) 62%, var(--nk-side));
-}
-.nav-files-container .nav-folder-children > .tree-item { position: relative; }
-.nav-files-container .nav-folder-children > .tree-item::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: calc(-1 * var(--nav-item-children-padding-start) - 1px);
-  top: 15px;
-  width: calc(var(--nav-item-children-padding-start) + 4px);
-  height: 1px;
-  background-color: var(--nk-line);
-  pointer-events: none;
-}
-.nav-files-container .nav-folder-children > .nav-file::before {
-  width: calc(var(--nav-item-children-padding-start) + 16px);
-  top: 14px;
-}
 .nav-files-container .nav-folder:has(.nav-file-title.is-active) > .nav-folder-title {
   color: var(--nk-accent);
 }
@@ -174,21 +148,6 @@ body.theme-dark .nav-files-container .nav-folder:has(.nav-file-title.is-active) 
 .nav-files-container .nav-folder-title:not([data-path*="/"]):is(:hover,.has-focus) {
   box-shadow: inset -9px 0 var(--nk-edge), 0 2px 5px #18200910;
 }
-.workspace-leaf.mod-active .nav-files-container
-:is(.nav-folder-title,.nav-file-title):is(.has-focus,.is-selected,:focus-visible) {
-  outline: 1px solid currentColor;
-  outline-offset: -1px;
-}
-@container nk-index (max-width: 210px) {
-  .nav-files-container .nav-folder-children {
-    --nav-item-children-margin-start: 10px;
-    --nav-item-children-padding-start: 3px;
-  }
-  .nav-folder-children .nav-folder-children .nav-folder-title .nav-folder-title-content:not([contenteditable])::before {
-    display: none;
-  }
-}
-
 .mod-root .workspace-tab-header.is-active { border-top: 2px solid var(--nk-accent); }
 @container nk-note (min-width: 600px) {
   .markdown-preview-view, .markdown-source-view.mod-cm6 .cm-scroller {
@@ -268,9 +227,6 @@ body.theme-dark .nav-files-container .nav-folder:has(.nav-file-title.is-active) 
   }
   .nav-files-container .nav-folder:not(.is-collapsed) > .nav-folder-title .nav-folder-title-content::before {
     rotate: -6deg;
-  }
-  .nav-files-container .nav-folder-children {
-    transition: border-color .22s ease;
   }
   .markdown-rendered .el-h2 h2 {
     background-image:

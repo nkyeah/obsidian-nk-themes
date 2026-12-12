@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.3.0 — 2026-12-13
+
+- Updated all ten themes together. Trail Atlas, Aurora Glass, Abyssal Bloom, Ink Passage, Neon Circuit, Lunar Orbit, Lantern Lane and Indigo Tide have new illustrations and individual motion for opening a note.
+- Made the distinction between top-level folders, subfolders and notes visible through shape, weight and branch guides. Silk Peony uses blossoms, leaves and diamonds.
+- Kept file tree indentation stable while resizing the sidebar. This fixes clipped selection backgrounds on deeply nested rows, including in Olive Grove.
+- Added per-pane scroll progress and narrow source-table wrapping to the eight new designs. Silk Peony shares the horizontal progress line and Olive Grove keeps its margin bookmark. Reduced motion leaves the artwork static.
+- Preserved the folding area beside Indigo Tide's margin headings and tested the ten themes in 300 desktop layouts and 40 file tree configurations.
+
 ## 4.2.0 — 2026-12-12
 
 - Updated Olive Grove only. Silk Peony remains at 4.1.0 and the other eight themes remain at 4.0.0.

@@ -34,7 +34,11 @@ def css(spec):
         rows = [f"  --{key}: {value};" for key, value in props.items()]
         blocks.append(f"body.theme-{mode} {{\n" + "\n".join(rows) + "\n}")
     blocks.append((SRC / "common.css").read_text(encoding="utf8").strip())
-    styles = (SRC / "styles" / f"{spec.id}.css").read_text(encoding="utf8").strip()
+    sheets = [SRC / "navigation.css"]
+    if spec.id != "grove":  # Grove has a vertical bookmark in the punched margin.
+        sheets.append(SRC / "reading.css")
+    sheets.append(SRC / "styles" / f"{spec.id}.css")
+    styles = "\n\n".join(sheet.read_text(encoding="utf8").strip() for sheet in sheets)
     blocks.append("@media screen {\n" + indent(styles, "  ") + "\n}")
     # Some marks deliberately keep the same ink in both schemes.
     for mode in ("dark", "light"):
@@ -84,6 +88,10 @@ def files(spec):
         "authorUrl": "https://github.com/nkyeah",
     }
     versions = {"2.0.0": "1.10.6", "3.0.0": "1.10.6", "4.0.0": "1.10.6"}
+    if spec.id == "petal":
+        versions["4.1.0"] = "1.10.6"
+    if spec.id == "grove":
+        versions["4.2.0"] = "1.10.6"
     versions[spec.version] = MIN_APP
     if spec.id in ("aurora", "ocean", "cyber"):
         versions = {"1.1.0": "1.10.6", **versions}

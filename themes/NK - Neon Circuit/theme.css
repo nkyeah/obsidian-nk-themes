@@ -1,4 +1,4 @@
-/* NK - Neon Circuit | 脉冲 | v4.0.0 | MIT License */
+/* NK - Neon Circuit | 脉冲 | v4.3.0 | MIT License */
 
 body.theme-dark {
   --nk-bg: #16181a;
@@ -442,9 +442,123 @@ body.theme-light, body.theme-dark {
 }
 
 @media screen {
+  /* File explorer geometry. Preserve the full-width hit areas maintained by
+     Obsidian and draw the hierarchy inside its native indentation. */
+  .nav-files-container {
+    container: nk-index / inline-size;
+    padding-inline: 9px;
+    /* Obsidian caches a negative inline margin when it mounts each row.
+       Changing the indent on resize would shift the hit area off the edge. */
+    --nav-item-children-padding-start: 5px;
+    --nav-item-children-margin-start: 10px;
+    --nk-guide: color-mix(in srgb, var(--nav-item-color) 25%, transparent);
+    --nk-path: color-mix(in srgb, var(--nav-item-color) 64%, transparent);
+  }
+  .nav-files-container .nav-folder-children {
+    --nk-branch: var(--nk-guide);
+    border-inline-start-color: var(--nk-branch);
+  }
+  .nav-files-container .nav-folder-children:has(.nav-file-title.is-active) {
+    --nk-branch: var(--nk-path);
+  }
+  .nav-files-container .nav-folder-children > .tree-item {
+    position: relative;
+  }
+  /* Draw the small elbow just before the chevron, never over a control. */
+  .nav-files-container .nav-folder-children > .tree-item::before {
+    content: "";
+    position: absolute;
+    top: var(--nk-branch-y, 15px);
+    inset-inline-start: calc(-1 * var(--nav-item-children-padding-start) - 1px);
+    width: calc(var(--nav-item-children-padding-start) + 4px);
+    height: 1px;
+    background-color: var(--nk-branch);
+    pointer-events: none;
+  }
+  .nav-files-container .nav-folder-children > .nav-file::before {
+    top: var(--nk-file-branch-y, 14px);
+    width: calc(var(--nav-item-children-padding-start) + 16px);
+  }
+  .workspace-leaf.mod-active .nav-files-container
+  :is(.nav-folder-title,.nav-file-title):is(.has-focus,.is-selected,:focus-visible) {
+    outline: 1px solid currentColor;
+    outline-offset: -2px;
+  }
+  @container nk-index (max-width: 210px) {
+    .nav-files-container .nav-folder-children .nav-folder-children
+    .nav-folder-title .nav-folder-title-content:not([contenteditable])::before,
+    .nav-files-container .nav-folder-children .nav-folder-children
+    .nav-file-title .nav-file-title-content:not([contenteditable])::before {
+      display: none;
+    }
+    .nav-files-container .nav-folder-children :is(.nav-folder-title,.nav-file-title) {
+      padding-inline-end: 4px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .nav-files-container .nav-folder-children { transition: border-color .2s ease; }
+    .nav-files-container .nav-folder-children > .tree-item::before { transition: background-color .2s ease; }
+  }
+
+  /* Only raw Markdown needs this. Leave Live Preview's grid, resize handles
+     and text selections to Obsidian. */
+  @container nk-note (max-width: 480px) {
+    .markdown-source-view.mod-cm6:not(.is-live-preview) .cm-content .cm-line.HyperMD-table-row {
+      min-width: 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    /* Short notes without a scroll range leave the progress line hidden.
+       A split pane must never bind to the timeline of its neighbour. */
+    @supports (timeline-scope: --nk-page) and (animation-timeline: --nk-page) {
+      .workspace-leaf-content[data-type="markdown"] { timeline-scope: --nk-page; }
+      .workspace-leaf-content[data-type="markdown"][data-mode="preview"] > .view-content
+      > .markdown-reading-view > .markdown-preview-view,
+      .workspace-leaf-content[data-type="markdown"][data-mode="source"] > .view-content
+      > .markdown-source-view > .cm-editor > .cm-scroller {
+        scroll-timeline: --nk-page block;
+      }
+      .workspace-leaf-content[data-type="markdown"]:is([data-mode="source"],[data-mode="preview"]) > .view-header::after {
+        content: "";
+        position: absolute;
+        pointer-events: none;
+        inset-block-end: 0;
+        inset-inline-start: 0;
+        width: 100%;
+        height: var(--nk-meter-height, 2px);
+        border-radius: var(--nk-meter-radius, 2px);
+        background: var(--nk-meter-paint, linear-gradient(90deg, var(--nk-hover), var(--nk-accent)));
+        transform: scaleX(0);
+        transform-origin: left;
+        animation: nk-page-progress auto linear both;
+        animation-timeline: --nk-page;
+      }
+      .workspace-leaf-content[data-type="markdown"]:dir(rtl) > .view-header::after {
+        transform-origin: right;
+      }
+      @keyframes nk-page-progress {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+    }
+    .workspace-leaf-content[data-type="markdown"] input.task-list-item-checkbox {
+      transition: scale .26s cubic-bezier(.2,1.55,.4,1), box-shadow .3s ease, background-color .14s;
+    }
+    .workspace-leaf-content[data-type="markdown"] input.task-list-item-checkbox:active {
+      scale: .81;
+      box-shadow: 0 0 0 .32em var(--nk-tint);
+      transition-duration: .06s;
+    }
+  }
+
   /* A compact code workspace with a ruled gutter, cursor line and data grid. */
   body.theme-light, body.theme-dark {
     --nk-gesture: scale(.9,1.24);
+    --nk-meter-paint: repeating-linear-gradient(90deg, var(--nk-accent) 0 11px, transparent 11px 13px);
+    --nk-meter-height: 3px;
+    --nk-meter-radius: 0;
     --nk-mono: "Cascadia Code", Consolas, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", monospace;
     --nk-mark-size: 36px;
     --nk-mark-margin: 0 0 calc(-1 * var(--nk-mark-size));
@@ -484,16 +598,81 @@ body.theme-light, body.theme-dark {
     --status-bar-background: var(--nk-side);
     --status-bar-radius: 0;
   }
-  .mod-root .workspace-tab-header.is-active { border-top: 2px solid var(--nk-accent); }
+  .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner {
+    background-image: repeating-linear-gradient(90deg, var(--nk-accent) 0 8px, transparent 8px 10px);
+    background-position: left top;
+    background-repeat: no-repeat;
+    background-size: 0 2px;
+  }
+  .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:is(:hover,:focus-visible)
+  .workspace-tab-header-inner { background-size: 28px 2px; }
+  .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active
+  .workspace-tab-header-inner { background-size: 100% 2px; }
   .mod-sidedock .nav-file-title:not(.is-active):hover { box-shadow: inset 2px 0 var(--nk-accent); }
   .mod-root .view-header, .mod-sidedock .nav-header { border-bottom: 1px solid var(--nk-border); }
-  .mod-sidedock .nav-files-container { padding-inline: 4px; }
+  .mod-sidedock .nav-files-container {
+    --nk-path: color-mix(in srgb, var(--nk-accent) 75%, transparent);
+    --nk-branch-y: 13px;
+    --nk-file-branch-y: 12px;
+  }
   .mod-sidedock .nav-folder-title, .mod-root .workspace-tab-header, .status-bar,
   .markdown-rendered :is(.tag,table), .metadata-property-key { font-family: var(--nk-mono); }
   .mod-sidedock .nav-file-title-content:not([contenteditable])::before {
     mask: none; width: .52em; height: .52em; vertical-align: .12em; border-radius: 1px;
   }
-  .mod-sidedock .nav-folder-children { border-inline-start-color: var(--nk-border); }
+  /* Channel meters identify workspaces, slashes mark their subdirectories. */
+  .nav-files-container .nav-folder-title[data-path]:not([data-path*="/"]) {
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: .035em;
+    margin-block-start: 5px;
+    padding-block: 6px;
+    color: var(--nk-text);
+    background-color: color-mix(in srgb, var(--nk-accent) 7%, transparent);
+    box-shadow: inset 0 1px var(--nk-border), inset 0 -1px var(--nk-border);
+  }
+  .nav-files-container .nav-folder-title[data-path]:not([data-path*="/"]):is(:hover,.has-focus,.is-selected),
+  .nav-files-container .nav-folder:has(.nav-file-title.is-active)
+  > .nav-folder-title[data-path]:not([data-path*="/"]) {
+    background-color: color-mix(in srgb, var(--nk-accent) 13%, transparent);
+    color: var(--nk-accent);
+  }
+  .nav-files-container .nav-folder-title[data-path]:not([data-path*="/"])
+  .nav-folder-title-content:not([contenteditable])::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 11px;
+    margin-inline-end: .58em;
+    color: var(--nk-accent);
+    background:
+      linear-gradient(currentColor 0 0) left bottom / 2px 50% no-repeat,
+      linear-gradient(currentColor 0 0) center bottom / 2px 78% no-repeat,
+      linear-gradient(currentColor 0 0) right bottom / 2px 100% no-repeat;
+  }
+  .nav-files-container .nav-folder-title[data-path*="/"] {
+    color: var(--nk-secondary);
+    font-size: 12.5px;
+    font-weight: 550;
+  }
+  .nav-files-container .nav-folder-title[data-path*="/"] .nav-folder-title-content:not([contenteditable])::before {
+    content: "";
+    display: inline-block;
+    height: .8em;
+    width: 5px;
+    margin-inline: 2px .64em;
+    box-sizing: border-box;
+    border-inline: 1px solid currentColor;
+    transform: skewX(-18deg);
+  }
+  .nav-files-container .nav-folder-children .nav-folder-children .nav-folder-title[data-path*="/"]
+  .nav-folder-title-content:not([contenteditable])::before { border-inline-end: 0; width: 1px; }
+  .nav-files-container .nav-folder:has(.nav-file-title.is-active) > .nav-folder-title[data-path*="/"],
+  .nav-files-container .nav-folder-title[data-path*="/"]:is(:hover,.has-focus) { color: var(--nk-accent); }
+  .nav-files-container .nav-file-title.is-active .nav-file-title-content:not([contenteditable])::before {
+    background-color: currentColor;
+    opacity: 1;
+  }
   .markdown-source-view.mod-cm6 .cm-line.cm-active { background-color: var(--nk-tint); }
   .workspace-leaf-content[data-type="markdown"] .inline-title {
     padding-block-end: .48em;
@@ -502,11 +681,19 @@ body.theme-light, body.theme-dark {
   .markdown-rendered .callout[data-callout="tip"] {
     border: 1px solid var(--nk-border); border-inline-start: 3px solid var(--nk-accent);
   }
-  .markdown-preview-view .el-table > table tr > :is(td,th):nth-child(n) {
+  .markdown-preview-view :is(.el-table,.el-table > .table-wrapper) > table tr > :is(td,th):nth-child(n) {
     border: 1px solid var(--nk-border); padding: .38em .65em;
   }
-  .markdown-preview-view .el-table > table tr:hover td { background: var(--nk-tint); }
+  .markdown-preview-view :is(.el-table,.el-table > .table-wrapper) > table tr:hover td { background: var(--nk-tint); }
+  .markdown-preview-view :is(.el-table,.el-table > .table-wrapper) > table td:hover { box-shadow: inset 0 0 0 1px var(--nk-accent); }
   .markdown-rendered pre { border-inline-start: 3px solid var(--nk-accent); }
+  @container nk-note (max-width: 330px) {
+    :is(.cm-sizer,.mod-header) {
+      --nk-mark-size: 30px;
+      --nk-mark-margin: 0 0 6px;
+      --nk-title-inset: 0;
+    }
+  }
   @container nk-note (min-width: 560px) {
     .markdown-preview-view, .markdown-source-view.mod-cm6 .cm-scroller {
       background-image: linear-gradient(to right,var(--nk-border) 1px,transparent 1px);
@@ -514,12 +701,61 @@ body.theme-light, body.theme-dark {
       background-repeat: no-repeat;
     }
   }
+
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    @keyframes nk-cyber-scan {
+      from { clip-path: inset(0 100% 0 0); transform: scaleY(.22); }
+      64% { clip-path: inset(0); transform: scaleY(1.18); }
+      to { clip-path: inset(0); transform: none; }
+    }
+    @keyframes nk-cyber-signal {
+      30% { background-size: 2px 100%, 2px 28%, 2px 70%; }
+      65% { background-size: 2px 35%, 2px 100%, 2px 38%; }
+    }
+    @keyframes nk-cyber-cursor {
+      from { scale: .5 1; }
+      40% { scale: .6 1.8; }
+      to { scale: 1; }
+    }
+    body.show-inline-title .workspace-leaf .workspace-leaf-content[data-type="markdown"][data-mode="preview"]
+    .mod-header:has(> .inline-title)::before,
+    body.show-inline-title .workspace-leaf.mod-active .workspace-leaf-content[data-type="markdown"][data-mode="source"]
+    .cm-sizer:has(> .inline-title)::before,
+    .workspace-leaf.mod-active .empty-state-container:has(> .empty-state-action-list)::before {
+      animation: nk-cyber-scan .48s cubic-bezier(.24,.8,.37,1) backwards;
+      transition: scale .17s steps(4);
+    }
+    .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner {
+      transition: background-size .18s steps(7), background-color .14s;
+    }
+    .nav-files-container .nav-file-title.is-active .nav-file-title-content:not([contenteditable])::before {
+      animation: nk-cyber-cursor .24s steps(4);
+    }
+    .nav-files-container .nav-folder:not(.is-collapsed) > .nav-folder-title[data-path]:not([data-path*="/"])
+    .nav-folder-title-content:not([contenteditable])::before {
+      animation: nk-cyber-signal .44s steps(4);
+    }
+    @media (hover: hover) {
+      body.show-inline-title .workspace-leaf-content[data-type="markdown"]
+      :is(.mod-header,.cm-sizer):has(> .inline-title:is(:hover,:focus-visible))::before,
+      .empty-state-container:has(.empty-state-action:is(:hover,:focus-visible))::before { scale: 1 1.2; }
+      .markdown-preview-view .el-pre > pre {
+        background-image: linear-gradient(var(--nk-accent) 0 0);
+        background-size: 0 2px;
+        background-repeat: no-repeat;
+        background-position: left bottom;
+        transition: background-size .26s steps(10);
+      }
+      .markdown-preview-view .el-pre > pre:is(:hover,:focus-within) { background-size: 100% 2px; }
+      .markdown-preview-view :is(.el-table,.el-table > .table-wrapper) > table tr > td { transition: background-color .12s, box-shadow .1s; }
+    }
+  }
 }
 
 body.theme-dark :is(.mod-header, .cm-sizer, .empty-state-container)::before {
-  --nk-cover: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%227.3%22 y=%2245.4%22 width=%224.9%22 height=%225.1%22 rx=%222.45%22 fill=%22%23b7eb91%22/%3E%3Crect x=%2214.7%22 y=%2245.8%22 width=%224.9%22 height=%2210.3%22 rx=%222.45%22 fill=%22%23b7eb91%22/%3E%3Crect x=%2222.1%22 y=%2239.7%22 width=%224.9%22 height=%2226.0%22 rx=%222.45%22 fill=%22%23b7eb91%22/%3E%3Crect x=%2229.5%22 y=%2228.1%22 width=%224.9%22 height=%2249.4%22 rx=%222.45%22 fill=%22%23b7eb91%22/%3E%3Crect x=%2236.9%22 y=%2218.8%22 width=%224.9%22 height=%2264.6%22 rx=%222.45%22 fill=%22%23b7eb91%22/%3E%3Crect x=%2244.3%22 y=%2218.4%22 width=%224.9%22 height=%2259.6%22 rx=%222.45%22 fill=%22%23b7eb91%22/%3E%3Crect x=%2251.7%22 y=%2225.3%22 width=%224.9%22 height=%2239.9%22 rx=%222.45%22 fill=%22%23b7eb91%22/%3E%3Crect x=%2259.1%22 y=%2232.2%22 width=%224.9%22 height=%2222.3%22 rx=%222.45%22 fill=%22%23b7eb91%22/%3E%3Crect x=%2266.5%22 y=%2235.2%22 width=%224.9%22 height=%2216.0%22 rx=%222.45%22 fill=%22%23b7eb91%22/%3E%3Crect x=%2273.9%22 y=%2236.5%22 width=%224.9%22 height=%2216.5%22 rx=%222.45%22 fill=%22%23b7eb91%22/%3E%3Crect x=%2281.3%22 y=%2238.6%22 width=%224.9%22 height=%2218.1%22 rx=%222.45%22 fill=%22%23b7eb91%22/%3E%3Crect x=%2288.7%22 y=%2238.2%22 width=%224.9%22 height=%2224.7%22 rx=%222.45%22 fill=%22%23b7eb91%22/%3E%3C/svg%3E");
+  --nk-cover: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg stroke-width=%224.5%22 stroke-linecap=%22butt%22%3E%3Cpath d=%22M8 43.5v5.6%22 stroke=%22%23c2f79c%22/%3E%3Cpath d=%22M8 51.1V54.5%22 stroke=%22%2359cca4%22/%3E%3Cpath d=%22M16 38.0v12.4%22 stroke=%22%23c2f79c%22/%3E%3Cpath d=%22M16 52.4V60.0%22 stroke=%22%2359cca4%22/%3E%3Cpath d=%22M24 28.0v24.8%22 stroke=%22%23c2f79c%22/%3E%3Cpath d=%22M24 54.8V70.0%22 stroke=%22%2359cca4%22/%3E%3Cpath d=%22M32 40.0v9.9%22 stroke=%22%23c2f79c%22/%3E%3Cpath d=%22M32 51.9V58.0%22 stroke=%22%2359cca4%22/%3E%3Cpath d=%22M40 23.5v30.4%22 stroke=%22%23c2f79c%22/%3E%3Cpath d=%22M40 55.9V74.5%22 stroke=%22%2359cca4%22/%3E%3Cpath d=%22M48 7.0v50.8%22 stroke=%22%23c2f79c%22/%3E%3Cpath d=%22M48 59.8V91.0%22 stroke=%22%2359cca4%22/%3E%3Cpath d=%22M56 17.5v37.8%22 stroke=%22%23c2f79c%22/%3E%3Cpath d=%22M56 57.3V80.5%22 stroke=%22%2359cca4%22/%3E%3Cpath d=%22M64 35.5v15.5%22 stroke=%22%23c2f79c%22/%3E%3Cpath d=%22M64 53.0V62.5%22 stroke=%22%2359cca4%22/%3E%3Cpath d=%22M72 29.0v23.6%22 stroke=%22%23c2f79c%22/%3E%3Cpath d=%22M72 54.6V69.0%22 stroke=%22%2359cca4%22/%3E%3Cpath d=%22M80 38.0v12.4%22 stroke=%22%23c2f79c%22/%3E%3Cpath d=%22M80 52.4V60.0%22 stroke=%22%2359cca4%22/%3E%3Cpath d=%22M88 44.0v5.0%22 stroke=%22%23c2f79c%22/%3E%3Cpath d=%22M88 51.0V54.0%22 stroke=%22%2359cca4%22/%3E%3C/g%3E%3C/svg%3E");
 }
 
 body.theme-light :is(.mod-header, .cm-sizer, .empty-state-container)::before {
-  --nk-cover: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%227.3%22 y=%2245.4%22 width=%224.9%22 height=%225.1%22 rx=%222.45%22 fill=%22%23164832%22/%3E%3Crect x=%2214.7%22 y=%2245.8%22 width=%224.9%22 height=%2210.3%22 rx=%222.45%22 fill=%22%23164832%22/%3E%3Crect x=%2222.1%22 y=%2239.7%22 width=%224.9%22 height=%2226.0%22 rx=%222.45%22 fill=%22%23164832%22/%3E%3Crect x=%2229.5%22 y=%2228.1%22 width=%224.9%22 height=%2249.4%22 rx=%222.45%22 fill=%22%23164832%22/%3E%3Crect x=%2236.9%22 y=%2218.8%22 width=%224.9%22 height=%2264.6%22 rx=%222.45%22 fill=%22%23164832%22/%3E%3Crect x=%2244.3%22 y=%2218.4%22 width=%224.9%22 height=%2259.6%22 rx=%222.45%22 fill=%22%23164832%22/%3E%3Crect x=%2251.7%22 y=%2225.3%22 width=%224.9%22 height=%2239.9%22 rx=%222.45%22 fill=%22%23164832%22/%3E%3Crect x=%2259.1%22 y=%2232.2%22 width=%224.9%22 height=%2222.3%22 rx=%222.45%22 fill=%22%23164832%22/%3E%3Crect x=%2266.5%22 y=%2235.2%22 width=%224.9%22 height=%2216.0%22 rx=%222.45%22 fill=%22%23164832%22/%3E%3Crect x=%2273.9%22 y=%2236.5%22 width=%224.9%22 height=%2216.5%22 rx=%222.45%22 fill=%22%23164832%22/%3E%3Crect x=%2281.3%22 y=%2238.6%22 width=%224.9%22 height=%2218.1%22 rx=%222.45%22 fill=%22%23164832%22/%3E%3Crect x=%2288.7%22 y=%2238.2%22 width=%224.9%22 height=%2224.7%22 rx=%222.45%22 fill=%22%23164832%22/%3E%3C/svg%3E");
+  --nk-cover: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg stroke-width=%224.5%22 stroke-linecap=%22butt%22%3E%3Cpath d=%22M8 43.5v5.6%22 stroke=%22%23145636%22/%3E%3Cpath d=%22M8 51.1V54.5%22 stroke=%22%23279c82%22/%3E%3Cpath d=%22M16 38.0v12.4%22 stroke=%22%23145636%22/%3E%3Cpath d=%22M16 52.4V60.0%22 stroke=%22%23279c82%22/%3E%3Cpath d=%22M24 28.0v24.8%22 stroke=%22%23145636%22/%3E%3Cpath d=%22M24 54.8V70.0%22 stroke=%22%23279c82%22/%3E%3Cpath d=%22M32 40.0v9.9%22 stroke=%22%23145636%22/%3E%3Cpath d=%22M32 51.9V58.0%22 stroke=%22%23279c82%22/%3E%3Cpath d=%22M40 23.5v30.4%22 stroke=%22%23145636%22/%3E%3Cpath d=%22M40 55.9V74.5%22 stroke=%22%23279c82%22/%3E%3Cpath d=%22M48 7.0v50.8%22 stroke=%22%23145636%22/%3E%3Cpath d=%22M48 59.8V91.0%22 stroke=%22%23279c82%22/%3E%3Cpath d=%22M56 17.5v37.8%22 stroke=%22%23145636%22/%3E%3Cpath d=%22M56 57.3V80.5%22 stroke=%22%23279c82%22/%3E%3Cpath d=%22M64 35.5v15.5%22 stroke=%22%23145636%22/%3E%3Cpath d=%22M64 53.0V62.5%22 stroke=%22%23279c82%22/%3E%3Cpath d=%22M72 29.0v23.6%22 stroke=%22%23145636%22/%3E%3Cpath d=%22M72 54.6V69.0%22 stroke=%22%23279c82%22/%3E%3Cpath d=%22M80 38.0v12.4%22 stroke=%22%23145636%22/%3E%3Cpath d=%22M80 52.4V60.0%22 stroke=%22%23279c82%22/%3E%3Cpath d=%22M88 44.0v5.0%22 stroke=%22%23145636%22/%3E%3Cpath d=%22M88 51.0V54.0%22 stroke=%22%23279c82%22/%3E%3C/g%3E%3C/svg%3E");
 }

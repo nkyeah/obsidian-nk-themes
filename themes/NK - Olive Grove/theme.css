@@ -1,4 +1,4 @@
-/* NK - Olive Grove | 青芽 | v4.2.0 | MIT License */
+/* NK - Olive Grove | 青芽 | v4.3.0 | MIT License */
 
 body.theme-dark {
   --nk-bg: #20241e;
@@ -442,6 +442,64 @@ body.theme-light, body.theme-dark {
 }
 
 @media screen {
+  /* File explorer geometry. Preserve the full-width hit areas maintained by
+     Obsidian and draw the hierarchy inside its native indentation. */
+  .nav-files-container {
+    container: nk-index / inline-size;
+    padding-inline: 9px;
+    /* Obsidian caches a negative inline margin when it mounts each row.
+       Changing the indent on resize would shift the hit area off the edge. */
+    --nav-item-children-padding-start: 5px;
+    --nav-item-children-margin-start: 10px;
+    --nk-guide: color-mix(in srgb, var(--nav-item-color) 25%, transparent);
+    --nk-path: color-mix(in srgb, var(--nav-item-color) 64%, transparent);
+  }
+  .nav-files-container .nav-folder-children {
+    --nk-branch: var(--nk-guide);
+    border-inline-start-color: var(--nk-branch);
+  }
+  .nav-files-container .nav-folder-children:has(.nav-file-title.is-active) {
+    --nk-branch: var(--nk-path);
+  }
+  .nav-files-container .nav-folder-children > .tree-item {
+    position: relative;
+  }
+  /* Draw the small elbow just before the chevron, never over a control. */
+  .nav-files-container .nav-folder-children > .tree-item::before {
+    content: "";
+    position: absolute;
+    top: var(--nk-branch-y, 15px);
+    inset-inline-start: calc(-1 * var(--nav-item-children-padding-start) - 1px);
+    width: calc(var(--nav-item-children-padding-start) + 4px);
+    height: 1px;
+    background-color: var(--nk-branch);
+    pointer-events: none;
+  }
+  .nav-files-container .nav-folder-children > .nav-file::before {
+    top: var(--nk-file-branch-y, 14px);
+    width: calc(var(--nav-item-children-padding-start) + 16px);
+  }
+  .workspace-leaf.mod-active .nav-files-container
+  :is(.nav-folder-title,.nav-file-title):is(.has-focus,.is-selected,:focus-visible) {
+    outline: 1px solid currentColor;
+    outline-offset: -2px;
+  }
+  @container nk-index (max-width: 210px) {
+    .nav-files-container .nav-folder-children .nav-folder-children
+    .nav-folder-title .nav-folder-title-content:not([contenteditable])::before,
+    .nav-files-container .nav-folder-children .nav-folder-children
+    .nav-file-title .nav-file-title-content:not([contenteditable])::before {
+      display: none;
+    }
+    .nav-files-container .nav-folder-children :is(.nav-folder-title,.nav-file-title) {
+      padding-inline-end: 4px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .nav-files-container .nav-folder-children { transition: border-color .2s ease; }
+    .nav-files-container .nav-folder-children > .tree-item::before { transition: background-color .2s ease; }
+  }
+
   /* A field journal with a punched margin and clipped index tabs. */
   body.theme-light, body.theme-dark {
     --nk-gesture: rotate(7deg) scale(1.08);
@@ -477,8 +535,7 @@ body.theme-light, body.theme-dark {
     --nk-guide: color-mix(in srgb, var(--nk-muted) 28%, var(--nk-side));
     --nav-indentation-guide-color: var(--nk-guide);
     --nav-indentation-guide-color-active: var(--nk-accent);
-    --nav-item-children-padding-start: 6px;
-    --nav-item-children-margin-start: 12px;
+    --nk-path: color-mix(in srgb, var(--nk-accent) 62%, var(--nk-side));
     --nav-item-margin-bottom: 2px;
     --nav-item-parent-padding: 6px 8px 6px 24px;
     --nav-item-padding: 5px 8px 5px 24px;
@@ -486,7 +543,6 @@ body.theme-light, body.theme-dark {
     --nav-item-weight-active: 600;
     --nk-selected-shadow: none;
     --nav-item-background-active: transparent;
-    container: nk-index / inline-size;
   }
   .nav-files-container .nav-folder-title {
     --nk-index: var(--nk-accent);
@@ -567,30 +623,6 @@ body.theme-light, body.theme-dark {
   .nav-files-container .nav-file-title.is-active .nav-file-title-content:not([contenteditable])::before {
     opacity: 1;
   }
-  /* The native indentation and full-width hit areas stay intact. Branches
-     start on the same border no matter how many directories are open. */
-  .nav-files-container .nav-folder-children {
-    --nk-line: var(--nk-guide);
-    border-inline-start-color: var(--nk-line);
-  }
-  .nav-files-container .nav-folder-children:has(.nav-file-title.is-active) {
-    --nk-line: color-mix(in srgb, var(--nk-accent) 62%, var(--nk-side));
-  }
-  .nav-files-container .nav-folder-children > .tree-item { position: relative; }
-  .nav-files-container .nav-folder-children > .tree-item::before {
-    content: "";
-    position: absolute;
-    inset-inline-start: calc(-1 * var(--nav-item-children-padding-start) - 1px);
-    top: 15px;
-    width: calc(var(--nav-item-children-padding-start) + 4px);
-    height: 1px;
-    background-color: var(--nk-line);
-    pointer-events: none;
-  }
-  .nav-files-container .nav-folder-children > .nav-file::before {
-    width: calc(var(--nav-item-children-padding-start) + 16px);
-    top: 14px;
-  }
   .nav-files-container .nav-folder:has(.nav-file-title.is-active) > .nav-folder-title {
     color: var(--nk-accent);
   }
@@ -618,21 +650,6 @@ body.theme-light, body.theme-dark {
   .nav-files-container .nav-folder-title:not([data-path*="/"]):is(:hover,.has-focus) {
     box-shadow: inset -9px 0 var(--nk-edge), 0 2px 5px #18200910;
   }
-  .workspace-leaf.mod-active .nav-files-container
-  :is(.nav-folder-title,.nav-file-title):is(.has-focus,.is-selected,:focus-visible) {
-    outline: 1px solid currentColor;
-    outline-offset: -1px;
-  }
-  @container nk-index (max-width: 210px) {
-    .nav-files-container .nav-folder-children {
-      --nav-item-children-margin-start: 10px;
-      --nav-item-children-padding-start: 3px;
-    }
-    .nav-folder-children .nav-folder-children .nav-folder-title .nav-folder-title-content:not([contenteditable])::before {
-      display: none;
-    }
-  }
-
   .mod-root .workspace-tab-header.is-active { border-top: 2px solid var(--nk-accent); }
   @container nk-note (min-width: 600px) {
     .markdown-preview-view, .markdown-source-view.mod-cm6 .cm-scroller {
@@ -712,9 +729,6 @@ body.theme-light, body.theme-dark {
     }
     .nav-files-container .nav-folder:not(.is-collapsed) > .nav-folder-title .nav-folder-title-content::before {
       rotate: -6deg;
-    }
-    .nav-files-container .nav-folder-children {
-      transition: border-color .22s ease;
     }
     .markdown-rendered .el-h2 h2 {
       background-image:

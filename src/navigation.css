@@ -1,0 +1,57 @@
+/* File explorer geometry. Preserve the full-width hit areas maintained by
+   Obsidian and draw the hierarchy inside its native indentation. */
+.nav-files-container {
+  container: nk-index / inline-size;
+  padding-inline: 9px;
+  /* Obsidian caches a negative inline margin when it mounts each row.
+     Changing the indent on resize would shift the hit area off the edge. */
+  --nav-item-children-padding-start: 5px;
+  --nav-item-children-margin-start: 10px;
+  --nk-guide: color-mix(in srgb, var(--nav-item-color) 25%, transparent);
+  --nk-path: color-mix(in srgb, var(--nav-item-color) 64%, transparent);
+}
+.nav-files-container .nav-folder-children {
+  --nk-branch: var(--nk-guide);
+  border-inline-start-color: var(--nk-branch);
+}
+.nav-files-container .nav-folder-children:has(.nav-file-title.is-active) {
+  --nk-branch: var(--nk-path);
+}
+.nav-files-container .nav-folder-children > .tree-item {
+  position: relative;
+}
+/* Draw the small elbow just before the chevron, never over a control. */
+.nav-files-container .nav-folder-children > .tree-item::before {
+  content: "";
+  position: absolute;
+  top: var(--nk-branch-y, 15px);
+  inset-inline-start: calc(-1 * var(--nav-item-children-padding-start) - 1px);
+  width: calc(var(--nav-item-children-padding-start) + 4px);
+  height: 1px;
+  background-color: var(--nk-branch);
+  pointer-events: none;
+}
+.nav-files-container .nav-folder-children > .nav-file::before {
+  top: var(--nk-file-branch-y, 14px);
+  width: calc(var(--nav-item-children-padding-start) + 16px);
+}
+.workspace-leaf.mod-active .nav-files-container
+:is(.nav-folder-title,.nav-file-title):is(.has-focus,.is-selected,:focus-visible) {
+  outline: 1px solid currentColor;
+  outline-offset: -2px;
+}
+@container nk-index (max-width: 210px) {
+  .nav-files-container .nav-folder-children .nav-folder-children
+  .nav-folder-title .nav-folder-title-content:not([contenteditable])::before,
+  .nav-files-container .nav-folder-children .nav-folder-children
+  .nav-file-title .nav-file-title-content:not([contenteditable])::before {
+    display: none;
+  }
+  .nav-files-container .nav-folder-children :is(.nav-folder-title,.nav-file-title) {
+    padding-inline-end: 4px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .nav-files-container .nav-folder-children { transition: border-color .2s ease; }
+  .nav-files-container .nav-folder-children > .tree-item::before { transition: background-color .2s ease; }
+}

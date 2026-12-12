@@ -1,6 +1,7 @@
 /* A dark navigation console around a separate reading surface. */
 body.theme-light, body.theme-dark {
   --nk-gesture: rotate(20deg);
+  --nk-meter-paint: linear-gradient(90deg, var(--nk-secondary), var(--nk-accent) calc(100% - 8px), var(--nk-text));
   --nk-mark-size: 76px;
   --nk-mark-margin: 0 24px calc(-1 * var(--nk-mark-size)) auto;
   --nk-tracking: -.02em;
@@ -33,21 +34,33 @@ body.theme-light, body.theme-dark {
     --icon-color-active: #b8cdff;
     --background-modifier-border: #29344e;
     --background-modifier-hover: #303d55;
-  }
-  .mod-sidedock .workspace-leaf-content[data-type="file-explorer"], .mod-sidedock .workspace-sidedock-vault-profile {
+    --background-modifier-border-focus: #a8c8ff;
+    --background-modifier-active-hover: #32456c;
+    --nk-bg: #161c2b;
+    --nk-side: #161c2b;
+    --nk-border: #394865;
+    --nk-hover: #32456c;
+    --nk-accent: #a8c8ff;
+    --nk-secondary: #cebfff;
+    --nk-muted: #b1bfd9;
     --nk-text: #f2f5ff;
     --text-normal: #f2f5ff;
     --text-muted: #b1bfd9;
-    --text-faint: #a4b0cb;
+    --text-faint: #adbcdb;
+    --text-accent: #a8c8ff;
+    --text-selection: #415985;
+    --scrollbar-thumb-bg: #44506c;
+    --scrollbar-active-thumb-bg: #6c7fa4;
     --background-primary: #161c2b;
     --background-modifier-form-field: #202b40;
-    --nav-collapse-icon-color: #a4b0cb;
+    --nav-collapse-icon-color: #adbcdb;
     --nav-collapse-icon-color-collapsed: #b1bfd9;
     --nav-item-color: #bfcae0;
     --nav-item-color-hover: #fff;
     --nav-item-color-active: #fff;
     --nav-item-background-active: #32456c;
     --nav-item-background-hover: #26334d;
+    --nav-item-background-selected: #32456c;
     color: var(--text-normal);
     background: #161c2b;
   }
@@ -55,8 +68,72 @@ body.theme-light, body.theme-dark {
     color: var(--text-normal);
   }
 }
-.mod-sidedock .nav-folder-title { letter-spacing: .05em; font-size: 13px; }
-.mod-sidedock .nav-file-title.is-active { box-shadow: inset 3px 0 #89adff; }
+/* A solid planet for each top-level folder. Smaller rings follow the selected path. */
+.nav-files-container {
+  --nk-path: color-mix(in srgb, var(--nk-accent) 75%, transparent);
+  --nk-branch-y: 15px;
+  --nk-file-branch-y: 16px;
+}
+.nav-files-container .nav-folder-title[data-path]:not([data-path*="/"]) {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: .04em;
+  color: var(--nk-text);
+  padding-block: 9px;
+  margin-block-start: 4px;
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--nk-accent) 11%, transparent), transparent);
+  background-repeat: no-repeat;
+  background-size: 0 100%;
+}
+.nav-files-container .nav-folder:not(.is-collapsed) > .nav-folder-title[data-path]:not([data-path*="/"]) {
+  background-size: 100% 100%;
+}
+.nav-files-container .nav-folder-title[data-path] .nav-folder-title-content:not([contenteditable])::before {
+  content: "";
+  display: inline-block;
+  margin-inline: .15em .7em;
+  width: .82em;
+  height: .82em;
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: radial-gradient(circle at 25% 23%, var(--nk-text), var(--nk-accent) 45%, var(--nk-secondary));
+  box-shadow: 0 0 0 2px var(--nk-side), 0 0 0 3px var(--nk-border);
+}
+.nav-files-container .nav-folder-title[data-path*="/"] {
+  font-weight: 550;
+  font-size: 13px;
+  color: var(--nk-muted);
+  letter-spacing: .01em;
+}
+.nav-files-container .nav-folder-title[data-path*="/"] .nav-folder-title-content:not([contenteditable])::before {
+  width: .65em;
+  height: .65em;
+  vertical-align: .06em;
+  border: 1.5px solid currentColor;
+  box-shadow: none;
+  background: none;
+}
+.nav-files-container .nav-folder-title[data-path*="/"]:is(:hover,.has-focus,.is-selected),
+.nav-files-container .nav-folder:has(.nav-file-title.is-active) > .nav-folder-title[data-path*="/"] {
+  color: var(--nk-accent);
+}
+.nav-files-container .nav-folder:has(.nav-file-title.is-active) > .nav-folder-title[data-path]
+.nav-folder-title-content:not([contenteditable])::before {
+  box-shadow: 0 0 0 2px var(--nk-side), 0 0 0 3px var(--nk-accent);
+}
+.mod-sidedock .nav-file-title.is-active { box-shadow: inset 3px 0 var(--nk-accent); }
+.mod-sidedock .nav-file-title:not(.is-active):hover { box-shadow: inset 2px 0 var(--nk-accent); }
+
+.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner {
+  background-image: radial-gradient(ellipse at center bottom, color-mix(in srgb, var(--nk-accent) 20%, transparent), transparent 72%);
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 0 0;
+}
+.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:is(:hover,:focus-visible)
+.workspace-tab-header-inner { background-size: 75% 75%; }
+.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active
+.workspace-tab-header-inner { background-size: 130% 100%; }
 .markdown-rendered .callout[data-callout="tip"] {
   background: var(--nk-side); border: 1px solid var(--nk-border); border-radius: 16px;
 }
@@ -78,8 +155,8 @@ body.show-inline-title .workspace-leaf-content[data-type="markdown"] :is(.cm-siz
   border-radius: 50%; margin: 0 .63em .09em .15em; background: var(--nk-accent);
   box-shadow: 0 0 0 3px var(--nk-bg),0 0 0 4px var(--nk-border);
 }
-.markdown-preview-view .el-table > table tr:hover td { background: var(--nk-tint); }
-.markdown-preview-view .el-table > table { font-variant-numeric: tabular-nums; }
+.markdown-preview-view :is(.el-table,.el-table > .table-wrapper) > table tr:hover td { background: var(--nk-tint); }
+.markdown-preview-view :is(.el-table,.el-table > .table-wrapper) > table { font-variant-numeric: tabular-nums; }
 @container nk-note (max-width: 630px) {
   :is(.cm-sizer, .mod-header) {
     --nk-mark-margin: 0 0 10px;
@@ -100,4 +177,41 @@ body.show-inline-title .workspace-leaf-content[data-type="markdown"] :is(.cm-siz
     background-size: 78%; box-shadow: 0 0 0 12px var(--nk-tint);
   }
 }
-.mod-sidedock .nav-file-title:not(.is-active):hover { box-shadow: inset 2px 0 #89adff; }
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @keyframes nk-orbit-arrive {
+    from { opacity: 0; transform: translate(-8%, 8%) rotate(-30deg) scale(.62); }
+    65% { opacity: 1; transform: translate(2%, -2%) rotate(4deg) scale(1.02); }
+    to { opacity: 1; transform: none; }
+  }
+  body.show-inline-title .workspace-leaf .workspace-leaf-content[data-type="markdown"][data-mode="preview"]
+  .mod-header:has(> .inline-title)::before,
+  body.show-inline-title .workspace-leaf.mod-active .workspace-leaf-content[data-type="markdown"][data-mode="source"]
+  .cm-sizer:has(> .inline-title)::before,
+  .workspace-leaf.mod-active .empty-state-container:has(> .empty-state-action-list)::before {
+    animation: nk-orbit-arrive .72s cubic-bezier(.18,.72,.33,1) backwards;
+    transition: rotate .6s cubic-bezier(.2,.8,.25,1), translate .48s ease;
+  }
+  .nav-files-container .nav-folder-title[data-path]:not([data-path*="/"]),
+  .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner {
+    transition: background-size .35s cubic-bezier(.2,.75,.35,1), background-color .16s;
+  }
+  .nav-files-container .nav-folder-title[data-path] .nav-folder-title-content::before {
+    transition: rotate .52s ease, box-shadow .25s ease;
+  }
+  .nav-files-container .nav-folder:not(.is-collapsed) > .nav-folder-title[data-path]:not([data-path*="/"])
+  .nav-folder-title-content:not([contenteditable])::before { rotate: 105deg; }
+  @media (hover: hover) {
+    body.show-inline-title .workspace-leaf-content[data-type="markdown"]
+    :is(.mod-header,.cm-sizer):has(> .inline-title:is(:hover,:focus-visible))::before,
+    .empty-state-container:has(.empty-state-action:is(:hover,:focus-visible))::before {
+      translate: 0 -3px;
+      rotate: 12deg;
+    }
+    .markdown-rendered h2::before { transition: box-shadow .32s ease; }
+    .markdown-rendered h2:hover::before {
+      box-shadow: 0 0 0 4px var(--nk-bg), 0 0 0 5px var(--nk-accent), 0 0 0 8px var(--nk-tint);
+    }
+    .markdown-preview-view :is(.el-table,.el-table > .table-wrapper) > table td { transition: background-color .22s; }
+  }
+}

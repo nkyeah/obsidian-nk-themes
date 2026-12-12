@@ -6,15 +6,20 @@ body.theme-light, body.theme-dark {
   --nk-glass: color-mix(in srgb, var(--nk-bg) 76%, transparent);
   --nk-edge: color-mix(in srgb, var(--nk-raised) 76%, transparent);
   --nk-pane: linear-gradient(112deg, var(--nk-hover), var(--nk-wash));
+  --nk-violet: color-mix(in srgb, var(--nk-accent) 70%, #9e77fb);
+  --nk-glacier: color-mix(in srgb, var(--nk-secondary) 64%, #5adcf3);
+  --nk-meter-paint: linear-gradient(108deg, var(--nk-violet), var(--nk-glacier) 76%, var(--nk-accent));
+  --nk-meter-height: 2px;
+  --nk-meter-radius: 5px;
   --tab-background-active: transparent;
   --tab-inner-background-active: var(--nk-bg);
   --tab-divider-color: transparent;
   --tab-curve: 0px;
   --nk-tab-inner-radius: 24px;
-  --nk-tab-shadow: 0 2px 8px #271d5312;
+  --nk-tab-shadow: inset 0 0 0 1px var(--nk-edge), 0 2px 8px #271d5312;
   --nav-item-radius: 10px;
   --nav-item-background-active: var(--nk-glass);
-  --nk-selected-shadow: inset 0 0 0 1px var(--nk-edge), 0 2px 7px #170e3b0a;
+  --nk-selected-shadow: inset 3px 0 var(--nk-violet), inset 0 0 0 1px var(--nk-edge), 0 2px 7px #170e3b0a;
   --checkbox-radius: 6px;
   --tag-radius: 8px;
   --tag-background: var(--nk-raised);
@@ -45,20 +50,120 @@ body.theme-light, body.theme-dark {
   .mod-sidedock .workspace-leaf-content[data-type="file-explorer"] { border-radius: 16px; }
   .mod-root [data-type="markdown"] > .view-content { background: transparent; }
   .mod-root [data-type="markdown"] > .view-header { border-bottom: 1px solid var(--nk-edge); }
-  .mod-sidedock .nav-files-container { padding-inline: 7px; }
+  .mod-sidedock .workspace-leaf:has(> [data-type="file-explorer"]) { padding-inline: 7px; }
 }
+/* Faceted covers for collections. Their contents use outline diamonds and
+   the host's document icon, so even a monochrome tree retains its levels. */
+.nav-files-container .nav-folder-title[data-path]:not([data-path*="/"]) {
+  background: var(--nk-pane);
+  font-weight: 650;
+  font-size: 14.5px;
+  margin-block: 5px 3px;
+  padding-block: 9px;
+  border-radius: 5px 13px 13px 13px;
+  box-shadow: inset 0 0 0 1px var(--nk-edge);
+}
+.nav-files-container .nav-folder-title-content:not([contenteditable])::before {
+  content: "";
+  display: inline-block;
+  width: .82em;
+  height: .82em;
+  margin-inline: .2em .76em;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: conic-gradient(from 45deg, var(--nk-violet), var(--nk-glacier) 44%,
+    var(--nk-glacier) 50%, var(--nk-violet) 50%, var(--nk-accent));
+}
+.nav-files-container .nav-folder-title[data-path*="/"] {
+  color: var(--nk-muted);
+  font-size: 13.5px;
+  font-weight: 580;
+  padding-block: 6px;
+}
+.nav-files-container .nav-folder-title[data-path*="/"] .nav-folder-title-content:not([contenteditable])::before {
+  width: .62em;
+  height: .62em;
+  vertical-align: .07em;
+  background: transparent;
+  box-shadow: inset 0 0 0 1.4px currentColor;
+}
+.nav-files-container .nav-folder:has(.nav-file-title.is-active) > .nav-folder-title {
+  color: var(--nk-accent);
+}
+.nav-files-container .nav-folder:has(.nav-file-title.is-active) > .nav-folder-title:not([data-path*="/"]) {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nk-violet) 46%, transparent);
+}
+.nav-files-container .nav-folder-title[data-path]:is(:hover,.has-focus) {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nk-glacier) 55%, transparent);
+}
+.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-title { color: var(--nk-accent); }
 .markdown-rendered .callout[data-callout="tip"] {
   background: var(--nk-pane); border-color: var(--nk-edge);
   box-shadow: inset 0 1px 0 #ffffff16, 0 4px 16px #24186109;
 }
 .markdown-rendered blockquote { border-radius: 14px; border-width: 0; background: var(--nk-glass); }
-.markdown-preview-view .el-table > table {
+.markdown-preview-view :is(.el-table, .el-table > .table-wrapper) > table {
   background: var(--nk-glass); border-radius: 16px; border-collapse: separate; border-spacing: 0;
   border: 1px solid var(--nk-border); overflow: hidden;
 }
-.markdown-preview-view .el-table > table tr:last-child td { border-bottom-width: 0; }
-.markdown-preview-view .el-table > table th { color: var(--nk-accent); }
+.markdown-preview-view .el-table tr:last-child td { border-bottom-width: 0; }
+.markdown-preview-view .el-table th { color: var(--nk-accent); }
 .workspace-leaf-content[data-type="empty"] .empty-state { background: var(--nk-pane); }
-@media (prefers-reduced-motion: no-preference) {
-  .mod-sidedock .nav-file-title:hover { box-shadow: inset 0 0 0 1px var(--nk-edge); }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @keyframes nk-aurora-unfold {
+    from { opacity: .14; transform: perspective(280px) rotateY(-68deg) rotateZ(12deg) scale(.75); }
+    64% { opacity: 1; transform: perspective(280px) rotateY(13deg) rotateZ(-4deg) scale(1.035); }
+    to { transform: perspective(280px) rotateY(0) rotateZ(0) scale(1); }
+  }
+  @keyframes nk-aurora-glint {
+    from { background-position: 120% center; }
+    to { background-position: -20% center; }
+  }
+  body.show-inline-title .workspace-leaf .workspace-leaf-content[data-type="markdown"][data-mode="preview"]
+  .mod-header:has(> .inline-title)::before,
+  body.show-inline-title .workspace-leaf.mod-active .workspace-leaf-content[data-type="markdown"][data-mode="source"]
+  .cm-sizer:has(> .inline-title)::before,
+  .workspace-leaf.mod-active .empty-state-container:has(> .empty-state-action-list)::before {
+    animation: nk-aurora-unfold .77s cubic-bezier(.21,.7,.31,1) backwards;
+    transition: rotate .38s ease-in-out, filter .32s ease;
+  }
+  .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner,
+  .nav-files-container .nav-file-title.is-active {
+    background-image: linear-gradient(115deg, transparent 38%,
+      color-mix(in srgb, var(--nk-violet) 14%, transparent) 47%,
+      color-mix(in srgb, var(--nk-glacier) 18%, transparent) 52%, transparent 62%);
+    background-size: 300% 100%;
+    background-repeat: no-repeat;
+    animation: nk-aurora-glint .64s cubic-bezier(.24,.67,.31,1);
+  }
+  .nav-files-container .nav-folder-title-content::before { transition: rotate .29s ease; }
+  .nav-files-container .nav-folder:not(.is-collapsed) > .nav-folder-title .nav-folder-title-content::before {
+    rotate: 90deg;
+  }
+  @media (hover: hover) {
+    body.show-inline-title .workspace-leaf-content[data-type="markdown"]
+    :is(.mod-header,.cm-sizer):has(> .inline-title:is(:hover,:focus-visible))::before,
+    .empty-state-container:has(.empty-state-action:is(:hover,:focus-visible))::before {
+      rotate: 12deg;
+      filter: drop-shadow(0 5px 5px color-mix(in srgb, var(--nk-violet) 25%, transparent));
+    }
+    .nav-files-container .nav-file-title:not(.is-active):hover {
+      box-shadow: inset 0 0 0 1px var(--nk-edge);
+    }
+    .markdown-rendered .callout[data-callout="tip"] {
+      background-size: 165% 100%;
+      transition: background-position .52s ease, box-shadow .36s ease;
+    }
+    .markdown-rendered .callout[data-callout="tip"]:hover {
+      background-position: 100% center;
+      box-shadow: inset 0 0 0 1px var(--nk-edge), 0 4px 16px #4132901c;
+    }
+    .empty-state-action-list .empty-state-action {
+      transition: box-shadow .26s ease, background-color .26s ease;
+    }
+    .empty-state-action-list .empty-state-action:hover,
+    .markdown-rendered a.tag:hover {
+      box-shadow: inset 0 0 0 1px var(--nk-glacier), 0 3px 12px #4e4a821c;
+    }
+  }
 }

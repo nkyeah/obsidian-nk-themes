@@ -1,4 +1,4 @@
-/* NK - Silk Peony | 花序 | v4.1.0 | MIT License */
+/* NK - Silk Peony | 花序 | v4.3.0 | MIT License */
 
 body.theme-dark {
   --nk-bg: #201a1e;
@@ -442,6 +442,117 @@ body.theme-light, body.theme-dark {
 }
 
 @media screen {
+  /* File explorer geometry. Preserve the full-width hit areas maintained by
+     Obsidian and draw the hierarchy inside its native indentation. */
+  .nav-files-container {
+    container: nk-index / inline-size;
+    padding-inline: 9px;
+    /* Obsidian caches a negative inline margin when it mounts each row.
+       Changing the indent on resize would shift the hit area off the edge. */
+    --nav-item-children-padding-start: 5px;
+    --nav-item-children-margin-start: 10px;
+    --nk-guide: color-mix(in srgb, var(--nav-item-color) 25%, transparent);
+    --nk-path: color-mix(in srgb, var(--nav-item-color) 64%, transparent);
+  }
+  .nav-files-container .nav-folder-children {
+    --nk-branch: var(--nk-guide);
+    border-inline-start-color: var(--nk-branch);
+  }
+  .nav-files-container .nav-folder-children:has(.nav-file-title.is-active) {
+    --nk-branch: var(--nk-path);
+  }
+  .nav-files-container .nav-folder-children > .tree-item {
+    position: relative;
+  }
+  /* Draw the small elbow just before the chevron, never over a control. */
+  .nav-files-container .nav-folder-children > .tree-item::before {
+    content: "";
+    position: absolute;
+    top: var(--nk-branch-y, 15px);
+    inset-inline-start: calc(-1 * var(--nav-item-children-padding-start) - 1px);
+    width: calc(var(--nav-item-children-padding-start) + 4px);
+    height: 1px;
+    background-color: var(--nk-branch);
+    pointer-events: none;
+  }
+  .nav-files-container .nav-folder-children > .nav-file::before {
+    top: var(--nk-file-branch-y, 14px);
+    width: calc(var(--nav-item-children-padding-start) + 16px);
+  }
+  .workspace-leaf.mod-active .nav-files-container
+  :is(.nav-folder-title,.nav-file-title):is(.has-focus,.is-selected,:focus-visible) {
+    outline: 1px solid currentColor;
+    outline-offset: -2px;
+  }
+  @container nk-index (max-width: 210px) {
+    .nav-files-container .nav-folder-children .nav-folder-children
+    .nav-folder-title .nav-folder-title-content:not([contenteditable])::before,
+    .nav-files-container .nav-folder-children .nav-folder-children
+    .nav-file-title .nav-file-title-content:not([contenteditable])::before {
+      display: none;
+    }
+    .nav-files-container .nav-folder-children :is(.nav-folder-title,.nav-file-title) {
+      padding-inline-end: 4px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .nav-files-container .nav-folder-children { transition: border-color .2s ease; }
+    .nav-files-container .nav-folder-children > .tree-item::before { transition: background-color .2s ease; }
+  }
+
+  /* Only raw Markdown needs this. Leave Live Preview's grid, resize handles
+     and text selections to Obsidian. */
+  @container nk-note (max-width: 480px) {
+    .markdown-source-view.mod-cm6:not(.is-live-preview) .cm-content .cm-line.HyperMD-table-row {
+      min-width: 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    /* Short notes without a scroll range leave the progress line hidden.
+       A split pane must never bind to the timeline of its neighbour. */
+    @supports (timeline-scope: --nk-page) and (animation-timeline: --nk-page) {
+      .workspace-leaf-content[data-type="markdown"] { timeline-scope: --nk-page; }
+      .workspace-leaf-content[data-type="markdown"][data-mode="preview"] > .view-content
+      > .markdown-reading-view > .markdown-preview-view,
+      .workspace-leaf-content[data-type="markdown"][data-mode="source"] > .view-content
+      > .markdown-source-view > .cm-editor > .cm-scroller {
+        scroll-timeline: --nk-page block;
+      }
+      .workspace-leaf-content[data-type="markdown"]:is([data-mode="source"],[data-mode="preview"]) > .view-header::after {
+        content: "";
+        position: absolute;
+        pointer-events: none;
+        inset-block-end: 0;
+        inset-inline-start: 0;
+        width: 100%;
+        height: var(--nk-meter-height, 2px);
+        border-radius: var(--nk-meter-radius, 2px);
+        background: var(--nk-meter-paint, linear-gradient(90deg, var(--nk-hover), var(--nk-accent)));
+        transform: scaleX(0);
+        transform-origin: left;
+        animation: nk-page-progress auto linear both;
+        animation-timeline: --nk-page;
+      }
+      .workspace-leaf-content[data-type="markdown"]:dir(rtl) > .view-header::after {
+        transform-origin: right;
+      }
+      @keyframes nk-page-progress {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+    }
+    .workspace-leaf-content[data-type="markdown"] input.task-list-item-checkbox {
+      transition: scale .26s cubic-bezier(.2,1.55,.4,1), box-shadow .3s ease, background-color .14s;
+    }
+    .workspace-leaf-content[data-type="markdown"] input.task-list-item-checkbox:active {
+      scale: .81;
+      box-shadow: 0 0 0 .32em var(--nk-tint);
+      transition-duration: .06s;
+    }
+  }
+
   /* A centered masthead, a floral printer’s ornament, and running rules. */
   body.theme-light, body.theme-dark {
     --nk-gesture: translateY(-3px) rotate(13deg) scale(1.08);
@@ -470,8 +581,49 @@ body.theme-light, body.theme-dark {
     --nk-selected-shadow: none;
     --checkbox-radius: 50%;
   }
-  .mod-sidedock .nav-folder-title { font: 600 1.06em var(--inline-title-font); letter-spacing: .07em; }
-  .mod-sidedock .nav-folder { border-bottom: 1px solid var(--nk-border); }
+  /* Reserve the floral ornament and chapter rule for the first level.
+     A smaller, hollow bud distinguishes a subsection from a file diamond. */
+  .nav-files-container .nav-folder-title[data-path]:not([data-path*="/"]) {
+    font-family: var(--inline-title-font);
+    font-size: 1.09em;
+    font-weight: 650;
+    letter-spacing: .07em;
+    color: var(--nk-accent);
+    box-shadow: inset 0 -1px var(--nk-border);
+  }
+  .nav-files-container .nav-folder-title[data-path*="/"] {
+    --nav-item-parent-padding: 6px 10px 6px 24px;
+    font-size: var(--nav-item-size);
+    font-weight: 550;
+    color: var(--nk-text);
+  }
+  .nav-files-container .nav-folder-title[data-path] .nav-folder-title-content:not([contenteditable])::before {
+    content: "";
+    display: inline-block;
+    vertical-align: -.05em;
+    margin-inline-end: .57em;
+    width: .86em;
+    height: .86em;
+    pointer-events: none;
+    background:
+      radial-gradient(circle, var(--nk-side) 12%, transparent 16%),
+      radial-gradient(ellipse 23% 31% at 50% 30%, currentColor 91%, transparent),
+      radial-gradient(ellipse 23% 31% at 50% 70%, currentColor 91%, transparent),
+      radial-gradient(ellipse 31% 23% at 30% 50%, currentColor 91%, transparent),
+      radial-gradient(ellipse 31% 23% at 70% 50%, currentColor 91%, transparent);
+  }
+  .nav-files-container .nav-folder-title[data-path*="/"] .nav-folder-title-content:not([contenteditable])::before {
+    width: .54em;
+    height: .54em;
+    margin-inline-end: .72em;
+    vertical-align: .11em;
+    background: none;
+    border: 1px solid var(--nk-accent);
+    border-radius: 60% 0;
+  }
+  .nav-files-container .nav-folder:has(.nav-file-title.is-active) > .nav-folder-title[data-path*="/"] {
+    color: var(--nk-accent);
+  }
   .mod-sidedock .nav-file-title-content:not([contenteditable])::before {
     mask: none; width: .37em; height: .37em; vertical-align: .17em;
     margin-inline-end: .86em; transform: rotate(45deg); opacity: .55;
@@ -529,16 +681,6 @@ body.theme-light, body.theme-dark {
   .markdown-preview-view .el-table > table tr:last-child td { border-bottom: 3px double var(--nk-border); }
   .empty-state-container .empty-state-action-list .empty-state-action {
     border-radius: 0; border-width: 0 0 1px; background: transparent;
-  }
-
-  /* In small source panes, wrap a Markdown table row at its separators. Keep
-     Live Preview's native editing grid and column handles untouched. */
-  @container nk-note (max-width: 480px) {
-    .markdown-source-view.mod-cm6:not(.is-live-preview) .cm-content .cm-line.HyperMD-table-row {
-      min-width: 0;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-    }
   }
 
   /* State markers remain legible without animation. */
@@ -668,37 +810,6 @@ body.theme-light, body.theme-dark {
         transition: translate .22s ease;
       }
       .empty-state-action-list .empty-state-action:hover .text-button-icon { translate: 3px; }
-    }
-
-    /* A timeline belongs to one leaf, so a second pane never drives this one.
-       If a note fits entirely in its view there is no active timeline. */
-    @supports (timeline-scope: --nk-page) and (animation-timeline: --nk-page) {
-      .workspace-leaf-content[data-type="markdown"] { timeline-scope: --nk-page; }
-      .workspace-leaf-content[data-type="markdown"][data-mode="preview"] > .view-content
-      > .markdown-reading-view > .markdown-preview-view,
-      .workspace-leaf-content[data-type="markdown"][data-mode="source"] > .view-content
-      > .markdown-source-view > .cm-editor > .cm-scroller {
-        scroll-timeline: --nk-page block;
-      }
-      .workspace-leaf-content[data-type="markdown"]:is([data-mode="source"],[data-mode="preview"]) > .view-header::after {
-        content: "";
-        position: absolute;
-        pointer-events: none;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        height: 2px;
-        border-radius: 2px;
-        background: linear-gradient(90deg, var(--nk-hover), var(--nk-accent));
-        transform: scaleX(0);
-        transform-origin: left;
-        animation: nk-petal-progress auto linear both;
-        animation-timeline: --nk-page;
-      }
-      @keyframes nk-petal-progress {
-        from { transform: scaleX(0); }
-        to { transform: scaleX(1); }
-      }
     }
   }
 }
