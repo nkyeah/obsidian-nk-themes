@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.2.0 — 2026-12-12
+
+- Updated Olive Grove only. Silk Peony remains at 4.1.0 and the other eight themes remain at 4.0.0.
+- Reserved index tabs for top-level folders. Nested folders use outlines, branch guides and compact indentation. The selected note highlights its own level and the path to its parent.
+- Added a sprouting olive branch, a scrolling bookmark for each pane and feedback for folder icons, highlighter strokes, paper tape and checkboxes. Reduced motion retains a static page.
+- Wrapped wide Markdown table rows in narrow source panes without changing the Live Preview grid.
+
 ## 4.1.0 — 2026-12-12
 
 - Updated Silk Peony alone. All nine other theme directories remain at 4.0.0.

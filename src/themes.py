@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-VERSION = "4.1.0"  # Collection release tag and bundle filename.
+VERSION = "4.2.0"  # Collection release tag and bundle filename.
 MIN_APP = "1.10.6"
 KEYS = ["bg", "side", "raised", "text", "muted", "accent", "secondary", "border", "hover", "deep"]
 SANS = '"Inter Variable", Inter, "Segoe UI Variable", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif'
@@ -151,6 +151,7 @@ COLLECTION = [
         9,
         "20241e 1b1e19 282d25 eef1e6 bdc5b3 c3e0a3 f2c697 40463c 364432 1b1e19",
         "fafbf6 f0f2ea fffffb 252c23 565f4d 3b612f 845124 e0e5d9 e2e9d8 f0f2ea",
+        version="4.2.0",
     ),
     Theme(
         "tide",

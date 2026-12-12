@@ -2,15 +2,15 @@
 
 十款 Obsidian 主题，均支持浅色、深色和离线使用。可以先用同一篇笔记试试 **花序** 的杂志刊头、**脉冲** 的紧凑工作台和 **蓝调** 的页边标题。
 
-[下载花序 · v4.1.0](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.1.0/petal-4.1.0.zip)　·　[下载整套 · v4.1.0](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.1.0/NK-Obsidian-Themes-4.1.0.zip)　·　[单款下载与实机截图](#预览)　·　[安装](#安装)
+[下载青芽 · v4.2.0](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.2.0/grove-4.2.0.zip)　·　[下载整套 · v4.2.0](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.2.0/NK-Obsidian-Themes-4.2.0.zip)　·　[单款下载与实机截图](#预览)　·　[安装](#安装)
 
 [隐藏页首图形后的灰度对比](screenshots/layouts.png)　·　[更新记录](CHANGELOG.md)
 
-**花序 4.1**　打开笔记，牡丹和枝叶在页首先后展开。滚动时，每个分栏顶部都有独立的进度线。[看 6 秒实机演示](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.1.0/Silk-Peony-4.1.0.mp4)
+**青芽 4.2**　顶层文件夹保留索引签，子文件夹沿分支线缩进，笔记用叶片标记。下图是同一份四级目录，选中的是同一篇笔记。[看 8 秒实机演示](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.2.0/Olive-Grove-4.2.0.mp4)
 
-![花序页首动效演示](screenshots/petal-motion.gif)
+![青芽文件树更新前后对照](screenshots/grove-tree.png)
 
-本次只更新花序。已安装 v4.0 的用户可以只覆盖 `NK - Silk Peony` 文件夹。其他九款仍为 v4.0.0。
+本次只更新青芽。已有用户可以只覆盖 `NK - Olive Grove` 文件夹。整套包中，花序沿用 v4.1.0，其余八款沿用 v4.0.0。
 
 ![同一篇笔记在十款主题中的版式](screenshots/collection.png)
 
@@ -56,6 +56,10 @@
 
 ### [Silk Peony · 花序](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.1.0/petal-4.1.0.zip)
 
+**花序 4.1**　打开笔记，牡丹和枝叶在页首先后展开。滚动时，每个分栏顶部都有独立的进度线。[看 6 秒实机演示](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.1.0/Silk-Peony-4.1.0.mp4)
+
+![花序页首动效演示](screenshots/petal-motion.gif)
+
 刊头用层叠花瓣、金色花蕊与枝叶围住居中的衬线标题。切换标签页时，下划线从中间展开。展开目录、悬停章节标题或勾选任务时也会有短暂反馈。正文和输入位置保持稳定。
 
 开启页眉后，阅读视图、实时预览和源码模式都能显示滚动进度。没有滚动空间的短笔记不显示进度。开启系统的「减少动态效果」后，花序会保留静态图案，停用进入动画和进度线。
@@ -96,9 +100,11 @@
 | --- | --- |
 | ![Lantern Lane dark](screenshots/town-dark.png) | ![Lantern Lane light](screenshots/town-light.png) |
 
-### [Olive Grove · 青芽](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.0.0/grove-4.0.0.zip)
+### [Olive Grove · 青芽](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.2.0/grove-4.2.0.zip)
 
-侧栏像一排活页夹索引，宽栏页边带有装订孔。章节用荧光笔划出，提示框像贴在纸上的便笺，任务清单自带横线。
+找笔记时，从高亮的顶层索引签沿着加深的分支线往下看。子文件夹用轮廓图标，深层目录字号略小，笔记的选中底色从本级缩进处开始。侧栏很窄时，深层目录省去部分图标，给名称腾出空间。
+
+打开笔记时，页首橄榄枝舒展开来。宽分栏的装订孔旁有一枚随滚动移动的书签，窄分栏用细线标记位置。每个分栏独立显示阅读和编辑进度。悬停章节标题与便笺、勾选任务时有短暂反馈。开启系统的「减少动态效果」后，保留静态图案并隐藏滚动书签。
 
 | 深色 · Dark | 浅色 · Light |
 | --- | --- |
@@ -126,6 +132,7 @@ body { --nk-cover-display: none; }
 
 清单声明的最低版本为 1.10.6。本次实测环境为 Windows、Obsidian 1.15.1 和默认核心插件。
 
+- v4.2.0 的青芽用四级示例目录检查了 192、245 和 300 px 宽的侧栏，覆盖深浅两种配色、逐级折叠与深层笔记选中。另测 30 组笔记布局、长标题、编辑与撤销、分栏进度和减少动态效果。
 - v4.1.0 的花序在 1240、820、540、390 和 320 px 下实测了深浅两种配色和三种视图，共 30 组。另测双分栏进度、窄栏源码表格编辑与撤销、减少动态效果和新标签页按钮。
 - v4.0.0 在 1240 px 和 390 px 宽的桌面窗口中，检查了十款主题的深浅配色、阅读视图、实时预览和源码模式，共 120 组布局。
 - 另测了分栏、输入与撤销、任务勾选、章节折叠、提示框折叠、命令面板、新标签页、标题开关、减少动态效果及长标题换行。

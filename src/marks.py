@@ -167,12 +167,29 @@ def town(dark):
 
 
 def grove(dark):
-    left, right, stem = ("#aec974", "#729f69", "#d3ddb1") if dark else ("#93b64a", "#3e794e", "#354e2e")
-    return f"""
-    <path fill="{right}" d="M46 78Q44 11 91 13Q94 53 46 78Z"/>
-    <path fill="{left}" d="M48 79Q1 76 4 31Q47 30 48 79Z"/>
-    <path d="M45 89Q42 59 70 36M45 81Q43 69 24 52" stroke="{stem}" stroke-width="3.3" fill="none"/>
-    <circle cx="32" cy="16" r="10" fill="#e8a446"/>"""
+    """An olive cutting with fine veins, two fruits and a low sun."""
+    shadow, mid, light = ("#589672", "#99c77c", "#c7db82") if dark else ("#245344", "#559456", "#a9bb56")
+    stem = "#b6c890" if dark else "#506b37"
+    ink = "#718568" if dark else "#395143"
+    return (
+        gradient("leaf", light, mid, shadow, direction='x1="1" y1="0" x2=".2" y2="1"')
+        + gradient("fruit", "#bfcc7c", "#708943", ink, radial=True)
+        + f"""
+    <circle cx="26" cy="21" r="14.5" fill="#efb952"/>
+    <path d="M19 88Q29 68 52 51Q68 39 74 20 M37 64Q36 49 27 39M48 54Q58 64 79 62
+      M29 73Q23 65 13 61 M57 46Q56 32 51 26M38 63Q48 75 62 76"
+      fill="none" stroke="{stem}" stroke-width="2.6"/>
+    <path d="M67 35Q62 11 88 3Q91 26 67 35ZM36 58Q11 55 7 30Q36 31 36 58Z"
+      fill="url(#leaf)"/>
+    <path fill="{mid}" d="M56 45Q41 33 48 10Q66 22 56 45ZM58 60Q69 44 94 53Q80 70 58 60Z"/>
+    <path fill="{light}" d="M28 73Q9 76 1 55Q21 53 28 73ZM44 70Q63 64 77 82Q51 89 44 70Z"/>
+    <path d="M67 35Q72 22 82 12M36 58Q28 44 16 37M56 45L51 21M58 60L83 55M28 73L10 60M44 70L67 79"
+      stroke="#f7f5c9" opacity=".75" fill="none" stroke-width="1.35"/>
+    <path d="M52 52Q68 49 77 39M38 64L36 79" stroke="{stem}" stroke-width="1.9" fill="none"/>
+    <ellipse cx="80" cy="38" rx="7" ry="10" transform="rotate(44 80 38)" fill="url(#fruit)"/>
+    <ellipse cx="35" cy="82" rx="6.6" ry="9.5" transform="rotate(14 35 82)" fill="url(#fruit)"/>
+    <path d="M24 90h-9M7 90H4M56 90h-9" stroke="{stem}" opacity=".65" stroke-width="2"/>"""
+    )
 
 
 def tide(dark):
