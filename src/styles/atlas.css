@@ -1,19 +1,10 @@
 body.theme-light, body.theme-dark {
-  --inline-title-size: 1.85em;
-  --h2-size: 1.23em;
-  --tag-border-width: 1px;
-  --tag-border-color: var(--nk-border);
-  --metadata-divider-width: 1px;
-  --table-header-background: var(--nk-accent);
-  --table-header-color: var(--nk-bg);
-  --checkbox-radius: 2px;
+  --nk-gesture: translateY(-4px) rotate(-10deg);
 }
-.markdown-rendered h2 {
-  padding-inline-start: .65em;
-  border-inline-start: .22em solid var(--nk-secondary);
+.markdown-rendered .tag:nth-of-type(3) {
+  --tag-color: var(--nk-honey);
+  --tag-background: color-mix(in srgb, #f9b523 15%, var(--nk-bg));
 }
-.markdown-rendered .callout[data-callout="tip"] { border-style: dashed; border-color: var(--nk-muted); }
-.status-bar, .nav-folder-title, .metadata-property-key, .markdown-rendered th {
-  font-family: var(--font-monospace);
-}
-.nav-file-title.is-active { box-shadow: inset 3px 0 var(--nk-secondary); }
+body.theme-light { --nk-honey: #80520b; }
+body.theme-dark { --nk-honey: #ffdf9d; }
+.mod-sidedock .nav-folder-title-content { letter-spacing: .01em; }

@@ -1,27 +1,18 @@
-body.theme-dark, body.theme-light {
-  --nk-tracking: -.035em;
-  --metadata-divider-width: 0;
-  --checkbox-radius: 1px;
-  --blockquote-border-color: var(--nk-secondary);
-  --tag-background: transparent;
-  --tag-border-width: 1px;
-  --tag-border-color: var(--nk-border);
+body.theme-light, body.theme-dark {
+  --nk-gesture: scale(.94, 1.19);
+  --nk-mark-size: 52px;
+  --inline-title-size: 1.94em;
+  --tag-radius: 4px;
+  --checkbox-radius: 4px;
+  --nav-item-radius: 6px;
+  --code-radius: 8px;
+  --nav-item-margin-bottom: 1px;
+  --table-header-font: var(--font-monospace);
 }
-.workspace-tab-header, .status-bar, .nav-folder-title, .markdown-rendered th {
-  font-family: var(--font-monospace);
+.markdown-rendered .tag, .status-bar { font-family: var(--font-monospace); }
+.markdown-rendered .callout[data-callout="tip"] {
+  border-inline-start: 3px solid var(--nk-accent);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
 }
-.workspace-leaf-content[data-type="markdown"] .view-content {
-  background-image: radial-gradient(var(--nk-border) .65px, transparent .8px);
-  background-size: 20px 20px;
-}
-.nav-file-title.is-active { box-shadow: inset 2px 0 var(--nk-accent), inset -2px 0 var(--nk-secondary); }
-.markdown-rendered pre { border-inline-start: 3px solid var(--nk-accent); }
-.markdown-rendered h2 {
-  padding-bottom: .25em;
-  border-bottom: 1px dashed var(--nk-border);
-  background: linear-gradient(90deg, var(--nk-accent), var(--nk-secondary)) bottom left / 3em 2px no-repeat;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .markdown-rendered h2 { animation: nk-trace 9s ease-in-out infinite alternate; }
-  @keyframes nk-trace { to { background-size: 5em 2px; } }
-}
+.mod-sidedock .nav-file-title.is-active { color: var(--nk-accent); }

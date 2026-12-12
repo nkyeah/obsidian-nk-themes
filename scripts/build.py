@@ -13,7 +13,7 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 sys.path.insert(0, str(SRC))
-from scenes import illustration
+from marks import illustration
 from themes import COLLECTION, MIN_APP, SANS, VERSION
 
 
@@ -34,13 +34,17 @@ def css(spec):
         rows = [f"  --{key}: {value};" for key, value in props.items()]
         blocks.append(f"body.theme-{mode} {{\n" + "\n".join(rows) + "\n}")
     blocks.append((SRC / "common.css").read_text(encoding="utf8").strip())
-    styles = (SRC / "styles" / f"{spec.id}.css").read_text(encoding="utf8").strip()
+    styles = "\n\n".join(
+        (SRC / "styles" / f"{name}.css").read_text(encoding="utf8").strip()
+        for name in (spec.family, spec.id)
+    )
     blocks.append("@media screen {\n" + indent(styles, "  ") + "\n}")
-    # Keep large SVG values after editable rules, outside the inherited body token set.
+    # Some marks deliberately keep the same ink in both schemes.
     for mode in ("dark", "light"):
-        art = illustration(spec.scene, mode)
+        art = illustration(spec.id, mode)
         blocks.append(
-            f"body.theme-{mode} :is(.mod-header, .cm-sizer)::before {{\n  --nk-cover: {art};\n}}"
+            f"body.theme-{mode} :is(.mod-header, .cm-sizer, .empty-state-container)::before "
+            f"{{\n  --nk-cover: {art};\n}}"
         )
     return "\n\n".join(blocks) + "\n"
 
@@ -64,12 +68,12 @@ def validate(spec):
 
 def validate_stylesheet(name, stylesheet):
     urls = re.findall(r'url\("data:image/svg\+xml,([^"]+)"\)', stylesheet)
-    if len(set(urls)) != 2 or stylesheet.count('url("data:image/svg+xml,') != 2:
-        raise SystemExit(f"{name}: expected distinct dark and light illustrations")
+    if len(urls) != 2:
+        raise SystemExit(f"{name}: missing dark or light mark")
     for data in urls:
         image = ElementTree.fromstring(unquote(data))
-        if image.get("viewBox") != "0 0 900 156":
-            raise SystemExit(f"{name}: wrong illustration aspect ratio")
+        if image.get("viewBox") != "0 0 96 96":
+            raise SystemExit(f"{name}: wrong mark aspect ratio")
     if re.search(r"@import|url\(\s*['\"]?(?:https?:)?//", stylesheet, re.IGNORECASE):
         raise SystemExit(f"{name}: unexpected network dependency")
 
@@ -82,7 +86,7 @@ def files(spec):
         "author": "nkyeah",
         "authorUrl": "https://github.com/nkyeah",
     }
-    versions = {VERSION: MIN_APP}
+    versions = {"2.0.0": "1.10.6", VERSION: MIN_APP}
     if spec.id in ("aurora", "ocean", "cyber"):
         versions = {"1.1.0": "1.10.6", **versions}
     stylesheet = css(spec)

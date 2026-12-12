@@ -1,15 +1,7 @@
 body.theme-light, body.theme-dark {
-  --nk-tracking: .01em;
-  --inline-title-size: 2em;
-  --tag-radius: 4px;
-  --blockquote-border-color: var(--nk-secondary);
-  --table-header-background: var(--nk-wash);
+  --nk-gesture: rotate(15deg) scale(1.06);
+  --blockquote-border-color: var(--nk-accent);
+  --code-background: var(--nk-side);
 }
-.nav-file-title.is-active { box-shadow: inset 0 -2px var(--nk-border); }
-.markdown-rendered h2 { padding-bottom: .32em; border-bottom: 2px dotted var(--nk-border); }
-.markdown-rendered .callout[data-callout="tip"] {
-  box-shadow: 0 3px var(--nk-border);
-  border-radius: 12px 12px 4px 4px;
-}
-.markdown-rendered blockquote { border-radius: 2px 12px 12px 2px; }
-.markdown-rendered pre { box-shadow: inset 0 3px var(--nk-border); }
+.markdown-rendered .internal-link { text-decoration-thickness: 1px; }
+.markdown-rendered :not(pre) > code { color: var(--nk-accent); }

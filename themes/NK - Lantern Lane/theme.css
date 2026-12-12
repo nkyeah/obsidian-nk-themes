@@ -1,64 +1,64 @@
-/* NK - Lantern Lane | 灯火小巷 | v2.0.0 | MIT License */
+/* NK - Lantern Lane | 暖阳 | v3.0.0 | MIT License */
 
 body.theme-dark {
-  --nk-bg: #2b2326;
-  --nk-side: #372b2c;
-  --nk-raised: #433334;
-  --nk-text: #fff1de;
-  --nk-muted: #d5bdb5;
-  --nk-accent: #ffc578;
-  --nk-secondary: #fba4a1;
-  --nk-border: #60484b;
-  --nk-hover: #503b3b;
-  --nk-deep: #221c21;
+  --nk-bg: #262624;
+  --nk-side: #1f1f1e;
+  --nk-raised: #30302d;
+  --nk-text: #f4f1e9;
+  --nk-muted: #c5c2b9;
+  --nk-accent: #f8ae90;
+  --nk-secondary: #dad0b1;
+  --nk-border: #42423e;
+  --nk-hover: #46352d;
+  --nk-deep: #1f1f1e;
   --nk-code: var(--nk-deep);
-  --nk-radius: 12px;
-  --nk-inner: 7px;
-  --file-line-width: 750px;
-  --line-height-normal: 1.8;
-  --font-text-theme: "Segoe UI Variable", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-interface-theme: "Segoe UI Variable", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --inline-title-font: "Trebuchet MS", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --h1-font: "Trebuchet MS", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --h2-font: "Trebuchet MS", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --h3-font: "Trebuchet MS", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --h4-font: "Trebuchet MS", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --h5-font: "Trebuchet MS", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --h6-font: "Trebuchet MS", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --nk-radius: 14px;
+  --nk-inner: 8px;
+  --file-line-width: 714px;
+  --line-height-normal: 1.91;
+  --font-text-theme: Georgia, "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Songti TC", serif;
+  --font-interface-theme: "Inter Variable", Inter, "Segoe UI Variable", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --inline-title-font: Georgia, "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Songti TC", serif;
+  --h1-font: Georgia, "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Songti TC", serif;
+  --h2-font: Georgia, "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Songti TC", serif;
+  --h3-font: Georgia, "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Songti TC", serif;
+  --h4-font: Georgia, "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Songti TC", serif;
+  --h5-font: Georgia, "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Songti TC", serif;
+  --h6-font: Georgia, "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Songti TC", serif;
 }
 
 body.theme-light {
-  --nk-bg: #fff8f0;
-  --nk-side: #f7e9db;
-  --nk-raised: #fffffc;
-  --nk-text: #412929;
-  --nk-muted: #704e48;
-  --nk-accent: #8d351b;
-  --nk-secondary: #65417b;
-  --nk-border: #e4c8b8;
-  --nk-hover: #f3deca;
-  --nk-deep: #f1dfd0;
+  --nk-bg: #faf9f5;
+  --nk-side: #f0efe9;
+  --nk-raised: #fffefa;
+  --nk-text: #282722;
+  --nk-muted: #5d5a52;
+  --nk-accent: #923e21;
+  --nk-secondary: #5d5831;
+  --nk-border: #e4e1d8;
+  --nk-hover: #eae3d9;
+  --nk-deep: #f0efe9;
   --nk-code: var(--nk-side);
-  --nk-radius: 12px;
-  --nk-inner: 7px;
-  --file-line-width: 750px;
-  --line-height-normal: 1.8;
-  --font-text-theme: "Segoe UI Variable", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-interface-theme: "Segoe UI Variable", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --inline-title-font: "Trebuchet MS", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --h1-font: "Trebuchet MS", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --h2-font: "Trebuchet MS", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --h3-font: "Trebuchet MS", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --h4-font: "Trebuchet MS", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --h5-font: "Trebuchet MS", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --h6-font: "Trebuchet MS", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --nk-radius: 14px;
+  --nk-inner: 8px;
+  --file-line-width: 714px;
+  --line-height-normal: 1.91;
+  --font-text-theme: Georgia, "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Songti TC", serif;
+  --font-interface-theme: "Inter Variable", Inter, "Segoe UI Variable", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --inline-title-font: Georgia, "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Songti TC", serif;
+  --h1-font: Georgia, "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Songti TC", serif;
+  --h2-font: Georgia, "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Songti TC", serif;
+  --h3-font: Georgia, "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Songti TC", serif;
+  --h4-font: Georgia, "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Songti TC", serif;
+  --h5-font: Georgia, "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Songti TC", serif;
+  --h6-font: Georgia, "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Songti TC", serif;
 }
 
 /* NK collection · local fonts and CSS only · no network requests. */
 body.theme-light, body.theme-dark {
   --nk-faint: var(--nk-muted);
-  --nk-tint: color-mix(in srgb, var(--nk-accent) 8%, var(--nk-bg));
-  --nk-wash: color-mix(in srgb, var(--nk-secondary) 8%, var(--nk-bg));
+  --nk-tint: color-mix(in srgb, var(--nk-hover) 55%, var(--nk-bg));
+  --nk-wash: color-mix(in srgb, var(--nk-secondary) 7%, var(--nk-bg));
   --color-accent: var(--nk-accent);
   --color-accent-1: var(--nk-accent);
   --color-accent-2: var(--nk-secondary);
@@ -71,7 +71,7 @@ body.theme-light, body.theme-dark {
   --background-modifier-border-focus: var(--nk-accent);
   --background-modifier-form-field: var(--nk-raised);
   --background-modifier-form-field-hover: var(--nk-hover);
-  --background-modifier-hover: var(--nk-hover);
+  --background-modifier-hover: color-mix(in srgb, var(--nk-text) 6%, transparent);
   --background-modifier-active-hover: var(--nk-hover);
   --background-modifier-success: color-mix(in srgb, var(--nk-accent) 20%, transparent);
   --text-normal: var(--nk-text);
@@ -80,7 +80,7 @@ body.theme-light, body.theme-dark {
   --text-accent: var(--nk-accent);
   --text-accent-hover: var(--nk-secondary);
   --text-on-accent: var(--nk-bg);
-  --text-selection: color-mix(in srgb, var(--nk-accent) 24%, transparent);
+  --text-selection: color-mix(in srgb, var(--nk-accent) 17%, transparent);
   --interactive-normal: var(--nk-raised);
   --interactive-hover: var(--nk-hover);
   --interactive-accent: var(--nk-accent);
@@ -98,29 +98,27 @@ body.theme-light, body.theme-dark {
   --link-decoration-hover: underline;
   --checkbox-color: var(--nk-accent);
   --checkbox-color-hover: var(--nk-secondary);
-  --checkbox-border-color: var(--nk-muted);
   --checklist-done-color: var(--nk-muted);
   --checkbox-marker-color: var(--nk-bg);
-  --checkbox-radius: 4px;
-  --nav-item-color: var(--nk-muted);
+  --checkbox-radius: 5px;
+  --nav-item-color: color-mix(in srgb, var(--nk-muted) 52%, var(--nk-text));
   --nav-item-background-selected: var(--nk-hover);
   --nav-item-background-active: var(--nk-hover);
   --nav-item-color-active: var(--nk-accent);
-  --nav-item-background-hover: color-mix(in srgb, var(--nk-hover) 65%, transparent);
+  --nav-item-background-hover: color-mix(in srgb, var(--nk-text) 6%, transparent);
   --nav-item-color-hover: var(--nk-text);
-  --nav-item-weight-active: 600;
   --tab-background-active: var(--nk-bg);
   --tab-text-color: var(--nk-muted);
-  --tab-text-color-active: var(--nk-accent);
-  --tab-text-color-focused-active: var(--nk-accent);
-  --tab-text-color-focused-active-current: var(--nk-accent);
-  --tab-outline-color: var(--nk-border);
+  --tab-text-color-active: var(--nk-text);
+  --tab-text-color-focused-active: var(--nk-text);
+  --tab-text-color-focused-active-current: var(--nk-text);
+  --tab-outline-color: transparent;
   --titlebar-background: var(--nk-deep);
   --titlebar-background-focused: var(--nk-deep);
   --titlebar-text-color-focused: var(--nk-text);
   --ribbon-background: var(--nk-deep);
-  --status-bar-background: var(--nk-deep);
-  --status-bar-border-color: var(--nk-border);
+  --status-bar-background: var(--nk-bg);
+  --status-bar-border-color: transparent;
   --status-bar-text-color: var(--nk-muted);
   --status-bar-radius: var(--nk-inner);
   --modal-background: var(--nk-bg);
@@ -136,7 +134,7 @@ body.theme-light, body.theme-dark {
   --icon-color-hover: var(--nk-accent);
   --icon-color-active: var(--nk-accent);
   --icon-color-focused: var(--nk-accent);
-  --scrollbar-thumb-bg: color-mix(in srgb, var(--nk-muted) 28%, transparent);
+  --scrollbar-thumb-bg: color-mix(in srgb, var(--nk-muted) 19%, transparent);
   --scrollbar-active-thumb-bg: color-mix(in srgb, var(--nk-accent) 45%, transparent);
   --code-background: var(--nk-code);
   --code-normal: var(--nk-text);
@@ -151,16 +149,16 @@ body.theme-light, body.theme-dark {
   --tag-color-hover: var(--nk-secondary);
   --tag-background: var(--nk-tint);
   --tag-background-hover: var(--nk-wash);
-  --tag-radius: var(--nk-inner);
+  --tag-radius: 9px;
   --blockquote-border-color: var(--nk-accent);
   --blockquote-border-thickness: 3px;
   --blockquote-background-color: color-mix(in srgb, var(--nk-hover) 45%, transparent);
-  --table-header-background: var(--nk-hover);
-  --table-header-color: var(--nk-accent);
+  --table-header-background: transparent;
+  --table-header-color: var(--nk-muted);
   --table-header-weight: 600;
   --table-border-color: var(--nk-border);
   --table-row-background-hover: color-mix(in srgb, var(--nk-hover) 50%, transparent);
-  --table-row-alt-background: color-mix(in srgb, var(--nk-side) 45%, transparent);
+  --table-row-alt-background: transparent;
   --hr-color: var(--nk-border);
   --indentation-guide-color: color-mix(in srgb, var(--nk-border) 60%, transparent);
   --indentation-guide-color-active: var(--nk-accent);
@@ -172,29 +170,29 @@ body.theme-light, body.theme-dark {
   --canvas-background: var(--nk-deep);
   --canvas-card-label-color: var(--nk-muted);
   --h1-color: var(--nk-text);
-  --h2-color: var(--nk-accent);
-  --h3-color: var(--nk-secondary);
+  --h2-color: var(--nk-text);
+  --h3-color: var(--nk-text);
   --h4-color: var(--nk-text);
   --h5-color: var(--nk-muted);
   --h6-color: var(--nk-muted);
   --h1-size: 1.86em;
-  --heading-spacing: 1.6em;
-  --h2-size: 1.37em;
+  --heading-spacing: 1.4em;
+  --h2-size: 1.32em;
   --h3-size: 1.18em;
   --h1-weight: 650;
   --h2-weight: 600;
   --h3-weight: 600;
   --inline-title-color: var(--nk-text);
-  --inline-title-size: 1.95em;
+  --inline-title-size: 2.1em;
   --inline-title-line-height: 1.35;
-  --inline-title-margin-bottom: .46em;
-  --inline-title-weight: 650;
+  --inline-title-margin-bottom: .38em;
+  --inline-title-weight: 675;
   --p-spacing: 1em;
-  --table-line-height: 1.58;
-  --table-text-size: calc(var(--font-text-size) * .94);
+  --table-line-height: 1.5;
+  --table-text-size: calc(var(--font-text-size) * .91);
   --table-header-border-color: var(--nk-border);
-  --callout-padding: 14px 18px;
-  --callout-radius: var(--nk-inner);
+  --callout-padding: 16px 20px;
+  --callout-radius: var(--nk-radius);
   --callout-border-width: 1px;
   --callout-border-opacity: .22;
   --callout-blend-mode: normal;
@@ -204,44 +202,136 @@ body.theme-light, body.theme-dark {
   --radius-s: var(--nk-inner);
   --radius-m: var(--nk-inner);
   --radius-l: var(--nk-radius);
-  --input-radius: var(--nk-inner);
   --button-radius: var(--nk-inner);
   --font-monospace-theme: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  --tab-container-background: var(--nk-side);
+  --tab-radius-active: 13px 13px 0 0;
+  --tab-curve: 12px;
+  --tab-divider-color: var(--nk-border);
+  --tab-font-size: 13px;
+  --tab-font-weight: 500;
+  --tab-inner-background-hover: var(--background-modifier-hover);
+  --file-header-font-size: 13px;
+  --nav-item-size: 14px;
+  --nav-item-padding: 7px 10px 7px 24px;
+  --nav-item-parent-padding: 7px 10px 7px 24px;
+  --nav-item-margin-bottom: 3px;
+  --nav-item-radius: var(--nk-inner);
+  --nav-item-weight-active: 550;
+  --nav-indentation-guide-color: transparent;
+  --tag-size: .82em;
+  --tag-padding-x: .65em;
+  --tag-padding-y: .24em;
+  --input-radius: min(10px, var(--nk-inner));
+  --checkbox-size: 1em;
+  --checkbox-border-color: color-mix(in srgb, var(--nk-muted) 70%, transparent);
+  --icon-opacity: 1;
+  --icon-stroke: 1.75px;
+  --list-marker-color: var(--nk-muted);
+  --file-margins-y: 38px;
+  --file-margins: var(--file-margins-y) var(--file-margins-x);
+  --nk-mark-size: 54px;
 }
 
-/* Keep artwork in normal flow. No positioned layers above CodeMirror or tab handles. */
+/* The mark belongs to the note header, outside the contenteditable title.
+   Keep the v2 visibility switch working for existing vaults. */
 @media screen and (forced-colors: none) {
   body.show-inline-title .workspace-leaf-content[data-type="markdown"]
   :is(.mod-header, .cm-sizer):has(> .inline-title)::before {
     content: "";
     display: var(--nk-cover-display, block);
-    flex-shrink: 0;
-    width: 100%;
-    max-width: 1080px;
-    aspect-ratio: 900 / 156;
-    margin: 0 auto 1.25em;
-    background: var(--nk-cover) center / cover no-repeat;
-    border-radius: var(--nk-radius);
+    flex: none;
+    width: min(100%, var(--nk-mark-size));
+    aspect-ratio: 1;
+    margin: 0 0 14px;
+    background: var(--nk-cover) center / contain no-repeat;
     pointer-events: none;
     user-select: none;
   }
   .nk-plain { --nk-cover-display: none; }
+
+  /* Use the available pane height so a short horizontal split keeps its actions. */
+  .workspace-leaf-content[data-type="empty"] .empty-state {
+    container: nk-start / size;
+    justify-content: safe center;
+  }
+  @container nk-start (min-height: 380px) and (min-width: 280px) {
+    .empty-state-container:has(> .empty-state-action-list) {
+      width: 264px;
+    }
+    .empty-state-container:has(> .empty-state-action-list)::before {
+      content: "";
+      display: var(--nk-cover-display, block);
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 30px;
+      background: var(--nk-cover) center / contain no-repeat;
+      pointer-events: none;
+    }
+    .empty-state-container .empty-state-action-list {
+      width: 100%;
+      margin-block-start: 0;
+      gap: 8px;
+    }
+    .empty-state-action-list .empty-state-action {
+      min-height: 44px;
+      padding-inline: 16px;
+      border-radius: var(--nav-item-radius);
+      font-size: 14px;
+      gap: 12px;
+      color: var(--nk-text);
+      background-color: var(--nk-raised);
+      border-color: var(--nk-border);
+    }
+    .empty-state-action-list .empty-state-action:is(:hover, :focus-visible) {
+      background-color: var(--nk-hover);
+      color: var(--nk-accent);
+    }
+    .empty-state-action .empty-state-hotkey {
+      margin-inline-start: auto;
+      font-size: 12px;
+      color: var(--nk-muted);
+      background: transparent;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .empty-state-container:has(.empty-state-action:is(:hover, :focus-visible))::before {
+        animation: nk-nod .62s cubic-bezier(.2,.75,.3,1);
+      }
+    }
+  }
 }
 .workspace-leaf-content[data-type="markdown"] .inline-title {
   overflow-wrap: anywhere;
-  letter-spacing: var(--nk-tracking, -.015em);
+  letter-spacing: var(--nk-tracking, -.03em);
 }
-.workspace-leaf-content[data-type="markdown"] .view-content {
-  background-color: var(--nk-bg);
+.markdown-rendered :is(h1, h2, h3) { letter-spacing: -.015em; }
+.workspace-leaf-content[data-type="markdown"] .view-header-title-parent {
+  color: var(--nk-muted);
 }
-.workspace-split.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner {
-  box-shadow: inset 0 -2px var(--nk-accent);
+.mod-sidedock .nav-folder-title { color: var(--nk-text); font-weight: 550; }
+.mod-sidedock .nav-file-title-content:not([contenteditable])::before {
+  content: "";
+  display: inline-block;
+  vertical-align: -.13em;
+  margin-inline-end: .68em;
+  width: 1em;
+  height: 1.1em;
+  background-color: currentColor;
+  opacity: .78;
+  mask: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M10 1.75H4.5a2 2 0 0 0-2 2v12.5a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7.25Zm0 0V7h5.5M6 10.5h6M6 13.5h4"/%3E%3C/svg%3E') center / contain no-repeat;
 }
-.mod-sidedock .nav-folder-title { color: var(--nk-text); font-weight: 600; }
-.nav-file-title.is-active { box-shadow: inset 3px 0 var(--nk-accent); }
+.mod-sidedock .nav-file-title:not([data-path$=".md"]) .nav-file-title-content::before {
+  content: none;
+}
+.mod-sidedock .nav-header .clickable-icon, .workspace-ribbon .clickable-icon {
+  border-radius: var(--nk-inner);
+}
+.workspace-split.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  font-weight: 600;
+}
 .markdown-rendered a.internal-link, .cm-hmd-internal-link {
-  text-underline-offset: .2em;
-  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+  text-underline-offset: .22em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
 }
 .markdown-rendered blockquote {
   padding: .55em 1em;
@@ -250,23 +340,48 @@ body.theme-light, body.theme-dark {
 .markdown-rendered pre { border: 1px solid var(--nk-border); }
 .markdown-rendered :not(pre) > code { color: var(--nk-secondary); }
 .markdown-rendered .callout-title { color: var(--nk-text); }
-.markdown-rendered .callout-content > p:first-child { margin-top: .42em; }
+.markdown-rendered .callout-content > p:first-child { margin-top: .35em; }
 .markdown-rendered .callout-content > :last-child { margin-bottom: 0; }
 .callout[data-callout="tip"] {
   --callout-title-color: var(--nk-accent);
-}
-.callout[data-callout="tip"] .callout-icon { color: var(--nk-accent); }
-.markdown-rendered .callout[data-callout="tip"] {
   background-color: var(--nk-tint);
-  border-color: var(--nk-border);
+  border-color: transparent;
+}
+.callout[data-callout="tip"] :is(.callout-icon .svg-icon, .callout-title) {
+  color: var(--nk-accent);
 }
 .markdown-rendered .callout[data-callout="tip"] .callout-title { color: var(--nk-accent); }
-.markdown-rendered :is(td, th) { padding: .42em .85em; }
+.markdown-rendered :is(td, th) { padding: .55em .85em; }
+/* Only stretch native reading tables. The editor owns its handles and selection grid. */
+.markdown-preview-view :is(.el-table, .el-table > .table-wrapper) > table {
+  width: 100%;
+}
+.markdown-preview-view .el-table > .table-wrapper {
+  width: 100%;
+}
+.markdown-preview-view :is(.el-table, .el-table > .table-wrapper) > table :is(td, th) {
+  border-width: 0 0 1px;
+}
 .markdown-rendered hr { margin: 2em 0; }
-
+.markdown-rendered .task-list-item { padding-block: .13em; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  body.show-inline-title .workspace-leaf-content[data-type="markdown"]
+  :is(.mod-header, .cm-sizer):has(> .inline-title:is(:hover, :focus))::before {
+    animation: nk-nod .62s cubic-bezier(.2,.75,.3,1);
+  }
+  @keyframes nk-nod {
+    40% { transform: var(--nk-gesture); }
+    75% { transform: rotate(2deg); }
+  }
+  .mod-sidedock :is(.nav-file-title, .nav-folder-title),
+  .markdown-rendered a.tag, .workspace-ribbon .clickable-icon {
+    transition: color .14s ease, background-color .14s ease;
+  }
+}
 @media screen and (max-width: 740px) {
   .workspace-leaf-content[data-type="markdown"] {
     --file-margins: 20px 18px;
+    --nk-mark-size: 40px;
     --file-margins-x: 18px;
     --file-margins-y: 20px;
     --inline-title-size: 1.65em;
@@ -292,27 +407,52 @@ body.theme-light, body.theme-dark {
 }
 
 @media screen {
-  body.theme-light, body.theme-dark {
-    --nk-tracking: .01em;
-    --inline-title-size: 2em;
-    --tag-radius: 4px;
-    --blockquote-border-color: var(--nk-secondary);
-    --table-header-background: var(--nk-wash);
+  /* Book faces, broad leading and a small spot of ink. */
+  body.theme-dark, body.theme-light {
+    --nk-mark-size: 52px;
+    --nk-tracking: -.015em;
+    --inline-title-weight: 600;
+    --inline-title-size: 2.16em;
+    --tag-color: var(--nk-muted);
+    --tag-background: transparent;
+    --tag-border-width: 1px;
+    --tag-border-color: var(--nk-border);
+    --tag-radius: 7px;
+    --tag-padding-y: .15em;
+    --tag-padding-x: .55em;
+    --h2-weight: 600;
+    --h2-size: 1.43em;
+    --blockquote-background-color: transparent;
+    --blockquote-border-thickness: 2px;
+    --table-header-color: var(--nk-text);
+    --metadata-divider-width: 0;
+    --callout-padding: 12px 19px;
   }
-  .nav-file-title.is-active { box-shadow: inset 0 -2px var(--nk-border); }
-  .markdown-rendered h2 { padding-bottom: .32em; border-bottom: 2px dotted var(--nk-border); }
   .markdown-rendered .callout[data-callout="tip"] {
-    box-shadow: 0 3px var(--nk-border);
-    border-radius: 12px 12px 4px 4px;
+    background-color: color-mix(in srgb, var(--nk-accent) 5%, var(--nk-bg));
+    border-radius: 0 var(--nk-inner) var(--nk-inner) 0;
+    border-inline-start: 2px solid var(--nk-accent);
   }
-  .markdown-rendered blockquote { border-radius: 2px 12px 12px 2px; }
-  .markdown-rendered pre { box-shadow: inset 0 3px var(--nk-border); }
+  .markdown-rendered blockquote { color: var(--nk-muted); }
+  .markdown-rendered :is(table, .tag), .callout-title { font-family: var(--font-interface); }
+  .markdown-preview-view :is(.el-table, .el-table > .table-wrapper) > table th { border-block: 1px solid var(--nk-border); }
+  .markdown-rendered hr { width: 22%; margin-inline: auto; }
+  .mod-sidedock .nav-file-title.is-active { color: var(--nk-text); }
+  .mod-sidedock .nav-file-title.is-active .nav-file-title-content::before { color: var(--nk-accent); }
+
+  body.theme-light, body.theme-dark {
+    --nk-gesture: rotate(15deg) scale(1.06);
+    --blockquote-border-color: var(--nk-accent);
+    --code-background: var(--nk-side);
+  }
+  .markdown-rendered .internal-link { text-decoration-thickness: 1px; }
+  .markdown-rendered :not(pre) > code { color: var(--nk-accent); }
 }
 
-body.theme-dark :is(.mod-header, .cm-sizer)::before {
-  --nk-cover: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 900 156%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3ClinearGradient id=%22sky%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220.0%22 stop-color=%22%23172544%22/%3E%3Cstop offset=%220.5%22 stop-color=%22%23494471%22/%3E%3Cstop offset=%221.0%22 stop-color=%22%23e08477%22/%3E%3C/linearGradient%3E%3Cpath d=%22M0 0H900V156H0Z%22 fill=%22url(%23sky)%22/%3E%3Cpath d=%22M589 22h.1M66 30h.1M475 39h.1M686 45h.1M175 65h.1M191 20h.1M7 33h.1M652 21h.1M885 15h.1M30 60h.1M482 66h.1M19 43h.1M604 82h.1M164 27h.1M735 10h.1M334 69h.1M458 72h.1M19 78h.1M407 39h.1M350 46h.1M474 1h.1M314 37h.1M622 54h.1M242 78h.1M286 24h.1M177 76h.1M749 3h.1M588 72h.1M593 25h.1M14 18h.1M255 17h.1M104 82h.1M374 57h.1M500 38h.1M866 25h.1M378 72h.1M891 20h.1M351 18h.1M408 69h.1M731 49h.1M350 51h.1M485 0h.1M370 69h.1M842 66h.1M73 12h.1M16 82h.1M465 14h.1M737 85h.1M227 81h.1M543 42h.1M351 83h.1M136 52h.1M106 84h.1M283 33h.1M123 51h.1M366 62h.1M798 73h.1M333 7h.1M415 8h.1M477 81h.1M264 51h.1M384 30h.1M576 21h.1M172 71h.1M833 4h.1M651 51h.1%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.4%22 opacity=%220.65%22/%3E%3Ccircle cx=%22645%22 cy=%2232%22 r=%2220%22 fill=%22%23fff3c9%22 opacity=%221%22/%3E%3Cpath d=%22M0 97L39 87 125 91 247 57 378 99 515 48 660 94 768 65 900 102V156H0Z%22 fill=%22%23585074%22 opacity=%220.56%22/%3E%3Cg transform=%22translate(-17 0)%22%3E%3Cpath d=%22M0 156V78L40 44 80 78V156Z%22 fill=%22%23423755%22/%3E%3Cpath d=%22M0 78l40 -34 40 34v5l-40 -31L0 83M9 72v-25h10v18%22 fill=%22%23231e37%22/%3E%3Ccircle cx=%2240%22 cy=%2269%22 r=%226%22 fill=%22%23ffd58c%22 opacity=%221%22/%3E%3Cpath d=%22M0 81h80M0 148h80%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%223%22/%3E%3Cpath d=%22M10 88h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M10 93h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 114h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M10 119h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 140h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M10 145h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 88h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M26 93h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 114h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M26 119h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 140h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M26 145h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 88h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M42 93h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 114h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M42 119h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 140h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M42 145h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 88h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M58 93h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 114h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M58 119h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 140h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M58 145h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3C/g%3E%3Cg transform=%22translate(63 0)%22%3E%3Cpath d=%22M0 156V63L32 29 64 63V156Z%22 fill=%22%235b4155%22/%3E%3Cpath d=%22M0 63l32 -34 32 34v5l-32 -31L0 68M9 57v-25h10v18%22 fill=%22%23231e37%22/%3E%3Ccircle cx=%2232%22 cy=%2254%22 r=%226%22 fill=%22%23ffd58c%22 opacity=%221%22/%3E%3Cpath d=%22M0 66h64M0 148h64%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%223%22/%3E%3Cpath d=%22M10 73h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M10 78h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 99h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M10 104h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 125h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M10 130h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 73h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M26 78h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 99h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M26 104h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 125h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M26 130h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 73h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M42 78h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 99h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M42 104h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 125h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M42 130h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3C/g%3E%3Cg transform=%22translate(127 0)%22%3E%3Cpath d=%22M0 156V71L40 37 80 71V156Z%22 fill=%22%235b4155%22/%3E%3Cpath d=%22M0 71l40 -34 40 34v5l-40 -31L0 76M9 65v-25h10v18%22 fill=%22%23231e37%22/%3E%3Ccircle cx=%2240%22 cy=%2262%22 r=%226%22 fill=%22%23ffd58c%22 opacity=%221%22/%3E%3Cpath d=%22M0 74h80M0 148h80%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%223%22/%3E%3Cpath d=%22M10 81h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M10 86h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 107h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M10 112h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 133h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M10 138h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 81h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M26 86h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 107h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M26 112h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 133h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M26 138h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 81h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M42 86h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 107h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M42 112h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 133h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M42 138h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 81h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M58 86h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 107h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M58 112h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 133h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M58 138h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3C/g%3E%3Cg transform=%22translate(207 0)%22%3E%3Cpath d=%22M0 156V53L48 19 96 53V156Z%22 fill=%22%23365171%22/%3E%3Cpath d=%22M0 53l48 -34 48 34v5l-48 -31L0 58M9 47v-25h10v18%22 fill=%22%23231e37%22/%3E%3Ccircle cx=%2248%22 cy=%2244%22 r=%226%22 fill=%22%23ffd58c%22 opacity=%221%22/%3E%3Cpath d=%22M0 56h96M0 148h96%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%223%22/%3E%3Cpath d=%22M10 63h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M10 68h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 89h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M10 94h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 115h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M10 120h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 63h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M26 68h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 89h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M26 94h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 115h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M26 120h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 63h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M42 68h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 89h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M42 94h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 115h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M42 120h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 63h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M58 68h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 89h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M58 94h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 115h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M58 120h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M74 63h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M74 68h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M74 89h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M74 94h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M74 115h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M74 120h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3C/g%3E%3Cg transform=%22translate(303 0)%22%3E%3Cpath d=%22M0 156V89L32 55 64 89V156Z%22 fill=%22%23423755%22/%3E%3Cpath d=%22M0 89l32 -34 32 34v5l-32 -31L0 94M9 83v-25h10v18%22 fill=%22%23231e37%22/%3E%3Ccircle cx=%2232%22 cy=%2280%22 r=%226%22 fill=%22%23ffd58c%22 opacity=%221%22/%3E%3Cpath d=%22M0 92h64M0 148h64%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%223%22/%3E%3Cpath d=%22M10 99h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M10 104h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 125h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M10 130h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 99h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M26 104h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 125h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M26 130h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 99h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M42 104h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 125h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M42 130h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3C/g%3E%3Cg transform=%22translate(367 0)%22%3E%3Cpath d=%22M0 156V96L48 62 96 96V156Z%22 fill=%22%239c5346%22/%3E%3Cpath d=%22M0 96l48 -34 48 34v5l-48 -31L0 101M9 90v-25h10v18%22 fill=%22%23231e37%22/%3E%3Ccircle cx=%2248%22 cy=%2287%22 r=%226%22 fill=%22%23ffd58c%22 opacity=%221%22/%3E%3Cpath d=%22M0 99h96M0 148h96%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%223%22/%3E%3Cpath d=%22M10 106h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M10 111h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 132h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M10 137h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 106h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M26 111h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 132h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M26 137h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 106h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M42 111h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 132h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M42 137h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 106h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M58 111h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 132h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M58 137h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M74 106h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M74 111h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M74 132h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M74 137h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3C/g%3E%3Cg transform=%22translate(463 0)%22%3E%3Cpath d=%22M0 156V69L40 35 80 69V156Z%22 fill=%22%23365171%22/%3E%3Cpath d=%22M0 69l40 -34 40 34v5l-40 -31L0 74M9 63v-25h10v18%22 fill=%22%23231e37%22/%3E%3Ccircle cx=%2240%22 cy=%2260%22 r=%226%22 fill=%22%23ffd58c%22 opacity=%221%22/%3E%3Cpath d=%22M0 72h80M0 148h80%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%223%22/%3E%3Cpath d=%22M10 79h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M10 84h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 105h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M10 110h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 131h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M10 136h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 79h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M26 84h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 105h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M26 110h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 131h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M26 136h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 79h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M42 84h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 105h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M42 110h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 131h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M42 136h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 79h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M58 84h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 105h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M58 110h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 131h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M58 136h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3C/g%3E%3Cg transform=%22translate(543 0)%22%3E%3Cpath d=%22M0 156V98L48 64 96 98V156Z%22 fill=%22%239c5346%22/%3E%3Cpath d=%22M0 98l48 -34 48 34v5l-48 -31L0 103M9 92v-25h10v18%22 fill=%22%23231e37%22/%3E%3Ccircle cx=%2248%22 cy=%2289%22 r=%226%22 fill=%22%23ffd58c%22 opacity=%221%22/%3E%3Cpath d=%22M0 101h96M0 148h96%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%223%22/%3E%3Cpath d=%22M10 108h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M10 113h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 134h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M10 139h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 108h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M26 113h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 134h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M26 139h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 108h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M42 113h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 134h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M42 139h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 108h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M58 113h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 134h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M58 139h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M74 108h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M74 113h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M74 134h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M74 139h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3C/g%3E%3Cg transform=%22translate(639 0)%22%3E%3Cpath d=%22M0 156V58L32 24 64 58V156Z%22 fill=%22%239c5346%22/%3E%3Cpath d=%22M0 58l32 -34 32 34v5l-32 -31L0 63M9 52v-25h10v18%22 fill=%22%23231e37%22/%3E%3Ccircle cx=%2232%22 cy=%2249%22 r=%226%22 fill=%22%23ffd58c%22 opacity=%221%22/%3E%3Cpath d=%22M0 61h64M0 148h64%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%223%22/%3E%3Cpath d=%22M10 68h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M10 73h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 94h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M10 99h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 120h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M10 125h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 68h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M26 73h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 94h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M26 99h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 120h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M26 125h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 68h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M42 73h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 94h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M42 99h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 120h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M42 125h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3C/g%3E%3Cg transform=%22translate(703 0)%22%3E%3Cpath d=%22M0 156V71L48 37 96 71V156Z%22 fill=%22%235b4155%22/%3E%3Cpath d=%22M0 71l48 -34 48 34v5l-48 -31L0 76M9 65v-25h10v18%22 fill=%22%23231e37%22/%3E%3Ccircle cx=%2248%22 cy=%2262%22 r=%226%22 fill=%22%23ffd58c%22 opacity=%221%22/%3E%3Cpath d=%22M0 74h96M0 148h96%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%223%22/%3E%3Cpath d=%22M10 81h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M10 86h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 107h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M10 112h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 133h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M10 138h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 81h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M26 86h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 107h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M26 112h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 133h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M26 138h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 81h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M42 86h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 107h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M42 112h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 133h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M42 138h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 81h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M58 86h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 107h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M58 112h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 133h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M58 138h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M74 81h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M74 86h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M74 107h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M74 112h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M74 133h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M74 138h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3C/g%3E%3Cg transform=%22translate(799 0)%22%3E%3Cpath d=%22M0 156V82L32 48 64 82V156Z%22 fill=%22%239c5346%22/%3E%3Cpath d=%22M0 82l32 -34 32 34v5l-32 -31L0 87M9 76v-25h10v18%22 fill=%22%23231e37%22/%3E%3Ccircle cx=%2232%22 cy=%2273%22 r=%226%22 fill=%22%23ffd58c%22 opacity=%221%22/%3E%3Cpath d=%22M0 85h64M0 148h64%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%223%22/%3E%3Cpath d=%22M10 92h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M10 97h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 118h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M10 123h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 92h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M26 97h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 118h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M26 123h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 92h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M42 97h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 118h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M42 123h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3C/g%3E%3Cg transform=%22translate(863 0)%22%3E%3Cpath d=%22M0 156V63L32 29 64 63V156Z%22 fill=%22%235b4155%22/%3E%3Cpath d=%22M0 63l32 -34 32 34v5l-32 -31L0 68M9 57v-25h10v18%22 fill=%22%23231e37%22/%3E%3Ccircle cx=%2232%22 cy=%2254%22 r=%226%22 fill=%22%23ffd58c%22 opacity=%221%22/%3E%3Cpath d=%22M0 66h64M0 148h64%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%223%22/%3E%3Cpath d=%22M10 73h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M10 78h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 99h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M10 104h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 125h10v15h-10Z%22 fill=%22%23ffad5b%22/%3E%3Cpath d=%22M10 130h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 73h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M26 78h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 99h10v15h-10Z%22 fill=%22%23402942%22/%3E%3Cpath d=%22M26 104h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 125h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M26 130h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 73h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M42 78h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 99h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M42 104h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 125h10v15h-10Z%22 fill=%22%23ffdb93%22/%3E%3Cpath d=%22M42 130h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221%22/%3E%3C/g%3E%3Cpath d=%22M126 156v-54m-5 0h10l3 -13h-16Z%22 fill=%22%23ffda91%22 stroke=%22%23231e37%22 stroke-width=%223%22/%3E%3Ccircle cx=%22126%22 cy=%2295%22 r=%2217%22 fill=%22%23ffc769%22 opacity=%220.15%22/%3E%3Cpath d=%22M432 156v-54m-5 0h10l3 -13h-16Z%22 fill=%22%23ffda91%22 stroke=%22%23231e37%22 stroke-width=%223%22/%3E%3Ccircle cx=%22432%22 cy=%2295%22 r=%2217%22 fill=%22%23ffc769%22 opacity=%220.15%22/%3E%3Cpath d=%22M730 156v-54m-5 0h10l3 -13h-16Z%22 fill=%22%23ffda91%22 stroke=%22%23231e37%22 stroke-width=%223%22/%3E%3Ccircle cx=%22730%22 cy=%2295%22 r=%2217%22 fill=%22%23ffc769%22 opacity=%220.15%22/%3E%3Cg transform=%22translate(306 25)%22%3E%3Cpath d=%22M0 0q8 -1 11 4q2 -6 12 -8M28 9q6 -1 9 3q3 -5 9 -5M53 -4q4 -1 7 2q2 -5 8 -6%22 fill=%22none%22 stroke=%22%23231e37%22 stroke-width=%221.6%22/%3E%3C/g%3E%3C/svg%3E");
+body.theme-dark :is(.mod-header, .cm-sizer, .empty-state-container)::before {
+  --nk-cover: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2248%22 cy=%2248%22 r=%2225%22 fill=%22%23f49f74%22/%3E%3Cpath d=%22M46.6 4.0l6.8 0.0L48.0 35.0ZM61.9 10.7l6.3 2.6L53.0 36.0ZM79.6 13.6l4.8 4.8L57.2 38.8ZM83.7 28.9l2.6 6.3L60.0 43.0ZM93.0 43.6l0.0 6.8L61.0 48.0ZM85.3 60.9l-2.6 6.3L60.0 53.0ZM81.4 78.6l-4.8 4.8L57.2 57.2ZM64.1 82.7l-6.3 2.6L53.0 60.0ZM51.4 94.0l-6.8 0.0L48.0 61.0ZM36.1 85.3l-6.3 -2.6L43.0 60.0ZM18.4 83.4l-4.8 -4.8L38.8 57.2ZM12.3 67.1l-2.6 -6.3L36.0 53.0ZM3.0 54.4l-0.0 -6.8L35.0 48.0ZM7.7 37.1l2.6 -6.3L36.0 43.0ZM13.6 20.4l4.8 -4.8L38.8 38.8ZM30.9 12.3l6.3 -2.6L43.0 36.0Z%22 stroke=%22%23f49f74%22 fill=%22%23f49f74%22 stroke-width=%222.6%22/%3E%3Cg fill=%22%2338241f%22 transform=%22translate(46 46)%22%3E%3Cellipse rx=%222.2%22 ry=%224%22/%3E%3Cellipse cx=%2213%22 rx=%222.2%22 ry=%224%22/%3E%3C/g%3E%3C/svg%3E");
 }
 
-body.theme-light :is(.mod-header, .cm-sizer)::before {
-  --nk-cover: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 900 156%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3ClinearGradient id=%22sky%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220.0%22 stop-color=%22%2389b7d2%22/%3E%3Cstop offset=%220.5%22 stop-color=%22%23ffceb7%22/%3E%3Cstop offset=%221.0%22 stop-color=%22%23fbdeae%22/%3E%3C/linearGradient%3E%3Cpath d=%22M0 0H900V156H0Z%22 fill=%22url(%23sky)%22/%3E%3Cpath d=%22M589 22h.1M66 30h.1M475 39h.1M686 45h.1M175 65h.1M191 20h.1M7 33h.1M652 21h.1M885 15h.1M30 60h.1M482 66h.1M19 43h.1M604 82h.1M164 27h.1M735 10h.1M334 69h.1M458 72h.1M19 78h.1M407 39h.1M350 46h.1M474 1h.1M314 37h.1M622 54h.1M242 78h.1M286 24h.1M177 76h.1M749 3h.1M588 72h.1M593 25h.1M14 18h.1M255 17h.1M104 82h.1M374 57h.1M500 38h.1M866 25h.1M378 72h.1M891 20h.1M351 18h.1M408 69h.1M731 49h.1M350 51h.1M485 0h.1M370 69h.1M842 66h.1M73 12h.1M16 82h.1M465 14h.1M737 85h.1M227 81h.1M543 42h.1M351 83h.1M136 52h.1M106 84h.1M283 33h.1M123 51h.1M366 62h.1M798 73h.1M333 7h.1M415 8h.1M477 81h.1M264 51h.1M384 30h.1M576 21h.1M172 71h.1M833 4h.1M651 51h.1%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.4%22 opacity=%220.65%22/%3E%3Ccircle cx=%22645%22 cy=%2232%22 r=%2220%22 fill=%22%23fff3c9%22 opacity=%221%22/%3E%3Cpath d=%22M0 97L39 87 125 91 247 57 378 99 515 48 660 94 768 65 900 102V156H0Z%22 fill=%22%23585074%22 opacity=%220.56%22/%3E%3Cg transform=%22translate(-17 0)%22%3E%3Cpath d=%22M0 156V78L40 44 80 78V156Z%22 fill=%22%238b6481%22/%3E%3Cpath d=%22M0 78l40 -34 40 34v5l-40 -31L0 83M9 72v-25h10v18%22 fill=%22%23543347%22/%3E%3Ccircle cx=%2240%22 cy=%2269%22 r=%226%22 fill=%22%23543347%22 opacity=%221%22/%3E%3Cpath d=%22M0 81h80M0 148h80%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%223%22/%3E%3Cpath d=%22M10 88h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M10 93h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 114h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M10 119h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 140h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M10 145h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 88h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M26 93h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 114h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M26 119h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 140h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M26 145h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 88h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M42 93h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 114h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M42 119h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 140h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M42 145h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 88h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M58 93h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 114h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M58 119h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 140h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M58 145h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3C/g%3E%3Cg transform=%22translate(63 0)%22%3E%3Cpath d=%22M0 156V63L32 29 64 63V156Z%22 fill=%22%23dc825d%22/%3E%3Cpath d=%22M0 63l32 -34 32 34v5l-32 -31L0 68M9 57v-25h10v18%22 fill=%22%23543347%22/%3E%3Ccircle cx=%2232%22 cy=%2254%22 r=%226%22 fill=%22%23543347%22 opacity=%221%22/%3E%3Cpath d=%22M0 66h64M0 148h64%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%223%22/%3E%3Cpath d=%22M10 73h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M10 78h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 99h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M10 104h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 125h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M10 130h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 73h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M26 78h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 99h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M26 104h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 125h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M26 130h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 73h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M42 78h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 99h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M42 104h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 125h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M42 130h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3C/g%3E%3Cg transform=%22translate(127 0)%22%3E%3Cpath d=%22M0 156V71L40 37 80 71V156Z%22 fill=%22%23dc825d%22/%3E%3Cpath d=%22M0 71l40 -34 40 34v5l-40 -31L0 76M9 65v-25h10v18%22 fill=%22%23543347%22/%3E%3Ccircle cx=%2240%22 cy=%2262%22 r=%226%22 fill=%22%23543347%22 opacity=%221%22/%3E%3Cpath d=%22M0 74h80M0 148h80%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%223%22/%3E%3Cpath d=%22M10 81h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M10 86h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 107h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M10 112h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 133h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M10 138h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 81h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M26 86h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 107h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M26 112h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 133h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M26 138h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 81h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M42 86h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 107h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M42 112h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 133h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M42 138h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 81h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M58 86h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 107h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M58 112h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 133h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M58 138h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3C/g%3E%3Cg transform=%22translate(207 0)%22%3E%3Cpath d=%22M0 156V53L48 19 96 53V156Z%22 fill=%22%234f888b%22/%3E%3Cpath d=%22M0 53l48 -34 48 34v5l-48 -31L0 58M9 47v-25h10v18%22 fill=%22%23543347%22/%3E%3Ccircle cx=%2248%22 cy=%2244%22 r=%226%22 fill=%22%23543347%22 opacity=%221%22/%3E%3Cpath d=%22M0 56h96M0 148h96%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%223%22/%3E%3Cpath d=%22M10 63h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M10 68h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 89h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M10 94h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 115h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M10 120h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 63h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M26 68h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 89h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M26 94h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 115h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M26 120h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 63h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M42 68h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 89h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M42 94h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 115h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M42 120h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 63h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M58 68h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 89h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M58 94h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 115h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M58 120h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M74 63h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M74 68h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M74 89h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M74 94h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M74 115h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M74 120h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3C/g%3E%3Cg transform=%22translate(303 0)%22%3E%3Cpath d=%22M0 156V89L32 55 64 89V156Z%22 fill=%22%238b6481%22/%3E%3Cpath d=%22M0 89l32 -34 32 34v5l-32 -31L0 94M9 83v-25h10v18%22 fill=%22%23543347%22/%3E%3Ccircle cx=%2232%22 cy=%2280%22 r=%226%22 fill=%22%23543347%22 opacity=%221%22/%3E%3Cpath d=%22M0 92h64M0 148h64%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%223%22/%3E%3Cpath d=%22M10 99h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M10 104h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 125h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M10 130h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 99h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M26 104h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 125h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M26 130h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 99h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M42 104h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 125h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M42 130h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3C/g%3E%3Cg transform=%22translate(367 0)%22%3E%3Cpath d=%22M0 156V96L48 62 96 96V156Z%22 fill=%22%23ecac56%22/%3E%3Cpath d=%22M0 96l48 -34 48 34v5l-48 -31L0 101M9 90v-25h10v18%22 fill=%22%23543347%22/%3E%3Ccircle cx=%2248%22 cy=%2287%22 r=%226%22 fill=%22%23543347%22 opacity=%221%22/%3E%3Cpath d=%22M0 99h96M0 148h96%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%223%22/%3E%3Cpath d=%22M10 106h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M10 111h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 132h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M10 137h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 106h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M26 111h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 132h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M26 137h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 106h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M42 111h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 132h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M42 137h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 106h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M58 111h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 132h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M58 137h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M74 106h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M74 111h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M74 132h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M74 137h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3C/g%3E%3Cg transform=%22translate(463 0)%22%3E%3Cpath d=%22M0 156V69L40 35 80 69V156Z%22 fill=%22%234f888b%22/%3E%3Cpath d=%22M0 69l40 -34 40 34v5l-40 -31L0 74M9 63v-25h10v18%22 fill=%22%23543347%22/%3E%3Ccircle cx=%2240%22 cy=%2260%22 r=%226%22 fill=%22%23543347%22 opacity=%221%22/%3E%3Cpath d=%22M0 72h80M0 148h80%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%223%22/%3E%3Cpath d=%22M10 79h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M10 84h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 105h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M10 110h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 131h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M10 136h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 79h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M26 84h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 105h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M26 110h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 131h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M26 136h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 79h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M42 84h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 105h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M42 110h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 131h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M42 136h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 79h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M58 84h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 105h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M58 110h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 131h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M58 136h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3C/g%3E%3Cg transform=%22translate(543 0)%22%3E%3Cpath d=%22M0 156V98L48 64 96 98V156Z%22 fill=%22%23ecac56%22/%3E%3Cpath d=%22M0 98l48 -34 48 34v5l-48 -31L0 103M9 92v-25h10v18%22 fill=%22%23543347%22/%3E%3Ccircle cx=%2248%22 cy=%2289%22 r=%226%22 fill=%22%23543347%22 opacity=%221%22/%3E%3Cpath d=%22M0 101h96M0 148h96%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%223%22/%3E%3Cpath d=%22M10 108h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M10 113h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 134h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M10 139h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 108h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M26 113h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 134h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M26 139h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 108h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M42 113h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 134h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M42 139h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 108h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M58 113h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 134h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M58 139h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M74 108h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M74 113h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M74 134h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M74 139h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3C/g%3E%3Cg transform=%22translate(639 0)%22%3E%3Cpath d=%22M0 156V58L32 24 64 58V156Z%22 fill=%22%23ecac56%22/%3E%3Cpath d=%22M0 58l32 -34 32 34v5l-32 -31L0 63M9 52v-25h10v18%22 fill=%22%23543347%22/%3E%3Ccircle cx=%2232%22 cy=%2249%22 r=%226%22 fill=%22%23543347%22 opacity=%221%22/%3E%3Cpath d=%22M0 61h64M0 148h64%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%223%22/%3E%3Cpath d=%22M10 68h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M10 73h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 94h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M10 99h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 120h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M10 125h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 68h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M26 73h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 94h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M26 99h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 120h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M26 125h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 68h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M42 73h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 94h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M42 99h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 120h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M42 125h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3C/g%3E%3Cg transform=%22translate(703 0)%22%3E%3Cpath d=%22M0 156V71L48 37 96 71V156Z%22 fill=%22%23dc825d%22/%3E%3Cpath d=%22M0 71l48 -34 48 34v5l-48 -31L0 76M9 65v-25h10v18%22 fill=%22%23543347%22/%3E%3Ccircle cx=%2248%22 cy=%2262%22 r=%226%22 fill=%22%23543347%22 opacity=%221%22/%3E%3Cpath d=%22M0 74h96M0 148h96%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%223%22/%3E%3Cpath d=%22M10 81h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M10 86h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 107h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M10 112h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 133h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M10 138h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 81h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M26 86h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 107h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M26 112h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 133h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M26 138h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 81h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M42 86h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 107h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M42 112h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 133h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M42 138h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 81h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M58 86h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 107h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M58 112h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M58 133h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M58 138h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M74 81h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M74 86h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M74 107h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M74 112h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M74 133h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M74 138h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3C/g%3E%3Cg transform=%22translate(799 0)%22%3E%3Cpath d=%22M0 156V82L32 48 64 82V156Z%22 fill=%22%23ecac56%22/%3E%3Cpath d=%22M0 82l32 -34 32 34v5l-32 -31L0 87M9 76v-25h10v18%22 fill=%22%23543347%22/%3E%3Ccircle cx=%2232%22 cy=%2273%22 r=%226%22 fill=%22%23543347%22 opacity=%221%22/%3E%3Cpath d=%22M0 85h64M0 148h64%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%223%22/%3E%3Cpath d=%22M10 92h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M10 97h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 118h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M10 123h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 92h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M26 97h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 118h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M26 123h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 92h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M42 97h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 118h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M42 123h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3C/g%3E%3Cg transform=%22translate(863 0)%22%3E%3Cpath d=%22M0 156V63L32 29 64 63V156Z%22 fill=%22%23dc825d%22/%3E%3Cpath d=%22M0 63l32 -34 32 34v5l-32 -31L0 68M9 57v-25h10v18%22 fill=%22%23543347%22/%3E%3Ccircle cx=%2232%22 cy=%2254%22 r=%226%22 fill=%22%23543347%22 opacity=%221%22/%3E%3Cpath d=%22M0 66h64M0 148h64%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%223%22/%3E%3Cpath d=%22M10 73h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M10 78h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 99h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M10 104h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M10 125h10v15h-10Z%22 fill=%22%23393456%22/%3E%3Cpath d=%22M10 130h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 73h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M26 78h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 99h10v15h-10Z%22 fill=%22%23ffe5a6%22/%3E%3Cpath d=%22M26 104h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M26 125h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M26 130h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 73h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M42 78h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 99h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M42 104h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 125h10v15h-10Z%22 fill=%22%23694052%22/%3E%3Cpath d=%22M42 130h10m-5 -5v15m-7 1h14%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221%22/%3E%3C/g%3E%3Cpath d=%22M126 156v-54m-5 0h10l3 -13h-16Z%22 fill=%22%23ffda91%22 stroke=%22%23543347%22 stroke-width=%223%22/%3E%3Ccircle cx=%22126%22 cy=%2295%22 r=%2217%22 fill=%22%23ffc769%22 opacity=%220.15%22/%3E%3Cpath d=%22M432 156v-54m-5 0h10l3 -13h-16Z%22 fill=%22%23ffda91%22 stroke=%22%23543347%22 stroke-width=%223%22/%3E%3Ccircle cx=%22432%22 cy=%2295%22 r=%2217%22 fill=%22%23ffc769%22 opacity=%220.15%22/%3E%3Cpath d=%22M730 156v-54m-5 0h10l3 -13h-16Z%22 fill=%22%23ffda91%22 stroke=%22%23543347%22 stroke-width=%223%22/%3E%3Ccircle cx=%22730%22 cy=%2295%22 r=%2217%22 fill=%22%23ffc769%22 opacity=%220.15%22/%3E%3Cg transform=%22translate(306 25)%22%3E%3Cpath d=%22M0 0q8 -1 11 4q2 -6 12 -8M28 9q6 -1 9 3q3 -5 9 -5M53 -4q4 -1 7 2q2 -5 8 -6%22 fill=%22none%22 stroke=%22%23543347%22 stroke-width=%221.6%22/%3E%3C/g%3E%3C/svg%3E");
+body.theme-light :is(.mod-header, .cm-sizer, .empty-state-container)::before {
+  --nk-cover: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2248%22 cy=%2248%22 r=%2225%22 fill=%22%23d16840%22/%3E%3Cpath d=%22M46.6 4.0l6.8 0.0L48.0 35.0ZM61.9 10.7l6.3 2.6L53.0 36.0ZM79.6 13.6l4.8 4.8L57.2 38.8ZM83.7 28.9l2.6 6.3L60.0 43.0ZM93.0 43.6l0.0 6.8L61.0 48.0ZM85.3 60.9l-2.6 6.3L60.0 53.0ZM81.4 78.6l-4.8 4.8L57.2 57.2ZM64.1 82.7l-6.3 2.6L53.0 60.0ZM51.4 94.0l-6.8 0.0L48.0 61.0ZM36.1 85.3l-6.3 -2.6L43.0 60.0ZM18.4 83.4l-4.8 -4.8L38.8 57.2ZM12.3 67.1l-2.6 -6.3L36.0 53.0ZM3.0 54.4l-0.0 -6.8L35.0 48.0ZM7.7 37.1l2.6 -6.3L36.0 43.0ZM13.6 20.4l4.8 -4.8L38.8 38.8ZM30.9 12.3l6.3 -2.6L43.0 36.0Z%22 stroke=%22%23d16840%22 fill=%22%23d16840%22 stroke-width=%222.6%22/%3E%3Cg fill=%22%2338241f%22 transform=%22translate(46 46)%22%3E%3Cellipse rx=%222.2%22 ry=%224%22/%3E%3Cellipse cx=%2213%22 rx=%222.2%22 ry=%224%22/%3E%3C/g%3E%3C/svg%3E");
 }

@@ -1,0 +1,47 @@
+/* Spacious tonal surfaces and soft, high-contrast selection. */
+body.theme-light, body.theme-dark {
+  --nav-item-radius: 20px;
+  --tag-radius: 2em;
+  --checkbox-radius: 50%;
+  --blockquote-background-color: var(--nk-tint);
+  --blockquote-border-thickness: 0;
+  --tab-radius-active: 16px 16px 0 0;
+  --file-header-background: var(--nk-bg);
+  --file-header-background-focused: var(--nk-bg);
+  --tab-curve: 14px;
+  --callout-radius: 18px;
+  --nk-mark-size: 56px;
+}
+.markdown-rendered blockquote { border-radius: var(--nk-inner); }
+.markdown-rendered .tag:nth-of-type(2) {
+  --tag-color: var(--nk-secondary);
+  --tag-background: var(--nk-wash);
+}
+.markdown-rendered .tag:nth-of-type(3) {
+  --tag-color: var(--nk-muted);
+  --tag-background: var(--nk-side);
+}
+.workspace-split.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  color: var(--nk-accent);
+}
+.mod-sidedock .nav-folder-title-content { font-weight: 600; }
+.markdown-rendered .callout[data-callout="tip"] .callout-content {
+  padding-inline-start: 24px;
+}
+.markdown-rendered .callout[data-callout="tip"] .callout-title { gap: 8px; }
+.markdown-preview-view :is(.el-table, .el-table > .table-wrapper) > table th {
+  background-color: var(--nk-side);
+  color: var(--nk-text);
+  border-bottom-width: 0;
+}
+.markdown-preview-view :is(.el-table, .el-table > .table-wrapper) > table th:first-child {
+  border-start-start-radius: 10px;
+  border-end-start-radius: 10px;
+}
+.markdown-preview-view :is(.el-table, .el-table > .table-wrapper) > table th:last-child {
+  border-start-end-radius: 10px;
+  border-end-end-radius: 10px;
+}
+@media (max-width: 740px) {
+  .markdown-rendered .callout[data-callout="tip"] .callout-content { padding-inline-start: 0; }
+}

@@ -1,27 +1,10 @@
-body.theme-dark, body.theme-light {
-  --nk-tracking: .075em;
-  --inline-title-size: 2.22em;
-  --blockquote-border-thickness: 1px;
-  --blockquote-background-color: transparent;
-  --table-background: transparent;
-  --table-border-width: 0;
-  --table-header-background: transparent;
-  --tag-background: transparent;
-  --tag-border-width: 1px;
-  --tag-border-color: var(--nk-accent);
+body.theme-light, body.theme-dark {
+  --nk-gesture: rotate(-32deg) scale(1.04);
+  --tag-radius: 6px;
+  --nk-mark-size: 50px;
 }
-.nav-file-title.is-active { box-shadow: inset -3px 0 var(--nk-accent); }
-.markdown-rendered h2 { letter-spacing: .1em; }
-.markdown-rendered h2::before {
-  content: "";
-  display: inline-block;
-  width: .5em;
-  height: .6em;
-  margin-inline-end: .5em;
-  outline: 1px solid var(--nk-accent);
-  outline-offset: 2px;
-  background: var(--nk-accent);
+.markdown-rendered .internal-link {
+  font-weight: 500;
+  text-decoration-color: var(--nk-muted);
 }
-.markdown-rendered blockquote { font-family: var(--h2-font); font-size: 1.12em; }
-.markdown-rendered :is(td, th) { border-bottom: 1px solid var(--nk-border); }
-.markdown-rendered .callout[data-callout="tip"] { background: transparent; border-inline-start: 3px solid var(--nk-accent); }
+.markdown-rendered pre { border-color: transparent; }

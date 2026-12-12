@@ -1,22 +1,17 @@
 body.theme-light, body.theme-dark {
-  --h2-color: var(--nk-secondary);
-  --h3-color: var(--nk-accent);
-  --inline-title-color: var(--nk-accent);
-  --blockquote-border-color: var(--nk-secondary);
-  --blockquote-background-color: var(--nk-wash);
-  --tag-radius: .2em 1em;
+  --nk-gesture: rotate(-12deg) translateY(-2px);
+  --inline-title-weight: 650;
+  --tag-radius: 16px;
+  --tag-border-width: 0;
+  --tag-background: var(--nk-hover);
+  --tag-color: var(--nk-accent);
+  --checkbox-radius: 50%;
+  --callout-padding: 15px 18px;
 }
-.markdown-rendered h2 { font-weight: 600; }
-.markdown-rendered h2::before {
-  content: "";
-  display: inline-block;
-  width: .72em;
-  height: .47em;
-  margin: 0 .45em .09em 0;
-  background: var(--nk-accent);
-  transform: rotate(-23deg);
-  border-radius: 100% 0 100% 0;
+.markdown-rendered .callout[data-callout="tip"] {
+  background-color: var(--nk-side);
+  border: 0;
+  border-radius: 6px 18px;
 }
-.markdown-rendered blockquote { font-family: var(--h1-font); }
-.markdown-rendered .callout[data-callout="tip"] { border-radius: 2px 20px; }
-.nav-file-title.is-active { border-radius: 3px 14px; box-shadow: none; }
+.markdown-rendered blockquote { font-family: var(--inline-title-font); }
+.mod-sidedock .nav-file-title.is-active { border-radius: 6px 15px; }

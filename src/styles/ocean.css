@@ -1,27 +1,13 @@
 body.theme-light, body.theme-dark {
-  --checkbox-radius: 50%;
-  --nav-item-radius: 2em;
-  --tag-radius: 2em;
-  --callout-radius: 18px;
-  --blockquote-border-thickness: 0;
-  --blockquote-background-color: var(--nk-wash);
-  --table-border-width: 0;
+  --nk-gesture: translate(2px, -5px) scale(.94, 1.08);
+  --nk-mark-size: 60px;
+  --nk-tracking: -.01em;
+  --inline-title-weight: 620;
+  --callout-radius: 24px;
+  --nav-item-padding: 8px 10px 8px 24px;
 }
-.nav-file-title.is-active { box-shadow: inset 0 0 0 1px var(--nk-border); }
-.markdown-rendered blockquote { border-radius: 1.2em; }
-.markdown-rendered h2 { letter-spacing: .04em; }
-.markdown-rendered h2::after {
-  content: "";
-  display: inline-block;
-  width: .34em;
-  height: .34em;
-  border-radius: 50%;
-  background: var(--nk-secondary);
-  box-shadow: .52em -.25em 0 -.05em var(--nk-accent);
-  margin: 0 .6em .12em .48em;
+.markdown-rendered .callout[data-callout="tip"] {
+  border-end-start-radius: 5px;
 }
-.markdown-rendered pre { box-shadow: inset 0 2px var(--nk-accent); }
-@media (prefers-reduced-motion: no-preference) {
-  .markdown-rendered h2::after { animation: nk-bubbles 4s ease-in-out infinite alternate; }
-  @keyframes nk-bubbles { to { transform: translateY(-.18em); } }
-}
+.markdown-rendered blockquote { background-color: var(--nk-wash); }
+.markdown-rendered hr { width: 30%; margin-inline: auto; }

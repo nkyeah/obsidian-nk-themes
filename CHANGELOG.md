@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.0 — 2026-12-12
+
+- Replaced the landscape banners with ten small, original marks. Each responds briefly to hovering or focusing the note title and respects reduced motion.
+- Reworked typography, callouts, tags, selected files and reading tables across three design families.
+- Retained all ten folder names, version mappings and both v2 controls for hiding artwork.
+- Updated all twenty light and dark Obsidian previews.
+
 ## 2.0.0 — 2026-12-12
 
 - Redesigned Aurora Glass, Abyssal Bloom and Neon Circuit under their existing install names.
