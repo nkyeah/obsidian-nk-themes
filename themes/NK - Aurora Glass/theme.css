@@ -1,4 +1,4 @@
-/* NK - Aurora Glass | 棱光 | v3.0.0 | MIT License */
+/* NK - Aurora Glass | 棱光 | v4.0.0 | MIT License */
 
 body.theme-dark {
   --nk-bg: #18181f;
@@ -14,7 +14,7 @@ body.theme-dark {
   --nk-code: var(--nk-deep);
   --nk-radius: 20px;
   --nk-inner: 10px;
-  --file-line-width: 746px;
+  --file-line-width: 716px;
   --line-height-normal: 1.82;
   --font-text-theme: "Inter Variable", Inter, "Segoe UI Variable", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --font-interface-theme: "Inter Variable", Inter, "Segoe UI Variable", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
@@ -41,7 +41,7 @@ body.theme-light {
   --nk-code: var(--nk-side);
   --nk-radius: 20px;
   --nk-inner: 10px;
-  --file-line-width: 746px;
+  --file-line-width: 716px;
   --line-height-normal: 1.82;
   --font-text-theme: "Inter Variable", Inter, "Segoe UI Variable", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --font-interface-theme: "Inter Variable", Inter, "Segoe UI Variable", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
@@ -243,7 +243,7 @@ body.theme-light, body.theme-dark {
     flex: none;
     width: min(100%, var(--nk-mark-size));
     aspect-ratio: 1;
-    margin: 0 0 14px;
+    margin: var(--nk-mark-margin, 0 0 14px);
     background: var(--nk-cover) center / contain no-repeat;
     pointer-events: none;
     user-select: none;
@@ -303,6 +303,40 @@ body.theme-light, body.theme-dark {
 .workspace-leaf-content[data-type="markdown"] .inline-title {
   overflow-wrap: anywhere;
   letter-spacing: var(--nk-tracking, -.03em);
+}
+@media screen {
+  /* A split pane has its own breakpoint even on a wide monitor. */
+  .workspace-leaf-content[data-type="markdown"] > .view-content {
+    container: nk-note / inline-size;
+  }
+  @container nk-note (max-width: 520px) {
+    :is(.markdown-source-view.mod-cm6, .markdown-preview-view) {
+      --file-margins-x: 20px;
+      --file-margins: 24px 20px;
+      --inline-title-size: 1.65em;
+      --nk-mark-size: 40px;
+      --callout-padding: 12px;
+    }
+    .markdown-rendered :is(td, th) { padding: .35em .38em; }
+  }
+  .workspace-leaf-content[data-type="markdown"] .inline-title {
+    margin-inline: var(--nk-title-inset, 0);
+  }
+  .nk-plain .inline-title { --nk-title-inset: 0; }
+  @container style(--nk-cover-display: none) {
+    .inline-title { --nk-title-inset: 0; }
+  }
+  .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-inner {
+    border-radius: var(--nk-tab-inner-radius, var(--tab-radius));
+  }
+  .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner {
+    box-shadow: var(--nk-tab-shadow, none);
+  }
+  .mod-sidedock .nav-file-title.is-active { box-shadow: var(--nk-selected-shadow, none); }
+  .mod-sidedock .nav-header .nav-buttons-container { gap: var(--nk-toolbar-gap, 4px); }
+  .markdown-preview-view .mod-header + .el-p > p:has(> .tag):not(:has(> :not(.tag))) {
+    text-align: var(--nk-tag-align, start);
+  }
 }
 .markdown-rendered :is(h1, h2, h3) { letter-spacing: -.015em; }
 .workspace-leaf-content[data-type="markdown"] .view-header-title-parent {
@@ -374,8 +408,9 @@ body.theme-light, body.theme-dark {
     75% { transform: rotate(2deg); }
   }
   .mod-sidedock :is(.nav-file-title, .nav-folder-title),
+  .mod-root .workspace-tab-header-inner,
   .markdown-rendered a.tag, .workspace-ribbon .clickable-icon {
-    transition: color .14s ease, background-color .14s ease;
+    transition: color .15s ease, background-color .15s ease, box-shadow .15s ease;
   }
 }
 @media screen and (max-width: 740px) {
@@ -407,69 +442,70 @@ body.theme-light, body.theme-dark {
 }
 
 @media screen {
-  /* Spacious tonal surfaces and soft, high-contrast selection. */
-  body.theme-light, body.theme-dark {
-    --nav-item-radius: 20px;
-    --tag-radius: 2em;
-    --checkbox-radius: 50%;
-    --blockquote-background-color: var(--nk-tint);
-    --blockquote-border-thickness: 0;
-    --tab-radius-active: 16px 16px 0 0;
-    --file-header-background: var(--nk-bg);
-    --file-header-background-focused: var(--nk-bg);
-    --tab-curve: 14px;
-    --callout-radius: 18px;
-    --nk-mark-size: 56px;
-  }
-  .markdown-rendered blockquote { border-radius: var(--nk-inner); }
-  .markdown-rendered .tag:nth-of-type(2) {
-    --tag-color: var(--nk-secondary);
-    --tag-background: var(--nk-wash);
-  }
-  .markdown-rendered .tag:nth-of-type(3) {
-    --tag-color: var(--nk-muted);
-    --tag-background: var(--nk-side);
-  }
-  .workspace-split.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-title {
-    color: var(--nk-accent);
-  }
-  .mod-sidedock .nav-folder-title-content { font-weight: 600; }
-  .markdown-rendered .callout[data-callout="tip"] .callout-content {
-    padding-inline-start: 24px;
-  }
-  .markdown-rendered .callout[data-callout="tip"] .callout-title { gap: 8px; }
-  .markdown-preview-view :is(.el-table, .el-table > .table-wrapper) > table th {
-    background-color: var(--nk-side);
-    color: var(--nk-text);
-    border-bottom-width: 0;
-  }
-  .markdown-preview-view :is(.el-table, .el-table > .table-wrapper) > table th:first-child {
-    border-start-start-radius: 10px;
-    border-end-start-radius: 10px;
-  }
-  .markdown-preview-view :is(.el-table, .el-table > .table-wrapper) > table th:last-child {
-    border-start-end-radius: 10px;
-    border-end-end-radius: 10px;
-  }
-  @media (max-width: 740px) {
-    .markdown-rendered .callout[data-callout="tip"] .callout-content { padding-inline-start: 0; }
-  }
-
+  /* Translucent sheets on an indigo and glacier-blue field. */
   body.theme-light, body.theme-dark {
     --nk-gesture: scale(1.08) rotate(16deg);
-    --nav-item-radius: 11px;
+    --nk-mark-size: 62px;
+    --nk-mark-margin: 0 0 18px;
+    --nk-glass: color-mix(in srgb, var(--nk-bg) 76%, transparent);
+    --nk-edge: color-mix(in srgb, var(--nk-raised) 76%, transparent);
+    --nk-pane: linear-gradient(112deg, var(--nk-hover), var(--nk-wash));
+    --tab-background-active: transparent;
+    --tab-inner-background-active: var(--nk-bg);
+    --tab-divider-color: transparent;
+    --tab-curve: 0px;
+    --nk-tab-inner-radius: 24px;
+    --nk-tab-shadow: 0 2px 8px #271d5312;
+    --nav-item-radius: 10px;
+    --nav-item-background-active: var(--nk-glass);
+    --nk-selected-shadow: inset 0 0 0 1px var(--nk-edge), 0 2px 7px #170e3b0a;
     --checkbox-radius: 6px;
-    --tag-radius: 7px;
+    --tag-radius: 8px;
+    --tag-background: var(--nk-raised);
+    --tag-border-color: var(--nk-border);
+    --tag-border-width: 1px;
+    --inline-title-size: 2.38em;
+    --inline-title-weight: 620;
+    --h2-weight: 550;
+    --h2-color: var(--nk-accent);
+    --callout-radius: 17px;
   }
-  .markdown-rendered .callout[data-callout="tip"],
-  .mod-sidedock .nav-file-title.is-active {
-    background-image: linear-gradient(110deg, var(--nk-hover), var(--nk-wash));
+  @media (min-width: 820px) and (forced-colors: none) {
+    .mod-root .workspace-leaf:has(> [data-type="markdown"]), .mod-sidedock .workspace-leaf:has(> [data-type="file-explorer"]) {
+      background:
+        radial-gradient(ellipse at 0 0, color-mix(in srgb, #ac94ff 38%, var(--nk-side)), transparent 62%),
+        radial-gradient(ellipse at 100% 100%, color-mix(in srgb,#64dbf3 34%,var(--nk-side)),transparent 70%),
+        var(--nk-side);
+      padding: 12px;
+    }
+    .mod-root .workspace-leaf-content[data-type="markdown"], .mod-sidedock .workspace-leaf-content[data-type="file-explorer"] {
+      border-radius: 20px; overflow: hidden;
+      background: var(--nk-glass);
+      border: 1px solid var(--nk-edge);
+      box-shadow: 0 8px 26px #24186112;
+      --file-header-background: transparent;
+      --file-header-background-focused: transparent;
+    }
+    .mod-sidedock .workspace-leaf-content[data-type="file-explorer"] { border-radius: 16px; }
+    .mod-root [data-type="markdown"] > .view-content { background: transparent; }
+    .mod-root [data-type="markdown"] > .view-header { border-bottom: 1px solid var(--nk-edge); }
+    .mod-sidedock .nav-files-container { padding-inline: 7px; }
   }
   .markdown-rendered .callout[data-callout="tip"] {
-    border-color: color-mix(in srgb, var(--nk-accent) 10%, transparent);
-    box-shadow: inset 0 1px 0 #ffffff12;
+    background: var(--nk-pane); border-color: var(--nk-edge);
+    box-shadow: inset 0 1px 0 #ffffff16, 0 4px 16px #24186109;
   }
-  .markdown-rendered pre { border-radius: 14px; }
+  .markdown-rendered blockquote { border-radius: 14px; border-width: 0; background: var(--nk-glass); }
+  .markdown-preview-view .el-table > table {
+    background: var(--nk-glass); border-radius: 16px; border-collapse: separate; border-spacing: 0;
+    border: 1px solid var(--nk-border); overflow: hidden;
+  }
+  .markdown-preview-view .el-table > table tr:last-child td { border-bottom-width: 0; }
+  .markdown-preview-view .el-table > table th { color: var(--nk-accent); }
+  .workspace-leaf-content[data-type="empty"] .empty-state { background: var(--nk-pane); }
+  @media (prefers-reduced-motion: no-preference) {
+    .mod-sidedock .nav-file-title:hover { box-shadow: inset 0 0 0 1px var(--nk-edge); }
+  }
 }
 
 body.theme-dark :is(.mod-header, .cm-sizer, .empty-state-container)::before {

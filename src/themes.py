@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-VERSION = "3.0.0"
+VERSION = "4.0.0"
 MIN_APP = "1.10.6"
 KEYS = ["bg", "side", "raised", "text", "muted", "accent", "secondary", "border", "hover", "deep"]
 SANS = '"Inter Variable", Inter, "Segoe UI Variable", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif'
@@ -16,7 +16,6 @@ class Theme:
     id: str
     name: str
     title: str
-    family: str
     heading: str
     font: str
     width: int
@@ -38,7 +37,6 @@ COLLECTION = [
         "atlas",
         "NK - Trail Atlas",
         "拼色",
-        "play",
         ROUND,
         SANS,
         758,
@@ -52,10 +50,9 @@ COLLECTION = [
         "aurora",
         "NK - Aurora Glass",
         "棱光",
-        "play",
         ROUND,
         SANS,
-        746,
+        716,
         1.82,
         20,
         10,
@@ -66,7 +63,6 @@ COLLECTION = [
         "ocean",
         "NK - Abyssal Bloom",
         "浮游",
-        "play",
         ROUND,
         ROUND,
         734,
@@ -80,10 +76,9 @@ COLLECTION = [
         "petal",
         "NK - Silk Peony",
         "花序",
-        "play",
         ROMAN,
         SANS,
-        714,
+        688,
         1.85,
         19,
         11,
@@ -94,10 +89,9 @@ COLLECTION = [
         "ink",
         "NK - Ink Passage",
         "墨线",
-        "studio",
         SANS,
         SANS,
-        724,
+        790,
         1.82,
         14,
         8,
@@ -108,11 +102,10 @@ COLLECTION = [
         "cyber",
         "NK - Neon Circuit",
         "脉冲",
-        "studio",
         SANS,
         SANS,
-        796,
-        1.72,
+        900,
+        1.62,
         12,
         7,
         "16181a 101213 232629 eceef0 b7bec0 b7eb91 9adfcc 34383b 303934 101213",
@@ -122,10 +115,9 @@ COLLECTION = [
         "orbit",
         "NK - Lunar Orbit",
         "银环",
-        "studio",
         SANS,
         SANS,
-        750,
+        812,
         1.78,
         16,
         9,
@@ -136,11 +128,10 @@ COLLECTION = [
         "town",
         "NK - Lantern Lane",
         "暖阳",
-        "paper",
         BOOK,
         BOOK,
-        714,
-        1.91,
+        664,
+        1.95,
         14,
         8,
         "262624 1f1f1e 30302d f4f1e9 c5c2b9 f8ae90 dad0b1 42423e 46352d 1f1f1e",
@@ -150,10 +141,9 @@ COLLECTION = [
         "grove",
         "NK - Olive Grove",
         "青芽",
-        "paper",
         ROMAN,
         SANS,
-        732,
+        728,
         1.85,
         16,
         9,
@@ -164,10 +154,9 @@ COLLECTION = [
         "tide",
         "NK - Indigo Tide",
         "蓝调",
-        "paper",
         BOOK,
         BOOK,
-        704,
+        736,
         1.94,
         12,
         7,

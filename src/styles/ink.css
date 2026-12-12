@@ -1,10 +1,72 @@
+/* Contrast is structural. Hard stops, open margins, almost no panels. */
 body.theme-light, body.theme-dark {
   --nk-gesture: rotate(-32deg) scale(1.04);
-  --tag-radius: 6px;
-  --nk-mark-size: 50px;
+  --nk-mark-size: 52px;
+  --nk-mark-margin: 0 0 calc(-1 * var(--nk-mark-size)) auto;
+  --nk-title-inset: 0 72px;
+  --nk-tracking: -.055em;
+  --inline-title-weight: 780;
+  --inline-title-size: 2.68em;
+  --inline-title-margin-bottom: .35em;
+  --file-margins-y: 54px;
+  --tag-background: transparent;
+  --tag-color: var(--nk-muted);
+  --tag-padding-x: 0;
+  --tab-background-active: transparent;
+  --tab-curve: 0px;
+  --tab-inner-background-active: var(--nk-text);
+  --tab-text-color-active: var(--nk-bg);
+  --tab-text-color-focused-active: var(--nk-bg);
+  --tab-text-color-focused-active-current: var(--nk-bg);
+  --nk-tab-inner-radius: 6px;
+  --tab-container-background: var(--nk-bg);
+  --tab-divider-color: transparent;
+  --nav-item-radius: 6px;
+  --nav-item-color-active: var(--nk-bg);
+  --nav-item-background-active: var(--nk-text);
+  --nav-item-padding: 5px 8px 5px 24px;
+  --nav-item-parent-padding: 7px 8px 7px 24px;
+  --h2-size: 1.22em;
+  --h2-weight: 700;
+  --blockquote-background-color: transparent;
+  --blockquote-border-color: var(--nk-text);
+  --table-header-color: var(--nk-text);
+  --checkbox-radius: 50%;
 }
-.markdown-rendered .internal-link {
-  font-weight: 500;
-  text-decoration-color: var(--nk-muted);
+.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner,
+.mod-sidedock .nav-file-title.is-active { background: var(--nk-text); color: var(--nk-bg); }
+.mod-root .workspace-tab-header.is-active :is(.workspace-tab-header-inner-title, .workspace-tab-header-inner-close-button) {
+  color: var(--nk-bg);
 }
-.markdown-rendered pre { border-color: transparent; }
+.mod-sidedock .nav-file-title-content:not([contenteditable])::before { content: none; }
+.mod-sidedock .nav-folder-title { font-size: 12px; color: var(--nk-muted); font-weight: 650; }
+.mod-sidedock .nav-folder { margin-block-end: 6px; }
+.markdown-rendered .tag { margin-inline-end: .75em; }
+.markdown-rendered h2 { border-top: 2px solid var(--nk-text); padding-top: .7em; }
+.markdown-rendered .callout[data-callout="tip"] {
+  padding: 0; border: none; border-radius: 0; background: transparent;
+}
+.markdown-rendered .callout[data-callout="tip"] .callout-content { color: var(--nk-muted); }
+.markdown-preview-view .el-table > table :is(td, th):first-child { padding-inline-start: 0; }
+.markdown-preview-view .el-table > table th { border-bottom-color: var(--nk-text); }
+@container nk-note (min-width: 640px) {
+  .markdown-preview-view .callout[data-callout="tip"]:not(.is-collapsible) {
+    display: grid; grid-template-columns: minmax(7em, 20%) minmax(0, 1fr); gap: 1em;
+  }
+  .markdown-preview-view .callout[data-callout="tip"]:not(.is-collapsible) .callout-content > p:first-child { margin-top: 0; }
+}
+@container nk-start (min-height: 380px) and (min-width: 320px) {
+  .empty-state-action-list .empty-state-action { border: none; border-radius: 10px; }
+  .empty-state-action-list .empty-state-action:first-child {
+    background: var(--nk-text); color: var(--nk-bg);
+  }
+  .empty-state-action:first-child :is(.empty-state-hotkey,.text-button-icon) { color: inherit; }
+}
+.mod-sidedock { --tab-inner-background-active: var(--nk-hover); }
+.mod-sidedock .workspace-tab-header.is-active .workspace-tab-header-inner-icon { color: var(--nk-text); }
+.markdown-preview-view .el-table > table tr > :is(th,td):first-child { border-inline-start: 0; }
+.markdown-preview-view .el-table > table tr > :is(th,td):last-child { border-inline-end: 0; }
+
+.mod-root .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner {
+  box-shadow: inset 0 -2px var(--nk-text);
+}

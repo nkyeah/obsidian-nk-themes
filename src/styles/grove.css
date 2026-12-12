@@ -1,17 +1,73 @@
+/* A field journal with a punched margin and clipped index tabs. */
 body.theme-light, body.theme-dark {
-  --nk-gesture: rotate(-12deg) translateY(-2px);
-  --inline-title-weight: 650;
-  --tag-radius: 16px;
-  --tag-border-width: 0;
+  --nk-gesture: rotate(-12deg);
+  --nk-mark-size: 44px;
+  --nk-mark-margin: 0 0 12px;
+  --inline-title-weight: 625;
+  --inline-title-size: 2.18em;
+  --inline-title-margin-bottom: .48em;
+  --tag-radius: 4px;
   --tag-background: var(--nk-hover);
   --tag-color: var(--nk-accent);
-  --checkbox-radius: 50%;
-  --callout-padding: 15px 18px;
+  --checkbox-radius: 4px;
+  --h2-size: 1.34em;
+  --h2-font: var(--inline-title-font);
+  --nav-item-radius: 2px 12px 12px 2px;
+  --nav-item-padding: 6px 8px 6px 24px;
+  --nav-item-parent-padding: 8px 8px 8px 24px;
+  --nav-item-margin-bottom: 4px;
+  --tab-curve: 0px;
+  --tab-radius-active: 9px 18px 0 0;
+  --tab-background-active: var(--nk-hover);
+  --tab-divider-color: transparent;
+  --nk-selected-shadow: inset 3px 0 var(--nk-accent);
+  --callout-padding: 18px 22px;
+  --callout-radius: 2px;
+  --table-header-color: var(--nk-accent);
+  --blockquote-background-color: transparent;
+}
+.mod-sidedock .nav-folder-title {
+  background: var(--nk-bg); border-radius: 4px 16px 16px 4px; font-size: 14px;
+  box-shadow: inset -5px 0 color-mix(in srgb,var(--nk-accent) 62%,var(--nk-side));
+}
+.mod-sidedock .nav-folder:nth-child(even) > .nav-folder-title {
+  box-shadow: inset -5px 0 color-mix(in srgb,var(--nk-secondary) 66%,var(--nk-side));
+}
+.mod-sidedock .nav-file-title-content:not([contenteditable])::before {
+  mask: none; width: .75em; height: .46em; border-radius: 100% 0;
+  transform: rotate(-18deg); vertical-align: .1em; color: var(--nk-accent);
+}
+.mod-root .workspace-tab-header.is-active { border-top: 2px solid var(--nk-accent); }
+@container nk-note (min-width: 600px) {
+  .markdown-preview-view, .markdown-source-view.mod-cm6 .cm-scroller {
+    padding-inline-start: 78px;
+    background:
+      radial-gradient(circle at 21px 16px, var(--nk-border) 4px, transparent 5px) 0 0 / 38px 34px repeat-y,
+      linear-gradient(90deg, transparent 43px, var(--nk-border) 43px 44px, transparent 44px);
+  }
+}
+.markdown-rendered .el-h2 h2 {
+  width: fit-content; max-width: 100%;
+  background: linear-gradient(transparent 67%, var(--nk-hover) 67%);
 }
 .markdown-rendered .callout[data-callout="tip"] {
-  background-color: var(--nk-side);
-  border: 0;
-  border-radius: 6px 18px;
+  border-width: 0;
+  background: color-mix(in srgb, #e4b741 13%, var(--nk-bg));
+  position: relative; overflow: visible;
+  box-shadow: 0 2px 5px #2926090c;
+  border-radius: 2px 2px 14px 2px;
+}
+.markdown-rendered .callout[data-callout="tip"]::after {
+  content: ""; position: absolute; top: -6px; right: 16px; width: 62px; height: 14px;
+  background: color-mix(in srgb,var(--nk-accent) 20%, transparent);
+  transform: rotate(4deg); pointer-events: none;
 }
 .markdown-rendered blockquote { font-family: var(--inline-title-font); }
-.mod-sidedock .nav-file-title.is-active { border-radius: 6px 15px; }
+.markdown-preview-view .el-table > table tr > :is(td,th):nth-child(n) {
+  border-width: 0 0 1px; border-bottom-style: dashed;
+}
+.markdown-rendered .task-list-item { border-bottom: 1px solid var(--nk-border); }
+@media (hover: hover) {
+  .mod-sidedock .nav-folder > .nav-folder-title:hover { box-shadow: inset -9px 0 var(--nk-accent); }
+  .mod-sidedock .nav-folder:nth-child(even) > .nav-folder-title:hover { box-shadow: inset -9px 0 var(--nk-secondary); }
+}

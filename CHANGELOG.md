@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.0.0 — 2026-12-12
+
+- Gave each theme a separate layout for navigation, tabs, note headers, callouts and tables. The ten install names are unchanged.
+- Added a magazine masthead, a conversation timeline, a compact code workspace, binder margins and a journal layout with section headings in the margin.
+- Adapted the layouts to individual pane widths. Narrow readers and editors keep Indigo Tide headings in the text flow.
+- Added file and section hover feedback, with motion disabled when reduced motion is requested.
+- Refreshed all twenty desktop previews and added both color and grayscale comparisons of the same note.
+
 ## 3.0.0 — 2026-12-12
 
 - Replaced the landscape banners with ten small, original marks. Each responds briefly to hovering or focusing the note title and respects reduced motion.

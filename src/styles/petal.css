@@ -1,11 +1,81 @@
+/* A centered masthead, a floral printer’s ornament, and running rules. */
 body.theme-light, body.theme-dark {
   --nk-gesture: rotate(38deg);
-  --callout-radius: 14px;
-  --nav-item-radius: 10px;
-  --tag-radius: 8px;
-  --nk-tracking: .005em;
-  --checkbox-radius: 5px;
+  --nk-mark-size: 48px;
+  --nk-mark-margin: 0 auto 16px;
+  --nk-tracking: .085em;
+  --nk-tag-align: center;
+  --inline-title-weight: 580;
+  --inline-title-size: 2.32em;
+  --inline-title-margin-bottom: .5em;
+  --h2-size: 1.38em;
+  --tag-radius: 0;
+  --tag-color: var(--nk-accent);
+  --tag-background: transparent;
+  --tag-padding-x: .5em;
+  --table-header-background: var(--nk-side);
+  --tab-background-active: transparent;
+  --tab-curve: 0px;
+  --tab-divider-color: transparent;
+  --nk-tab-inner-radius: 0;
+  --nk-tab-shadow: inset 0 -2px var(--nk-accent);
+  --nav-item-radius: 0;
+  --nav-item-padding: 6px 10px 6px 24px;
+  --nav-item-parent-padding: 11px 10px 11px 24px;
+  --nav-item-background-active: var(--nk-bg);
+  --nk-selected-shadow: inset -3px 0 var(--nk-accent);
+  --checkbox-radius: 50%;
 }
-.markdown-rendered .callout[data-callout="tip"] { background: var(--nk-side); }
-.mod-sidedock .nav-file-title.is-active { box-shadow: inset 0 0 0 1px var(--nk-border); }
-.markdown-rendered blockquote { background: transparent; border-inline-start: 2px solid var(--nk-accent); border-radius: 0; }
+.mod-sidedock .nav-folder-title { font: 600 1.06em var(--inline-title-font); letter-spacing: .07em; }
+.mod-sidedock .nav-folder { border-bottom: 1px solid var(--nk-border); }
+.mod-sidedock .nav-file-title-content:not([contenteditable])::before {
+  mask: none; width: .37em; height: .37em; vertical-align: .17em;
+  margin-inline-end: .86em; transform: rotate(45deg); opacity: .55;
+}
+.mod-sidedock .nav-file-title.is-active .nav-file-title-content::before { opacity: 1; }
+.workspace-leaf-content[data-type="markdown"] .inline-title { text-align: center; }
+body.show-inline-title .workspace-leaf-content[data-type="markdown"] :is(.cm-sizer,.mod-header):has(> .inline-title) {
+  background: linear-gradient(90deg, var(--nk-border) calc(50% - 42px), transparent 0 calc(50% + 42px), var(--nk-border) 0)
+    center calc(var(--nk-mark-size) / 2) / 100% 1px no-repeat;
+}
+@container style(--nk-cover-display: none) {
+  body.show-inline-title .workspace-leaf-content[data-type="markdown"] :is(.cm-sizer,.mod-header):has(> .inline-title) {
+    background: none;
+  }
+}
+.markdown-rendered h2:not(:has(> :not(.heading-collapse-indicator))) {
+  letter-spacing: .065em;
+  display: flex;
+  overflow-wrap: anywhere;
+  align-items: center;
+  gap: .7em;
+}
+.markdown-rendered h2:not(:has(> :not(.heading-collapse-indicator)))::after {
+  content: ""; flex: 1; height: 1px;
+  background-color: var(--nk-border);
+}
+.markdown-rendered .callout[data-callout="tip"] {
+  border-radius: 2px;
+  background: var(--nk-side);
+  border: 1px solid var(--nk-border);
+  outline: 1px solid var(--nk-border);
+  outline-offset: -6px;
+  padding: 1.2em 1.45em;
+}
+.markdown-rendered .callout[data-callout="tip"] .callout-title {
+  font-family: var(--inline-title-font);
+  letter-spacing: .05em;
+}
+.markdown-rendered blockquote {
+  text-align: center; font-family: var(--inline-title-font);
+  border: 0; background: transparent; color: var(--nk-accent);
+}
+.markdown-preview-view .el-table > table th { border-top: 1px solid var(--nk-border); }
+.markdown-preview-view .el-table > table tr:last-child td { border-bottom: 3px double var(--nk-border); }
+.empty-state-container .empty-state-action-list .empty-state-action {
+  border-radius: 0; border-width: 0 0 1px; background: transparent;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .mod-sidedock .nav-file-title-content::before { transition: transform .25s ease; }
+  .mod-sidedock .nav-file-title:hover .nav-file-title-content::before { transform: rotate(135deg) scale(1.25); }
+}

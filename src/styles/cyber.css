@@ -1,18 +1,72 @@
+/* A compact code workspace with a ruled gutter, cursor line and data grid. */
 body.theme-light, body.theme-dark {
-  --nk-gesture: scale(.94, 1.19);
-  --nk-mark-size: 52px;
-  --inline-title-size: 1.94em;
-  --tag-radius: 4px;
-  --checkbox-radius: 4px;
-  --nav-item-radius: 6px;
-  --code-radius: 8px;
-  --nav-item-margin-bottom: 1px;
-  --table-header-font: var(--font-monospace);
+  --nk-gesture: scale(.9,1.24);
+  --nk-mono: "Cascadia Code", Consolas, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", monospace;
+  --nk-mark-size: 36px;
+  --nk-mark-margin: 0 0 calc(-1 * var(--nk-mark-size));
+  --nk-title-inset: 49px 0;
+  --inline-title-size: 1.7em;
+  --inline-title-font: var(--nk-mono);
+  --inline-title-margin-bottom: .45em;
+  --file-margins-y: 26px;
+  --heading-spacing: 1.2em;
+  --h2-size: 1.16em;
+  --h2-font: var(--nk-mono);
+  --h2-color: var(--nk-accent);
+  --radius-s: 3px;
+  --input-radius: 4px;
+  --tag-radius: 3px;
+  --tag-padding-y: .1em;
+  --tab-font-size: 12px;
+  --tab-curve: 0px;
+  --tab-radius-active: 0;
+  --tab-outline-color: var(--nk-border);
+  --nk-tab-inner-radius: 0;
+  --nav-item-size: 13px;
+  --nav-item-radius: 0;
+  --nav-item-padding: 4px 6px 4px 24px;
+  --nav-item-parent-padding: 5px 6px 5px 24px;
+  --nav-item-margin-bottom: 0;
+  --nav-indentation-guide-color: var(--nk-border);
+  --nk-selected-shadow: inset 2px 0 var(--nk-accent);
+  --table-header-font: var(--nk-mono);
+  --table-header-background: var(--nk-side);
+  --table-text-size: calc(var(--font-text-size) * .90);
+  --table-line-height: 1.3;
+  --checkbox-radius: 2px;
+  --callout-radius: 2px;
+  --callout-padding: 10px 16px;
+  --code-radius: 3px;
+  --status-bar-background: var(--nk-side);
+  --status-bar-radius: 0;
 }
-.markdown-rendered .tag, .status-bar { font-family: var(--font-monospace); }
+.mod-root .workspace-tab-header.is-active { border-top: 2px solid var(--nk-accent); }
+.mod-sidedock .nav-file-title:not(.is-active):hover { box-shadow: inset 2px 0 var(--nk-accent); }
+.mod-root .view-header, .mod-sidedock .nav-header { border-bottom: 1px solid var(--nk-border); }
+.mod-sidedock .nav-files-container { padding-inline: 4px; }
+.mod-sidedock .nav-folder-title, .mod-root .workspace-tab-header, .status-bar,
+.markdown-rendered :is(.tag,table), .metadata-property-key { font-family: var(--nk-mono); }
+.mod-sidedock .nav-file-title-content:not([contenteditable])::before {
+  mask: none; width: .52em; height: .52em; vertical-align: .12em; border-radius: 1px;
+}
+.mod-sidedock .nav-folder-children { border-inline-start-color: var(--nk-border); }
+.markdown-source-view.mod-cm6 .cm-line.cm-active { background-color: var(--nk-tint); }
+.workspace-leaf-content[data-type="markdown"] .inline-title {
+  padding-block-end: .48em;
+  border-block-end: 1px solid var(--nk-border);
+}
 .markdown-rendered .callout[data-callout="tip"] {
-  border-inline-start: 3px solid var(--nk-accent);
-  border-start-start-radius: 0;
-  border-end-start-radius: 0;
+  border: 1px solid var(--nk-border); border-inline-start: 3px solid var(--nk-accent);
 }
-.mod-sidedock .nav-file-title.is-active { color: var(--nk-accent); }
+.markdown-preview-view .el-table > table tr > :is(td,th):nth-child(n) {
+  border: 1px solid var(--nk-border); padding: .38em .65em;
+}
+.markdown-preview-view .el-table > table tr:hover td { background: var(--nk-tint); }
+.markdown-rendered pre { border-inline-start: 3px solid var(--nk-accent); }
+@container nk-note (min-width: 560px) {
+  .markdown-preview-view, .markdown-source-view.mod-cm6 .cm-scroller {
+    background-image: linear-gradient(to right,var(--nk-border) 1px,transparent 1px);
+    background-position: 16px 0;
+    background-repeat: no-repeat;
+  }
+}

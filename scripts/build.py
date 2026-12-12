@@ -34,10 +34,7 @@ def css(spec):
         rows = [f"  --{key}: {value};" for key, value in props.items()]
         blocks.append(f"body.theme-{mode} {{\n" + "\n".join(rows) + "\n}")
     blocks.append((SRC / "common.css").read_text(encoding="utf8").strip())
-    styles = "\n\n".join(
-        (SRC / "styles" / f"{name}.css").read_text(encoding="utf8").strip()
-        for name in (spec.family, spec.id)
-    )
+    styles = (SRC / "styles" / f"{spec.id}.css").read_text(encoding="utf8").strip()
     blocks.append("@media screen {\n" + indent(styles, "  ") + "\n}")
     # Some marks deliberately keep the same ink in both schemes.
     for mode in ("dark", "light"):
@@ -86,7 +83,7 @@ def files(spec):
         "author": "nkyeah",
         "authorUrl": "https://github.com/nkyeah",
     }
-    versions = {"2.0.0": "1.10.6", VERSION: MIN_APP}
+    versions = {"2.0.0": "1.10.6", "3.0.0": "1.10.6", VERSION: MIN_APP}
     if spec.id in ("aurora", "ocean", "cyber"):
         versions = {"1.1.0": "1.10.6", **versions}
     stylesheet = css(spec)

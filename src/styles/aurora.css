@@ -1,15 +1,64 @@
+/* Translucent sheets on an indigo and glacier-blue field. */
 body.theme-light, body.theme-dark {
   --nk-gesture: scale(1.08) rotate(16deg);
-  --nav-item-radius: 11px;
+  --nk-mark-size: 62px;
+  --nk-mark-margin: 0 0 18px;
+  --nk-glass: color-mix(in srgb, var(--nk-bg) 76%, transparent);
+  --nk-edge: color-mix(in srgb, var(--nk-raised) 76%, transparent);
+  --nk-pane: linear-gradient(112deg, var(--nk-hover), var(--nk-wash));
+  --tab-background-active: transparent;
+  --tab-inner-background-active: var(--nk-bg);
+  --tab-divider-color: transparent;
+  --tab-curve: 0px;
+  --nk-tab-inner-radius: 24px;
+  --nk-tab-shadow: 0 2px 8px #271d5312;
+  --nav-item-radius: 10px;
+  --nav-item-background-active: var(--nk-glass);
+  --nk-selected-shadow: inset 0 0 0 1px var(--nk-edge), 0 2px 7px #170e3b0a;
   --checkbox-radius: 6px;
-  --tag-radius: 7px;
+  --tag-radius: 8px;
+  --tag-background: var(--nk-raised);
+  --tag-border-color: var(--nk-border);
+  --tag-border-width: 1px;
+  --inline-title-size: 2.38em;
+  --inline-title-weight: 620;
+  --h2-weight: 550;
+  --h2-color: var(--nk-accent);
+  --callout-radius: 17px;
 }
-.markdown-rendered .callout[data-callout="tip"],
-.mod-sidedock .nav-file-title.is-active {
-  background-image: linear-gradient(110deg, var(--nk-hover), var(--nk-wash));
+@media (min-width: 820px) and (forced-colors: none) {
+  .mod-root .workspace-leaf:has(> [data-type="markdown"]), .mod-sidedock .workspace-leaf:has(> [data-type="file-explorer"]) {
+    background:
+      radial-gradient(ellipse at 0 0, color-mix(in srgb, #ac94ff 38%, var(--nk-side)), transparent 62%),
+      radial-gradient(ellipse at 100% 100%, color-mix(in srgb,#64dbf3 34%,var(--nk-side)),transparent 70%),
+      var(--nk-side);
+    padding: 12px;
+  }
+  .mod-root .workspace-leaf-content[data-type="markdown"], .mod-sidedock .workspace-leaf-content[data-type="file-explorer"] {
+    border-radius: 20px; overflow: hidden;
+    background: var(--nk-glass);
+    border: 1px solid var(--nk-edge);
+    box-shadow: 0 8px 26px #24186112;
+    --file-header-background: transparent;
+    --file-header-background-focused: transparent;
+  }
+  .mod-sidedock .workspace-leaf-content[data-type="file-explorer"] { border-radius: 16px; }
+  .mod-root [data-type="markdown"] > .view-content { background: transparent; }
+  .mod-root [data-type="markdown"] > .view-header { border-bottom: 1px solid var(--nk-edge); }
+  .mod-sidedock .nav-files-container { padding-inline: 7px; }
 }
 .markdown-rendered .callout[data-callout="tip"] {
-  border-color: color-mix(in srgb, var(--nk-accent) 10%, transparent);
-  box-shadow: inset 0 1px 0 #ffffff12;
+  background: var(--nk-pane); border-color: var(--nk-edge);
+  box-shadow: inset 0 1px 0 #ffffff16, 0 4px 16px #24186109;
 }
-.markdown-rendered pre { border-radius: 14px; }
+.markdown-rendered blockquote { border-radius: 14px; border-width: 0; background: var(--nk-glass); }
+.markdown-preview-view .el-table > table {
+  background: var(--nk-glass); border-radius: 16px; border-collapse: separate; border-spacing: 0;
+  border: 1px solid var(--nk-border); overflow: hidden;
+}
+.markdown-preview-view .el-table > table tr:last-child td { border-bottom-width: 0; }
+.markdown-preview-view .el-table > table th { color: var(--nk-accent); }
+.workspace-leaf-content[data-type="empty"] .empty-state { background: var(--nk-pane); }
+@media (prefers-reduced-motion: no-preference) {
+  .mod-sidedock .nav-file-title:hover { box-shadow: inset 0 0 0 1px var(--nk-edge); }
+}

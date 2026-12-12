@@ -1,7 +1,66 @@
+/* A quiet book page, generous inner margins and a narrow cloth bookmark. */
 body.theme-light, body.theme-dark {
   --nk-gesture: rotate(15deg) scale(1.06);
+  --nk-mark-size: 50px;
+  --nk-tracking: .015em;
+  --inline-title-size: 2.04em;
+  --inline-title-weight: 575;
+  --h2-color: var(--nk-accent);
+  --h2-size: 1.4em;
+  --h2-weight: 560;
+  --tag-radius: 4px;
+  --tag-background: transparent;
+  --tag-border-color: var(--nk-border);
+  --tag-border-width: 1px;
+  --tag-color: var(--nk-muted);
+  --nav-item-radius: 3px;
+  --nav-item-padding: 6px 8px 6px 24px;
+  --nav-item-background-active: var(--nk-hover);
+  --nav-item-color-active: var(--nk-text);
+  --tab-background-active: var(--nk-side);
+  --tab-divider-color: transparent;
+  --tab-curve: 0px;
+  --tab-inner-background-active: var(--nk-bg);
+  --nk-tab-inner-radius: 7px;
+  --nk-tab-shadow: 0 1px 4px #3825161a;
+  --blockquote-background-color: transparent;
   --blockquote-border-color: var(--nk-accent);
+  --blockquote-border-thickness: 2px;
   --code-background: var(--nk-side);
+  --callout-padding: 9px 18px;
 }
-.markdown-rendered .internal-link { text-decoration-thickness: 1px; }
-.markdown-rendered :not(pre) > code { color: var(--nk-accent); }
+.mod-root .workspace-tab-header, .mod-sidedock .nav-folder-title { font-family: var(--inline-title-font); }
+.mod-sidedock .nav-folder-title { font-size: 15px; letter-spacing: .04em; }
+.mod-sidedock .nav-file-title-content:not([contenteditable])::before {
+  width: .57em; height: .94em; vertical-align: 0; mask: none; opacity: .4;
+  clip-path: polygon(0 0,100% 0,100% 100%,50% 70%,0 100%);
+}
+.mod-sidedock .nav-file-title.is-active .nav-file-title-content::before { color: var(--nk-accent); opacity: 1; }
+.markdown-rendered .callout[data-callout="tip"] {
+  border: none; border-inline-start: 2px solid var(--nk-accent);
+  background: transparent; border-radius: 0;
+}
+.markdown-rendered .callout-title { font-family: var(--font-text); }
+.markdown-rendered blockquote { color: var(--nk-muted); }
+.markdown-preview-view .el-table > table :is(td, th) { font-variant-numeric: tabular-nums; }
+.markdown-preview-view .el-table > table th { border-block: 1px solid var(--nk-muted); color: var(--nk-text); }
+.markdown-rendered hr { width: 25%; margin-inline: auto; }
+@container nk-note (min-width: 820px) {
+  .markdown-preview-view.is-readable-line-width,
+  .markdown-source-view.mod-cm6.is-readable-line-width .cm-scroller {
+    background: linear-gradient(90deg, var(--nk-side) calc(50% - 390px),
+      var(--nk-border) calc(50% - 390px) calc(50% - 389px),
+      var(--nk-bg) calc(50% - 389px) calc(50% + 389px),
+      var(--nk-border) calc(50% + 389px) calc(50% + 390px), var(--nk-side) calc(50% + 390px));
+  }
+}
+@container nk-start (min-height: 430px) and (min-width: 400px) {
+  .empty-state-container:has(> .empty-state-action-list) {
+    border: 1px solid var(--nk-border); padding: 32px 26px; width: 316px;
+    background: var(--nk-raised); box-shadow: 4px 4px var(--nk-side), 5px 5px var(--nk-border);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .mod-sidedock .nav-file-title-content::before { transform-origin: center top; transition: transform .2s ease; }
+  .mod-sidedock .nav-file-title:hover .nav-file-title-content::before { transform: scaleY(1.18); }
+}
