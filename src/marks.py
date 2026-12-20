@@ -15,18 +15,26 @@ def gradient(name, *colors, radial=False, direction='x2=".85" y2="1"'):
     return f'<{tag} id="{name}" {direction}>{stops}</{tag}>'
 
 
-def atlas(dark):
-    """Four cut-paper compass points, each with a folded edge."""
+def atlas_pieces(dark):
+    """Clockwise from blue. The static mark and moving tiles share the same paths."""
     blue, red = ("#7cb5ff", "#ff8a79") if dark else ("#397cfa", "#f46150")
-    return f"""
-    <path fill="{blue}" d="M5 42Q5 9 40 5Q46 4 46 10V43Q46 46 43 46H10Q5 46 5 42Z"/>
-    <path fill="#a2dbff" d="M24 46Q26 24 46 22V43Q46 46 43 46Z"/>
-    <path fill="#ffc339" d="M52 6H66Q91 6 91 31V44L52 6Z"/>
-    <path fill="#f3a300" d="M52 6L91 44H62Q52 44 52 34Z"/>
-    <path fill="{red}" d="M5 52H44V70Q44 90 24 90Q5 90 5 70Z"/>
-    <path fill="#ffac82" d="M5 52H44L24 71Z"/>
-    <path fill="#16ac79" d="M51 51Q92 47 91 91Q50 94 51 51Z"/>
-    <path fill="#71d495" d="M51 51Q92 47 91 91Z"/>"""
+    return (
+        f"""<path fill="{blue}" d="M4 41Q5 8 40 4Q46 4 46 10V42Q46 46 42 46H9Q4 46 4 41Z"/>
+        <path fill="#a2dbff" d="M23 46Q26 24 46 22V42Q46 46 42 46Z"/>""",
+        """<path fill="#ffc339" d="M51 5H65Q91 5 91 31V45Z"/>
+        <path fill="#ee9d08" d="M51 5L91 45H62Q51 45 51 34Z"/>
+        <path fill="#ffdb76" d="M51 5H66L91 30V45Z"/>""",
+        """<path fill="#16a875" d="M51 51Q93 47 92 92Q49 95 51 51Z"/>
+        <path fill="#71d495" d="M51 51Q93 47 92 92Z"/>
+        <path fill="#c8f7aa" d="M51 51Q71 62 79 79Z"/>""",
+        f"""<path fill="{red}" d="M5 51H45V71A20 20 0 0 1 5 71Z"/>
+        <path fill="#c3393a" opacity=".48" d="M5 51H45L28 76Z"/>
+        <path fill="#ffb38b" d="M5 51H45L25 71Z"/>""",
+    )
+
+
+def atlas(dark):
+    return "".join(atlas_pieces(dark))
 
 
 def aurora(dark):
@@ -209,9 +217,21 @@ def tide(dark):
 MARKS = {f.__name__: f for f in (atlas, aurora, ocean, petal, ink, cyber, orbit, town, grove, tide)}
 
 
-def illustration(key, mode):
+def svg_url(paths):
     svg = (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" '
-        'stroke-linecap="round" stroke-linejoin="round">' + MARKS[key](mode == "dark") + "</svg>"
+        'stroke-linecap="round" stroke-linejoin="round">' + paths + "</svg>"
     )
     return 'url("data:image/svg+xml,' + quote(" ".join(svg.split()), safe="/ =:.,()-") + '")'
+
+
+def illustration(key, mode):
+    return svg_url(MARKS[key](mode == "dark"))
+
+
+def atlas_layers(mode):
+    origins = ((0, 0), (48, 0), (48, 48), (0, 48))
+    return ",\n    ".join(
+        svg_url(f'<g transform="scale(2) translate({-x} {-y})">{piece}</g>')
+        for piece, (x, y) in zip(atlas_pieces(mode == "dark"), origins)
+    )

@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.4.0 — 2026-12-20
+
+- Updated Trail Atlas only. The other nine theme folders remain at 4.3.0.
+- Split the folded-paper mark into four independently moving pieces. Each action in the wide new-tab grid highlights its matching corner. The title and action hit areas stay fixed.
+- Start the folder palette with blue, ignoring spacer elements. Follow the current path with colored guides, short branch transitions and a sweep on the selected note.
+- Added a stretchable four-color line under reading headings, feedback for tips and table cells, and a pulse when checking a task. Reduced motion keeps the static artwork.
+
 ## 4.3.0 — 2026-12-13
 
 - Updated all ten themes together. Trail Atlas, Aurora Glass, Abyssal Bloom, Ink Passage, Neon Circuit, Lunar Orbit, Lantern Lane and Indigo Tide have new illustrations and individual motion for opening a note.

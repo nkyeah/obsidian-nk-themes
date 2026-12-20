@@ -1,4 +1,4 @@
-/* NK - Trail Atlas | 拼色 | v4.3.0 | MIT License */
+/* NK - Trail Atlas | 拼色 | v4.4.0 | MIT License */
 
 body.theme-dark {
   --nk-bg: #171a20;
@@ -555,10 +555,11 @@ body.theme-light, body.theme-dark {
 
   /* Color-coded file rail and a large, single-surface Material notebook. */
   body.theme-light, body.theme-dark {
-    --nk-gesture: translateY(-4px) rotate(-10deg);
-    --nk-mark-size: 48px;
+    --nk-mark-size: 50px;
+    --nk-atlas-ease: cubic-bezier(.22, .82, .24, 1);
+    --nk-atlas-pop: cubic-bezier(.23, 1.55, .38, 1);
     --nk-mark-margin: 0 0 calc(-1 * var(--nk-mark-size));
-    --nk-title-inset: 62px 0;
+    --nk-title-inset: 64px 0;
     --inline-title-weight: 620;
     --inline-title-margin-bottom: .6em;
     --inline-title-size: 2.15em;
@@ -601,7 +602,7 @@ body.theme-light, body.theme-dark {
     background-image: var(--nk-meter-paint);
     background-repeat: no-repeat;
     background-position: center bottom;
-    background-size: 32px 2px;
+    background-size: 40px 3px;
   }
   .mod-sidedock .nav-header .nav-buttons-container {
     background: var(--nk-hover);
@@ -610,13 +611,17 @@ body.theme-light, body.theme-dark {
   }
   /* A parent and its descendants share a swatch. Only the parent gets a tile. */
   .nav-files-container { --nk-folder: var(--nk-blue); }
-  .nav-files-container .nav-folder:nth-child(4n+2):has(> .nav-folder-title[data-path]:not([data-path*="/"])) {
+  .nav-files-container .nav-folder-children {
+    --nk-path: color-mix(in srgb, var(--nk-folder) 78%, var(--nk-text));
+    --nk-file-branch-y: 17px;
+  }
+  .nav-files-container .nav-folder:nth-child(4n+2 of .nav-folder):has(> .nav-folder-title[data-path]:not([data-path*="/"])) {
     --nk-folder: var(--nk-red);
   }
-  .nav-files-container .nav-folder:nth-child(4n+3):has(> .nav-folder-title[data-path]:not([data-path*="/"])) {
+  .nav-files-container .nav-folder:nth-child(4n+3 of .nav-folder):has(> .nav-folder-title[data-path]:not([data-path*="/"])) {
     --nk-folder: var(--nk-yellow);
   }
-  .nav-files-container .nav-folder:nth-child(4n+4):has(> .nav-folder-title[data-path]:not([data-path*="/"])) {
+  .nav-files-container .nav-folder:nth-child(4n+4 of .nav-folder):has(> .nav-folder-title[data-path]:not([data-path*="/"])) {
     --nk-folder: var(--nk-green);
   }
   .nav-files-container .nav-folder-title[data-path]:not([data-path*="/"]) {
@@ -646,8 +651,8 @@ body.theme-light, body.theme-dark {
     width: .84em;
     height: .78em;
     background: transparent;
-    border: 2px solid color-mix(in srgb, var(--nk-folder) 80%, var(--nk-text));
-    border-radius: 2px 4px;
+    border: 1.5px solid color-mix(in srgb, var(--nk-folder) 80%, var(--nk-text));
+    border-radius: 2px 4px 2px 2px;
     clip-path: none;
     vertical-align: -.015em;
   }
@@ -661,7 +666,19 @@ body.theme-light, body.theme-dark {
     background-color: color-mix(in srgb, var(--nk-folder) 17%, var(--nk-side));
   }
   .mod-sidedock .nav-file-title.is-active:is(:hover, .has-focus) {
-    color: var(--nk-bg); background: var(--nk-accent);
+    color: var(--nk-bg); background-color: var(--nk-accent);
+  }
+  .nav-files-container .nav-folder:has(.nav-file-title.is-active)
+  > .nav-folder-title[data-path*="/"] .nav-folder-title-content:not([contenteditable])::before {
+    background-color: color-mix(in srgb, var(--nk-folder) 28%, transparent);
+  }
+  /* Keep the heading's native fold button and text in place. */
+  .markdown-preview-view > .markdown-preview-sizer > .el-h2 > h2 {
+    padding-block-end: .35em;
+    background: var(--nk-meter-paint) left bottom / 28px 3px no-repeat;
+  }
+  .markdown-preview-view:dir(rtl) > .markdown-preview-sizer > .el-h2 > h2 {
+    background-position: right bottom;
   }
   .markdown-rendered .tag:nth-of-type(2) {
     --tag-color: var(--nk-secondary);
@@ -693,67 +710,188 @@ body.theme-light, body.theme-dark {
       border-radius: 22px; background-color: var(--nk-side); border: none;
       min-height: 68px;
     }
-    .empty-state-action-list .empty-state-action:first-child { background-color: var(--nk-hover); }
+    .empty-state-action-list .empty-state-action:first-child { --nk-key: var(--nk-blue); }
+    .empty-state-action-list .empty-state-action:nth-child(2) { --nk-key: var(--nk-yellow); }
+    .empty-state-action-list .empty-state-action:nth-child(3) { --nk-key: var(--nk-red); }
+    .empty-state-action-list .empty-state-action:nth-child(4) { --nk-key: var(--nk-green); }
+    .empty-state-container .empty-state-action-list .empty-state-action {
+      background-color: color-mix(in srgb, var(--nk-key, var(--nk-blue)) 11%, var(--nk-bg));
+    }
+    .empty-state-container .empty-state-action-list .empty-state-action:is(:hover,:focus-visible) {
+      background-color: color-mix(in srgb, var(--nk-key, var(--nk-blue)) 20%, var(--nk-bg));
+      color: var(--nk-text);
+    }
   }
   @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-    /* Reveal one quadrant at a time. The four masks overlap at fractional zoom. */
+    /* Four independent layers start as a stack, then settle clockwise.
+       The box stays fixed so neither the title nor the editor cursor moves. */
     @keyframes nk-atlas-assemble {
-      0%   { mask-size: 0 0, 0 0, 0 0, 0 0; transform: scale(.8) rotate(-12deg); }
-      28%  { mask-size: 51% 51%, 24% 24%, 0 0, 0 0; }
-      48%  { mask-size: 51% 51%, 51% 51%, 0 0, 33% 33%; }
-      70%  { mask-size: 51% 51%, 51% 51%, 38% 38%, 51% 51%; transform: scale(1.04) rotate(2deg); }
-      100% { mask-size: 51% 51%, 51% 51%, 51% 51%, 51% 51%; transform: none; }
+      0% {
+        background-position: 50% 48%, 50% 50%, 50% 50%, 50% 50%;
+        background-size: 40% 40%, 0 0, 0 0, 0 0;
+        transform: rotate(-30deg) scale(.58);
+      }
+      30% {
+        background-position: -4% 2%, 82% 9%, 58% 65%, 50% 50%;
+        background-size: 48% 48%, 38% 38%, 21% 21%, 5% 5%;
+        transform: rotate(-10deg);
+      }
+      58% {
+        background-position: 0 0, 104% -5%, 101% 100%, 16% 87%;
+        background-size: 50% 50%, 48% 48%, 46% 46%, 42% 42%;
+        transform: rotate(4deg) scale(1.045);
+      }
+      78% {
+        background-position: 0 0, 100% 0, 103% 103%, -5% 104%;
+        background-size: 50% 50%, 50% 50%, 48% 48%, 48% 48%;
+        transform: rotate(-1.5deg);
+      }
+      to {
+        background-position: 0 0, 100% 0, 100% 100%, 0 100%;
+        background-size: 50% 50%, 50% 50%, 50% 50%, 50% 50%;
+        transform: none;
+      }
+    }
+    body.show-inline-title .workspace-leaf .workspace-leaf-content[data-type="markdown"]
+    :is(.mod-header,.cm-sizer):has(> .inline-title)::before,
+    .workspace-leaf .empty-state-container:has(> .empty-state-action-list)::before {
+      background-image: var(--nk-atlas-tiles);
+      background-size: 50% 50%;
+      background-position: 0 0, 100% 0, 100% 100%, 0 100%;
+      background-repeat: no-repeat;
+      animation: nk-atlas-assemble .78s cubic-bezier(.35,.12,.24,1) backwards;
+      transition: rotate .42s var(--nk-atlas-pop), scale .38s var(--nk-atlas-ease),
+        background-size .32s var(--nk-atlas-ease);
+    }
+    body.show-inline-title .workspace-leaf .workspace-leaf-content[data-type="markdown"]
+    :is(.mod-header,.cm-sizer):has(> .inline-title:is(:hover,:focus-visible))::before,
+    .workspace-leaf .empty-state-container:has(.empty-state-action:is(:hover,:focus-visible))::before {
+      rotate: var(--nk-turn, 12deg);
+      scale: 1.08;
+      background-size: var(--nk-corner, 42% 42%);
     }
     @keyframes nk-atlas-swatch {
-      from { background-size: 0 2px; }
-      65% { background-size: 48px 2px; }
-      to { background-size: 32px 2px; }
-    }
-    body.show-inline-title .workspace-leaf .workspace-leaf-content[data-type="markdown"][data-mode="preview"]
-    .mod-header:has(> .inline-title)::before,
-    body.show-inline-title .workspace-leaf.mod-active .workspace-leaf-content[data-type="markdown"][data-mode="source"]
-    .cm-sizer:has(> .inline-title)::before,
-    .workspace-leaf.mod-active .empty-state-container:has(> .empty-state-action-list)::before {
-      --nk-tile: linear-gradient(black 0 0);
-      mask-image: var(--nk-tile), var(--nk-tile), var(--nk-tile), var(--nk-tile);
-      mask-position: left top, right top, left bottom, right bottom;
-      mask-repeat: no-repeat;
-      mask-size: 51% 51%;
-      animation: nk-atlas-assemble .6s cubic-bezier(.24,.74,.3,1) backwards;
-      transition: rotate .25s ease;
+      from { background-size: 0 3px; }
+      62% { background-size: 68px 3px; }
+      to { background-size: 40px 3px; }
     }
     .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner {
-      animation: nk-atlas-swatch .36s ease-out;
+      animation: nk-atlas-swatch .42s var(--nk-atlas-ease);
     }
-    .nav-files-container .nav-folder-title-content::before {
-      transition: transform .24s ease, border-radius .24s ease;
-      transform-origin: left bottom;
+    /* Animate the swatch and short connectors, leaving Obsidian in charge
+       of row positions, disclosure controls and scroll anchoring. */
+    .nav-files-container .nav-folder-title-content:not([contenteditable])::before {
+      transform-origin: 45% 85%;
+      transition: transform .35s var(--nk-atlas-pop), rotate .23s ease, background-color .23s ease;
     }
     .nav-files-container .nav-folder:not(.is-collapsed) > .nav-folder-title .nav-folder-title-content::before {
-      transform: skewX(-9deg);
+      transform: skewX(-10deg) scaleY(.9);
     }
-    .markdown-preview-view .el-table tbody tr td { transition: background-color .14s ease; }
+    @keyframes nk-atlas-branch {
+      from { scale: 0 1; }
+      to { scale: 1; }
+    }
+    .nav-files-container .nav-folder:not(.is-collapsed) > .nav-folder-children > .tree-item::before {
+      transform-origin: left;
+      animation: nk-atlas-branch .31s var(--nk-atlas-ease) backwards;
+    }
+    .nav-files-container:dir(rtl) .nav-folder-children > .tree-item::before { transform-origin: right; }
+    @keyframes nk-atlas-sweep {
+      from { background-position: 125% 0; }
+      to { background-position: -25% 0; }
+    }
+    .nav-files-container .nav-file-title.is-active:not(.is-being-renamed) {
+      background-image: linear-gradient(108deg, transparent 37%, #ffffff35 49%, transparent 61%);
+      background-size: 220% 100%;
+      background-repeat: no-repeat;
+      background-position: -25% 0;
+      animation: nk-atlas-sweep .55s var(--nk-atlas-ease);
+    }
+    @keyframes nk-atlas-pick {
+      from { transform: rotate(-22deg) scale(.72); }
+      54% { transform: rotate(7deg) scale(1.12); }
+      to { transform: none; }
+    }
+    .nav-files-container .nav-file-title.is-active .nav-file-title-content:not([contenteditable])::before {
+      animation: nk-atlas-pick .38s ease-out;
+    }
+    /* Launch a short pulse only on a new check. Reopening a completed
+       checklist must not replay the effect on every item. */
+    .workspace-leaf-content[data-type="markdown"] input.task-list-item-checkbox:checked {
+      box-shadow: -.88em -.8em 0 -.46em transparent, .86em -.84em 0 -.46em transparent,
+        .93em .72em 0 -.46em transparent, -.83em .86em 0 -.46em transparent;
+      transition: scale .34s var(--nk-atlas-pop), box-shadow .43s var(--nk-atlas-ease), background-color .14s;
+    }
+    .workspace-leaf-content[data-type="markdown"] input.task-list-item-checkbox:not(:checked):active {
+      box-shadow: -.42em -.38em 0 -.31em var(--nk-blue), .42em -.38em 0 -.31em var(--nk-yellow),
+        .43em .38em 0 -.31em var(--nk-green), -.43em .38em 0 -.31em var(--nk-red);
+      transition-duration: .05s;
+    }
+    .markdown-preview-view > .markdown-preview-sizer > .el-h2 > h2 {
+      transition: background-size .38s var(--nk-atlas-pop);
+    }
+    .markdown-preview-view > .markdown-preview-sizer > .el-h2:is(:hover,:focus-within) > h2 {
+      background-size: 72px 3px;
+    }
+    /* Each key in the two-column launcher picks out its matching corner.
+       The action targets stay still even when the pointer crosses the grid. */
+    @container nk-start (min-height: 380px) and (min-width: 540px) {
+      .empty-state-container:has(.empty-state-action:nth-child(1):is(:hover,:focus-visible)) {
+        --nk-corner: 54% 54%, 38% 38%, 38% 38%, 38% 38%;
+        --nk-turn: -6deg;
+      }
+      .empty-state-container:has(.empty-state-action:nth-child(2):is(:hover,:focus-visible)) {
+        --nk-corner: 38% 38%, 54% 54%, 38% 38%, 38% 38%;
+        --nk-turn: 6deg;
+      }
+      .empty-state-container:has(.empty-state-action:nth-child(3):is(:hover,:focus-visible)) {
+        --nk-corner: 38% 38%, 38% 38%, 38% 38%, 54% 54%;
+        --nk-turn: 6deg;
+      }
+      .empty-state-container:has(.empty-state-action:nth-child(4):is(:hover,:focus-visible)) {
+        --nk-corner: 38% 38%, 38% 38%, 54% 54%, 38% 38%;
+        --nk-turn: -6deg;
+      }
+    }
+    .empty-state-container .empty-state-action-list .empty-state-action {
+      transition: background-color .18s ease;
+    }
+    .empty-state-action-list .empty-state-action .text-button-icon,
+    .markdown-preview-view .callout[data-callout="tip"] .callout-icon .svg-icon,
+    .workspace-leaf-content[data-type="file-explorer"] .nav-header .clickable-icon .svg-icon {
+      transition: transform .32s var(--nk-atlas-pop);
+    }
     @media (hover: hover) {
-      body.show-inline-title .workspace-leaf-content[data-type="markdown"]
-      :is(.mod-header,.cm-sizer):has(> .inline-title:is(:hover,:focus-visible))::before,
-      .empty-state-container:has(.empty-state-action:is(:hover,:focus-visible))::before { rotate: 9deg; }
-      .nav-files-container .nav-folder-title:hover .nav-folder-title-content::before {
-        transform: translateY(-1px) rotate(-6deg);
+      .nav-files-container .nav-folder-title:hover .nav-folder-title-content:not([contenteditable])::before {
+        rotate: -7deg;
+      }
+      .empty-state-action-list .empty-state-action:hover .text-button-icon,
+      .workspace-leaf-content[data-type="file-explorer"] .nav-header .clickable-icon:hover .svg-icon {
+        transform: translateY(-1px) scale(1.14);
+      }
+      .markdown-preview-view .callout[data-callout="tip"]:hover .callout-icon .svg-icon {
+        transform: rotate(-14deg) scale(1.22);
       }
       .markdown-rendered a.tag:hover { box-shadow: inset 0 0 0 1px currentColor; }
+      .markdown-preview-view .el-table tbody tr td { transition: background-color .14s ease; }
       .markdown-preview-view .el-table tbody tr:hover td { background-color: var(--nk-tint); }
-      .empty-state-action-list .empty-state-action .text-button-icon {
-        transition: scale .23s cubic-bezier(.2,1.45,.55,1);
-      }
-      .empty-state-action-list .empty-state-action:hover .text-button-icon { scale: 1.16; }
+      .markdown-preview-view .el-table tbody tr td:hover { background-color: var(--nk-hover); }
     }
   }
 }
 
 body.theme-dark :is(.mod-header, .cm-sizer, .empty-state-container)::before {
-  --nk-cover: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E %3Cpath fill=%22%237cb5ff%22 d=%22M5 42Q5 9 40 5Q46 4 46 10V43Q46 46 43 46H10Q5 46 5 42Z%22/%3E %3Cpath fill=%22%23a2dbff%22 d=%22M24 46Q26 24 46 22V43Q46 46 43 46Z%22/%3E %3Cpath fill=%22%23ffc339%22 d=%22M52 6H66Q91 6 91 31V44L52 6Z%22/%3E %3Cpath fill=%22%23f3a300%22 d=%22M52 6L91 44H62Q52 44 52 34Z%22/%3E %3Cpath fill=%22%23ff8a79%22 d=%22M5 52H44V70Q44 90 24 90Q5 90 5 70Z%22/%3E %3Cpath fill=%22%23ffac82%22 d=%22M5 52H44L24 71Z%22/%3E %3Cpath fill=%22%2316ac79%22 d=%22M51 51Q92 47 91 91Q50 94 51 51Z%22/%3E %3Cpath fill=%22%2371d495%22 d=%22M51 51Q92 47 91 91Z%22/%3E%3C/svg%3E");
+  --nk-cover: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath fill=%22%237cb5ff%22 d=%22M4 41Q5 8 40 4Q46 4 46 10V42Q46 46 42 46H9Q4 46 4 41Z%22/%3E %3Cpath fill=%22%23a2dbff%22 d=%22M23 46Q26 24 46 22V42Q46 46 42 46Z%22/%3E%3Cpath fill=%22%23ffc339%22 d=%22M51 5H65Q91 5 91 31V45Z%22/%3E %3Cpath fill=%22%23ee9d08%22 d=%22M51 5L91 45H62Q51 45 51 34Z%22/%3E %3Cpath fill=%22%23ffdb76%22 d=%22M51 5H66L91 30V45Z%22/%3E%3Cpath fill=%22%2316a875%22 d=%22M51 51Q93 47 92 92Q49 95 51 51Z%22/%3E %3Cpath fill=%22%2371d495%22 d=%22M51 51Q93 47 92 92Z%22/%3E %3Cpath fill=%22%23c8f7aa%22 d=%22M51 51Q71 62 79 79Z%22/%3E%3Cpath fill=%22%23ff8a79%22 d=%22M5 51H45V71A20 20 0 0 1 5 71Z%22/%3E %3Cpath fill=%22%23c3393a%22 opacity=%22.48%22 d=%22M5 51H45L28 76Z%22/%3E %3Cpath fill=%22%23ffb38b%22 d=%22M5 51H45L25 71Z%22/%3E%3C/svg%3E");
+  --nk-atlas-tiles: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22scale(2) translate(0 0)%22%3E%3Cpath fill=%22%237cb5ff%22 d=%22M4 41Q5 8 40 4Q46 4 46 10V42Q46 46 42 46H9Q4 46 4 41Z%22/%3E %3Cpath fill=%22%23a2dbff%22 d=%22M23 46Q26 24 46 22V42Q46 46 42 46Z%22/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22scale(2) translate(-48 0)%22%3E%3Cpath fill=%22%23ffc339%22 d=%22M51 5H65Q91 5 91 31V45Z%22/%3E %3Cpath fill=%22%23ee9d08%22 d=%22M51 5L91 45H62Q51 45 51 34Z%22/%3E %3Cpath fill=%22%23ffdb76%22 d=%22M51 5H66L91 30V45Z%22/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22scale(2) translate(-48 -48)%22%3E%3Cpath fill=%22%2316a875%22 d=%22M51 51Q93 47 92 92Q49 95 51 51Z%22/%3E %3Cpath fill=%22%2371d495%22 d=%22M51 51Q93 47 92 92Z%22/%3E %3Cpath fill=%22%23c8f7aa%22 d=%22M51 51Q71 62 79 79Z%22/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22scale(2) translate(0 -48)%22%3E%3Cpath fill=%22%23ff8a79%22 d=%22M5 51H45V71A20 20 0 0 1 5 71Z%22/%3E %3Cpath fill=%22%23c3393a%22 opacity=%22.48%22 d=%22M5 51H45L28 76Z%22/%3E %3Cpath fill=%22%23ffb38b%22 d=%22M5 51H45L25 71Z%22/%3E%3C/g%3E%3C/svg%3E");
 }
 
 body.theme-light :is(.mod-header, .cm-sizer, .empty-state-container)::before {
-  --nk-cover: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E %3Cpath fill=%22%23397cfa%22 d=%22M5 42Q5 9 40 5Q46 4 46 10V43Q46 46 43 46H10Q5 46 5 42Z%22/%3E %3Cpath fill=%22%23a2dbff%22 d=%22M24 46Q26 24 46 22V43Q46 46 43 46Z%22/%3E %3Cpath fill=%22%23ffc339%22 d=%22M52 6H66Q91 6 91 31V44L52 6Z%22/%3E %3Cpath fill=%22%23f3a300%22 d=%22M52 6L91 44H62Q52 44 52 34Z%22/%3E %3Cpath fill=%22%23f46150%22 d=%22M5 52H44V70Q44 90 24 90Q5 90 5 70Z%22/%3E %3Cpath fill=%22%23ffac82%22 d=%22M5 52H44L24 71Z%22/%3E %3Cpath fill=%22%2316ac79%22 d=%22M51 51Q92 47 91 91Q50 94 51 51Z%22/%3E %3Cpath fill=%22%2371d495%22 d=%22M51 51Q92 47 91 91Z%22/%3E%3C/svg%3E");
+  --nk-cover: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath fill=%22%23397cfa%22 d=%22M4 41Q5 8 40 4Q46 4 46 10V42Q46 46 42 46H9Q4 46 4 41Z%22/%3E %3Cpath fill=%22%23a2dbff%22 d=%22M23 46Q26 24 46 22V42Q46 46 42 46Z%22/%3E%3Cpath fill=%22%23ffc339%22 d=%22M51 5H65Q91 5 91 31V45Z%22/%3E %3Cpath fill=%22%23ee9d08%22 d=%22M51 5L91 45H62Q51 45 51 34Z%22/%3E %3Cpath fill=%22%23ffdb76%22 d=%22M51 5H66L91 30V45Z%22/%3E%3Cpath fill=%22%2316a875%22 d=%22M51 51Q93 47 92 92Q49 95 51 51Z%22/%3E %3Cpath fill=%22%2371d495%22 d=%22M51 51Q93 47 92 92Z%22/%3E %3Cpath fill=%22%23c8f7aa%22 d=%22M51 51Q71 62 79 79Z%22/%3E%3Cpath fill=%22%23f46150%22 d=%22M5 51H45V71A20 20 0 0 1 5 71Z%22/%3E %3Cpath fill=%22%23c3393a%22 opacity=%22.48%22 d=%22M5 51H45L28 76Z%22/%3E %3Cpath fill=%22%23ffb38b%22 d=%22M5 51H45L25 71Z%22/%3E%3C/svg%3E");
+  --nk-atlas-tiles: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22scale(2) translate(0 0)%22%3E%3Cpath fill=%22%23397cfa%22 d=%22M4 41Q5 8 40 4Q46 4 46 10V42Q46 46 42 46H9Q4 46 4 41Z%22/%3E %3Cpath fill=%22%23a2dbff%22 d=%22M23 46Q26 24 46 22V42Q46 46 42 46Z%22/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22scale(2) translate(-48 0)%22%3E%3Cpath fill=%22%23ffc339%22 d=%22M51 5H65Q91 5 91 31V45Z%22/%3E %3Cpath fill=%22%23ee9d08%22 d=%22M51 5L91 45H62Q51 45 51 34Z%22/%3E %3Cpath fill=%22%23ffdb76%22 d=%22M51 5H66L91 30V45Z%22/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22scale(2) translate(-48 -48)%22%3E%3Cpath fill=%22%2316a875%22 d=%22M51 51Q93 47 92 92Q49 95 51 51Z%22/%3E %3Cpath fill=%22%2371d495%22 d=%22M51 51Q93 47 92 92Z%22/%3E %3Cpath fill=%22%23c8f7aa%22 d=%22M51 51Q71 62 79 79Z%22/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 96 96%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22scale(2) translate(0 -48)%22%3E%3Cpath fill=%22%23f46150%22 d=%22M5 51H45V71A20 20 0 0 1 5 71Z%22/%3E %3Cpath fill=%22%23c3393a%22 opacity=%22.48%22 d=%22M5 51H45L28 76Z%22/%3E %3Cpath fill=%22%23ffb38b%22 d=%22M5 51H45L25 71Z%22/%3E%3C/g%3E%3C/svg%3E");
 }

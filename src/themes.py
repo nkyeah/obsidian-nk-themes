@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-VERSION = "4.3.0"  # Collection release tag and bundle filename.
+VERSION = "4.4.0"  # Collection release tag and bundle filename.
 MIN_APP = "1.10.6"
 KEYS = ["bg", "side", "raised", "text", "muted", "accent", "secondary", "border", "hover", "deep"]
 SANS = '"Inter Variable", Inter, "Segoe UI Variable", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif'
@@ -24,7 +24,7 @@ class Theme:
     inner: int
     dark: str
     light: str
-    version: str = VERSION
+    version: str = "4.3.0"
 
     def palette(self, mode):
         values = getattr(self, mode).split()
@@ -46,6 +46,7 @@ COLLECTION = [
         12,
         "171a20 1d222c 232a35 e9ecf3 b2bece a2c6ff 90dfbb 343d49 263e63 1d222c",
         "ffffff f0f4fa ffffff 21252b 505b69 174fa8 17684c dfe4ed d8e7ff f0f4fa",
+        version=VERSION,
     ),
     Theme(
         "aurora",

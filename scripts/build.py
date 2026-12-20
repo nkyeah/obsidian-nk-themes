@@ -13,7 +13,7 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 sys.path.insert(0, str(SRC))
-from marks import illustration
+from marks import atlas_layers, illustration
 from themes import COLLECTION, MIN_APP, SANS, VERSION
 
 
@@ -43,9 +43,10 @@ def css(spec):
     # Some marks deliberately keep the same ink in both schemes.
     for mode in ("dark", "light"):
         art = illustration(spec.id, mode)
+        tiles = f"\n  --nk-atlas-tiles: {atlas_layers(mode)};" if spec.id == "atlas" else ""
         blocks.append(
             f"body.theme-{mode} :is(.mod-header, .cm-sizer, .empty-state-container)::before "
-            f"{{\n  --nk-cover: {art};\n}}"
+            f"{{\n  --nk-cover: {art};{tiles}\n}}"
         )
     return "\n\n".join(blocks) + "\n"
 
@@ -67,10 +68,10 @@ def validate(spec):
                     raise SystemExit(f"{spec.id} {mode} {ink} on {surface}: {ratio:.2f} < 4.5")
 
 
-def validate_stylesheet(name, stylesheet):
+def validate_stylesheet(name, stylesheet, *, tile_count=0):
     urls = re.findall(r'url\("data:image/svg\+xml,([^"]+)"\)', stylesheet)
-    if len(urls) != 2:
-        raise SystemExit(f"{name}: missing dark or light mark")
+    if stylesheet.count('--nk-cover: url("data:image/svg+xml,') != 2 or len(urls) != 2 + tile_count:
+        raise SystemExit(f"{name}: missing dark or light artwork")
     for data in urls:
         image = ElementTree.fromstring(unquote(data))
         if image.get("viewBox") != "0 0 96 96":
@@ -92,11 +93,12 @@ def files(spec):
         versions["4.1.0"] = "1.10.6"
     if spec.id == "grove":
         versions["4.2.0"] = "1.10.6"
+    versions["4.3.0"] = "1.10.6"
     versions[spec.version] = MIN_APP
     if spec.id in ("aurora", "ocean", "cyber"):
         versions = {"1.1.0": "1.10.6", **versions}
     stylesheet = css(spec)
-    validate_stylesheet(spec.name, stylesheet)
+    validate_stylesheet(spec.name, stylesheet, tile_count=8 if spec.id == "atlas" else 0)
     return {
         "theme.css": stylesheet,
         "manifest.json": json.dumps(manifest, indent=2) + "\n",

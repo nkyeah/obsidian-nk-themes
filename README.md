@@ -2,7 +2,13 @@
 
 十款适合日常写作、研究与整理的 Obsidian 主题。每款都有自己的目录层级、笔记版式和动效，支持浅色、深色与离线使用。
 
-[下载整套 · v4.3.0](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.3.0/NK-Obsidian-Themes-4.3.0.zip)　·　[看 24 秒实机动效](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.3.0/NK-Motion-4.3.0.mp4)　·　[单款下载与实机截图](#预览)　·　[安装](#安装)　·　[更新记录](CHANGELOG.md)
+[下载拼色 · v4.4.0](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.4.0/atlas-4.4.0.zip)　·　[下载整套 · v4.4.0](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.4.0/NK-Obsidian-Themes-4.4.0.zip)　·　[看 12 秒拼色实机演示](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.4.0/Trail-Atlas-4.4.0.mp4)　·　[单款预览](#预览)　·　[安装](#安装)
+
+**拼色 4.4**　打开新标签页，四片色块从中央依次展开。宽窗下，四个常用操作与上方的拼片一一对应。指向「打开文件」，右下角的绿色拼片就会放大。其余九款主题保持 v4.3.0。
+
+![拼色新标签页的四色联动](screenshots/atlas-motion.gif)
+
+[十款主题动效合集 · v4.3.0](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.3.0/NK-Motion-4.3.0.mp4)　·　[更新记录](CHANGELOG.md)
 
 **四级目录对照**　下图都选中了「北岸礁石」里的「潮池与苔藓」。从顶层「观察手记」沿加深的分支线向下，可以看清这篇笔记归在哪个文件夹下。窄侧栏里，深层目录会收起部分图标，为名称留出空间。
 
@@ -28,9 +34,11 @@
 
 **分栏说明**　排版跟随笔记所在分栏的宽度。想看到「蓝调」的页边标题，请开启限制行宽，切到阅读视图，将笔记分栏放宽到至少 890 px。「浮游」的章节时间线在阅读视图 600 px 起显示。「暖阳」的书页边界需要限制行宽和至少 820 px 的分栏。
 
-### [Trail Atlas · 拼色](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.3.0/atlas-4.3.0.zip)
+### [Trail Atlas · 拼色](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.4.0/atlas-4.4.0.zip)
 
-页首的四色拼片依次合拢。顶层文件夹是彩色索引签，同一组的子文件夹沿用对应的轮廓色，当前文件以实心圆条标出。宽窗里，笔记落在一整张圆角画布上。新标签页把常用操作排成两列，适合在项目间来回切换。
+顶层文件夹按蓝、红、黄、绿排列，同一组的子目录图标与选中路径沿用相同的颜色。展开目录时分支线向外延伸，打开笔记时选中条扫过一道微光。
+
+笔记页首的四色拼片依次滑入，悬停标题时轻轻散开。阅读视图里，章节标题下的四色短线会随悬停伸展。勾选任务时，四个彩点从勾选框向外散开。开启系统的「减少动态效果」后，图案和目录配色保留为静态。
 
 | 深色 · Dark | 浅色 · Light |
 | --- | --- |
@@ -132,6 +140,7 @@ body { --nk-cover-display: none; }
 
 清单声明的最低版本为 1.10.6。本次实测环境为 Windows、Obsidian 1.15.1 和默认核心插件。
 
+- v4.4.0 仅更新拼色。检查了五种窗口宽度下的明暗配色、阅读视图、实时预览与源码模式，共 30 组布局。另测四色按钮联动、四级目录、分栏滚动、任务勾选、编辑撤销与减少动态效果。
 - v4.3.0 在 1240、820、540、390 和 320 px 宽的窗口中检查了十款主题的明暗配色、阅读视图、实时预览和源码模式，共 300 组布局。
 - 四级示例目录在 192 和 300 px 宽的侧栏中分别测试了明暗配色，共 40 组。检查折叠箭头、层级缩进、选中路径和缩放后的行边界。
 - 另测了双分栏独立进度、减少动态效果、长标题、章节折叠、提示框折叠、任务勾选、输入与撤销、命令面板、行内标题开关和打印时隐藏图形。
@@ -146,7 +155,7 @@ python scripts/build.py
 python scripts/build.py --check --package
 ```
 
-只构建单款时，使用 `python scripts/build.py --theme petal`，然后运行 `python scripts/build.py --theme petal --check --package`。单款包使用各自的版本号，合集包使用 `VERSION`。
+只构建单款时，使用 `python scripts/build.py --theme atlas`，然后运行 `python scripts/build.py --theme atlas --check --package`。单款包使用各自的版本号，合集包使用 `VERSION`。
 
 在 `src/themes.py` 修改调色板、字体和行宽，在 `src/common.css` 修改通用样式。`src/navigation.css` 管理目录缩进和分支线，`src/reading.css` 提供页眉进度条、任务勾选反馈和窄栏源码表格换行。青芽在自己的样式中实现页边书签及编辑反馈。每款主题的工作区、排版和交互都在 `src/styles/<id>.css` 中单独定义，例如 `src/styles/petal.css` 对应花序。页首图形在 `src/marks.py`。更新源码后重新生成并提交 `themes/`。
 
