@@ -72,31 +72,81 @@ def ocean(dark):
     )
 
 
+def petal_parts(dark) -> tuple[str, str, str]:
+    """Three independent washes, each sharing the flower's centre at (48, 48)."""
+    shell = ("#fff2dd", "#ffb9b8", "#bb4167") if dark else ("#ffe1d5", "#f895a3", "#b42a58")
+    rouge = ("#ffcab0", "#ff7586", "#a12550") if dark else ("#ffb79d", "#ed5d76", "#8a1746")
+    heart = ("#ff9c84", "#d63558", "#80133e") if dark else ("#ff897d", "#c62550", "#711036")
+
+    def wreath(name, paths, petals):
+        # Slightly different fan sizes break up the outline at small icon sizes.
+        copies = "".join(
+            f'<use href="#{name}" transform="rotate({angle}) scale({size})"/>' for angle, size in petals
+        )
+        return f'<defs><g id="{name}">{paths}</g></defs><g transform="translate(48 48)">{copies}</g>'
+
+    outer = gradient("silk", *shell, direction='x1=".24" x2=".68" y2=".86"') + wreath(
+        "fan",
+        """
+        <path fill="url(#silk)" stroke="#c95869" stroke-width=".6"
+          d="M0 0C-8-14-26-21-20-35Q-18-40-12-39Q-9-47-1-43Q7-48 11-40
+          Q24-40 18-24Q13-12 0 0Z"/>
+        <path fill="#fff2d8" opacity=".84"
+          d="M-20-34Q-18-40-12-38Q-8-46-1-42Q7-47 11-39Q20-40 19-30
+          Q16-38 9-36Q4-43-2-39Q-8-41-11-35Q-16-37-20-34Z"/>
+        <path fill="#9c203d" opacity=".27"
+          d="M-12-36Q-8-30-4-17Q-11-30-12-36M7-32Q7-23-3-12Z"/>
+        """,
+        [(-11, 1), (37, 0.94), (84, 1.03), (129, 0.96), (175, 1), (217, 0.94), (260, 1.02), (304, 0.93)],
+    )
+    middle = gradient("rouge", *rouge, direction='x1=".6" x2=".25" y2=".84"') + wreath(
+        "cup",
+        """
+        <path fill="url(#rouge)" stroke="#fff4db" stroke-width=".85"
+          d="M1 1C-2-10-22-12-17-26Q-15-33-8-30Q-4-37 4-32
+          C11-35 18-29 16-22Q14-9 1 1Z"/>
+        <path fill="#ffd5b6"
+          d="M-17-26Q-14-33-8-30Q-4-37 4-32Q15-35 16-23Q13-30 5-28
+          Q-5-29-6-21Q-9-29-17-26Z"/>
+        <path fill="#aa1f44" opacity=".58" d="M-14-25Q-8-27-5-17Q-9-22-14-25M8-24Q3-23 1-12Z"/>
+        """,
+        [(7, 1), (70, 0.91), (127, 0.98), (190, 0.92), (245, 0.99), (306, 0.88)],
+    )
+    core = gradient("carmine", *heart, direction='x2=".28" y2=".76"') + wreath(
+        "curl",
+        """
+        <path fill="url(#carmine)" stroke="#ffddb9" stroke-width="1"
+          d="M-1 2C-9-7-17-11-13-18Q-11-23-5-21Q0-26 5-20Q15-21 11-10L-1 2Z"/>
+        <path fill="#ffb596" d="M-13-15Q-5-24 5-16Q-2-17-7-10Q-7-15-13-15"/>
+        """,
+        [(27, 1), (95, 0.96), (171, 0.9), (239, 1), (310, 0.86)],
+    )
+    gold = wreath(
+        "anther",
+        """
+        <path d="M0 0Q-3-6 0-12" fill="none" stroke="#ffc45a" stroke-width="1.4"/>
+        <ellipse cy="-12" rx="1.7" ry="2.6" fill="#ffe68e"/>
+        """,
+        [
+            (0, 1),
+            (42, 0.78),
+            (82, 0.98),
+            (120, 0.86),
+            (157, 1),
+            (206, 0.8),
+            (243, 1),
+            (284, 0.82),
+            (322, 0.91),
+        ],
+    )
+    gold += (
+        '<circle cx="48" cy="48" r="5" fill="#ffb637"/><circle cx="47" cy="47" r="2.5" fill="#fff5b0"/>'
+    )
+    return outer, middle, core + gold
+
+
 def petal(dark):
-    """Overlapping lobes with a folded lip and a small gold stamen cluster."""
-    outer = ("#ffcbbd", "#ec8595", "#a83760") if dark else ("#ffd4c3", "#f9949b", "#b52955")
-    inner = ("#ffdfc2", "#ff8890", "#b63455") if dark else ("#ffe0bf", "#ff8586", "#c63755")
-    art = gradient("silk", *outer, direction='x1=".25" x2=".65" y2=".92"')
-    art += gradient("coral", *inner, direction='x1=".65" x2=".28" y2=".94"')
-    art += """
-    <defs>
-      <g id="fan">
-        <path fill="url(#silk)" d="M48 51C38 40 19 34 24 16Q27 6 37 9
-          Q42 0 50 6Q61 1 66 12C73 27 62 41 48 51Z"/>
-        <path fill="#fff3df" opacity=".4" d="M27 16Q29 7 38 11Q43 3 50 8Q60 3 65 13
-          Q57 7 51 11Q43 6 40 14Q34 11 27 16"/>
-      </g>
-      <path id="fold" fill="url(#coral)" d="M48 51Q25 42 30 24Q34 16 42 20Q50 11 56 19
-        Q64 17 65 26C65 38 57 46 48 51Z"/>
-      <g id="stamen" fill="#ffdf8a">
-        <path stroke="#ffe6a8" stroke-width="1.5" d="M48 49L49 38"/>
-        <circle cx="49" cy="38" r="2.3"/>
-      </g>
-    </defs>"""
-    for shape, count, angle in [("fan", 7, 9), ("fold", 5, 32), ("stamen", 9, 3)]:
-        for i in range(count):
-            art += f'<use href="#{shape}" transform="rotate({angle + i * 360 / count:.1f} 48 48)"/>'
-    return art + '<circle cx="48" cy="48" r="6" fill="#ffbd56"/>'
+    return "".join(petal_parts(dark))
 
 
 def ink(dark):

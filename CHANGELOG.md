@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.5.0 — 2026-12-26
+
+- Updated Silk Peony only. Trail Atlas stays at 4.4.0 and the other eight themes at 4.3.0.
+- Redrew the peony in three independent layers and added an illustrated two-page launcher for wide panes.
+- Added a per-pane tassel bookmark in the readable margin. Narrow panes retain the header progress line. Reduced motion keeps static artwork.
+- Highlighted the active writing line in Live Preview, distinguished open folders and the current path, and styled headings, callouts, dividers, quotes and tables.
+- Extended the floral details to the command palette, quick switcher, search results, context menus and settings switches.
+
 ## 4.4.0 — 2026-12-20
 
 - Updated Trail Atlas only. The other nine theme folders remain at 4.3.0.

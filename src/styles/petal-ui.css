@@ -1,0 +1,100 @@
+/* Silk Peony · a small printer's flower marks the prompt and enabled switches.
+   Paint behind native controls so icons, checkmarks and hit areas stay intact. */
+@media (forced-colors: none) {
+  .prompt, .menu, .search-result-container.mod-global-search {
+    --nk-gilt: color-mix(in srgb, var(--nk-secondary) 60%, var(--nk-border));
+    --nk-edge: left;
+  }
+  :is(.prompt,.menu,.search-result-container.mod-global-search):dir(rtl) {
+    --nk-edge: right;
+  }
+  .prompt .prompt-input-container,
+  .modal.mod-settings .setting-item-control .checkbox-container:not(.is-disabled) {
+    --nk-petal-floret:
+      radial-gradient(circle, var(--nk-floret-center) 12%, transparent 17%),
+      radial-gradient(ellipse 22% 30% at 50% 30%, var(--nk-floret-ink) 88%, transparent),
+      radial-gradient(ellipse 22% 30% at 50% 70%, var(--nk-floret-ink) 88%, transparent),
+      radial-gradient(ellipse 30% 22% at 30% 50%, var(--nk-floret-ink) 88%, transparent),
+      radial-gradient(ellipse 30% 22% at 70% 50%, var(--nk-floret-ink) 88%, transparent);
+  }
+  .prompt {
+    --prompt-border-color: color-mix(in srgb, var(--nk-accent) 20%, var(--nk-border));
+    --hotkey-background: var(--nk-side);
+    --hotkey-radius: 4px;
+    border-radius: 15px 15px 5px 5px;
+  }
+  .prompt .prompt-input-container {
+    --nk-floret-center: var(--nk-gilt);
+    --nk-floret-ink: var(--nk-accent);
+    --nk-rule-stops: transparent, var(--nk-gilt) 42% 96%, transparent;
+    background-color: var(--nk-side);
+    background-image: var(--nk-petal-floret),
+      linear-gradient(90deg, var(--nk-rule-stops)), linear-gradient(270deg, var(--nk-rule-stops));
+    background-position: center bottom, center bottom, center bottom, center bottom,
+      center bottom, left 4% bottom 4px, right 4% bottom 4px;
+    background-size: 9px 9px, 9px 9px, 9px 9px, 9px 9px, 9px 9px, 44% 1px, 44% 1px;
+    background-repeat: no-repeat;
+  }
+  .prompt input.prompt-input { border-bottom-color: transparent; }
+  .prompt .prompt-instructions { background-color: var(--nk-side); }
+  .prompt .prompt-instruction-command { color: var(--nk-accent); }
+
+  /* Follow the app's selection, including changes made with the arrow keys. */
+  .prompt .prompt-results .suggestion-item,
+  .menu .menu-item:not(.is-warning,.is-label,.is-disabled),
+  .search-result-container.mod-global-search .search-result-file-match {
+    background-image: linear-gradient(var(--nk-gilt), var(--nk-accent));
+    background-position: var(--nk-edge) center;
+    background-size: 2px 0;
+    background-repeat: no-repeat;
+  }
+  .prompt .prompt-results .suggestion-item:is(.is-selected,.mobile-tap,:focus-visible),
+  .menu .menu-item:not(.is-warning,.is-label,.is-disabled):is(.selected,.mobile-tap,:focus-visible),
+  .search-result-container.mod-global-search .search-result-file-match:is(:hover,:focus-within,.mobile-tap) {
+    background-color: var(--nk-hover);
+    background-size: 2px 62%;
+  }
+  .prompt .suggestion-item.is-selected .suggestion-hotkey {
+    color: var(--nk-accent);
+    background-color: var(--nk-raised);
+  }
+  .menu .menu-separator { border-bottom-color: color-mix(in srgb, var(--nk-gilt) 30%, var(--nk-border)); }
+  .prompt .suggestion-highlight,
+  .search-result-container.mod-global-search .search-result-file-matched-text {
+    color: var(--nk-accent);
+    background-color: transparent;
+    text-decoration: underline var(--nk-gilt) 1px;
+    text-underline-offset: .15em;
+  }
+
+  /* The thumb remains the host's own slider. Only the track blooms. */
+  .modal.mod-settings .setting-item-control .checkbox-container:not(.is-disabled) {
+    --nk-floret-ink: var(--nk-bg);
+    --nk-floret-center: var(--nk-accent);
+    --toggle-thumb-color: var(--nk-bg);
+    background-image: var(--nk-petal-floret);
+    background-repeat: no-repeat;
+    background-position: 4px center;
+    background-size: 0 0;
+  }
+  .modal.mod-settings .setting-item-control .checkbox-container.is-enabled:not(.is-disabled) {
+    background-size: 10px 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @keyframes nk-petal-rule {
+    from { background-size: 0 0; }
+    to { background-size: 9px 9px, 9px 9px, 9px 9px, 9px 9px, 9px 9px, 44% 1px, 44% 1px; }
+  }
+  .prompt .prompt-input-container:focus-within {
+    animation: nk-petal-rule .36s cubic-bezier(.2,.74,.25,1);
+  }
+  .prompt .prompt-results .suggestion-item,
+  .menu .menu-item:not(.is-warning,.is-label,.is-disabled),
+  .search-result-container.mod-global-search .search-result-file-match {
+    transition: background-size .19s ease-out, background-color .1s ease;
+  }
+  .modal.mod-settings .setting-item-control .checkbox-container:not(.is-disabled) {
+    transition: background-size .24s cubic-bezier(.24,1.6,.45,1), background-color .15s ease, box-shadow .15s ease;
+  }
+}

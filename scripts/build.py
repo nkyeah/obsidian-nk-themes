@@ -13,7 +13,8 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 sys.path.insert(0, str(SRC))
-from marks import atlas_layers, illustration
+from marks import atlas_layers, illustration, petal_parts, svg_url
+from peony import ornaments
 from themes import COLLECTION, MIN_APP, SANS, VERSION
 
 
@@ -37,13 +38,21 @@ def css(spec):
     sheets = [SRC / "navigation.css"]
     if spec.id != "grove":  # Grove has a vertical bookmark in the punched margin.
         sheets.append(SRC / "reading.css")
+    if spec.id == "petal":
+        blocks.append(ornaments())
+        sheets.append(SRC / "styles" / "petal-ui.css")
     sheets.append(SRC / "styles" / f"{spec.id}.css")
     styles = "\n\n".join(sheet.read_text(encoding="utf8").strip() for sheet in sheets)
     blocks.append("@media screen {\n" + indent(styles, "  ") + "\n}")
     # Some marks deliberately keep the same ink in both schemes.
     for mode in ("dark", "light"):
         art = illustration(spec.id, mode)
-        tiles = f"\n  --nk-atlas-tiles: {atlas_layers(mode)};" if spec.id == "atlas" else ""
+        tiles = ""
+        if spec.id == "atlas":
+            tiles = f"\n  --nk-atlas-tiles: {atlas_layers(mode)};"
+        if spec.id == "petal":
+            layers = reversed(petal_parts(mode == "dark"))
+            tiles = "\n  --nk-corolla: " + ",\n    ".join(svg_url(piece) for piece in layers) + ";"
         blocks.append(
             f"body.theme-{mode} :is(.mod-header, .cm-sizer, .empty-state-container)::before "
             f"{{\n  --nk-cover: {art};{tiles}\n}}"
@@ -98,7 +107,7 @@ def files(spec):
     if spec.id in ("aurora", "ocean", "cyber"):
         versions = {"1.1.0": "1.10.6", **versions}
     stylesheet = css(spec)
-    validate_stylesheet(spec.name, stylesheet, tile_count=8 if spec.id == "atlas" else 0)
+    validate_stylesheet(spec.name, stylesheet, tile_count={"atlas": 8, "petal": 6}.get(spec.id, 0))
     return {
         "theme.css": stylesheet,
         "manifest.json": json.dumps(manifest, indent=2) + "\n",

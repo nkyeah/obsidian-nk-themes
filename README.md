@@ -2,11 +2,11 @@
 
 十款适合日常写作、研究与整理的 Obsidian 主题。每款都有自己的目录层级、笔记版式和动效，支持浅色、深色与离线使用。
 
-[下载拼色 · v4.4.0](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.4.0/atlas-4.4.0.zip)　·　[下载整套 · v4.4.0](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.4.0/NK-Obsidian-Themes-4.4.0.zip)　·　[看 12 秒拼色实机演示](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.4.0/Trail-Atlas-4.4.0.mp4)　·　[单款预览](#预览)　·　[安装](#安装)
+[下载花序 · v4.5.0](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.5.0/petal-4.5.0.zip)　·　[下载整套 · v4.5.0](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.5.0/NK-Obsidian-Themes-4.5.0.zip)　·　[看 14 秒花序演示](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.5.0/Silk-Peony-4.5.0.mp4)　·　[单款预览](#预览)　·　[安装](#安装)
 
-**拼色 4.4**　打开新标签页，四片色块从中央依次展开。宽窗下，四个常用操作与上方的拼片一一对应。指向「打开文件」，右下角的绿色拼片就会放大。其余九款主题保持 v4.3.0。
+**花序 4.5**　牡丹分层绽放，流苏书签标记阅读位置。实时预览里，正在写的段落浮起一层淡胭脂色，二级标题下有一枚花印。只更新花序，拼色保留 4.4.0，其他八款保留 4.3.0。
 
-![拼色新标签页的四色联动](screenshots/atlas-motion.gif)
+![花序页首动效演示](screenshots/petal-motion.gif)
 
 [十款主题动效合集 · v4.3.0](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.3.0/NK-Motion-4.3.0.mp4)　·　[更新记录](CHANGELOG.md)
 
@@ -36,6 +36,10 @@
 
 ### [Trail Atlas · 拼色](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.4.0/atlas-4.4.0.zip)
 
+![拼色新标签页四色联动](screenshots/atlas-motion.gif)
+
+在宽窗新标签页里，指向四个常用操作，上方对应的拼片会放大。[看拼色动效](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.4.0/Trail-Atlas-4.4.0.mp4)
+
 顶层文件夹按蓝、红、黄、绿排列，同一组的子目录图标与选中路径沿用相同的颜色。展开目录时分支线向外延伸，打开笔记时选中条扫过一道微光。
 
 笔记页首的四色拼片依次滑入，悬停标题时轻轻散开。阅读视图里，章节标题下的四色短线会随悬停伸展。勾选任务时，四个彩点从勾选框向外散开。开启系统的「减少动态效果」后，图案和目录配色保留为静态。
@@ -60,15 +64,20 @@
 | --- | --- |
 | ![Abyssal Bloom dark](screenshots/ocean-dark.png) | ![Abyssal Bloom light](screenshots/ocean-light.png) |
 
-### [Silk Peony · 花序](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.3.0/petal-4.3.0.zip)
+### [Silk Peony · 花序](https://github.com/nkyeah/obsidian-nk-themes/releases/download/v4.5.0/petal-4.5.0.zip)
 
-目录以花印、叶芽和菱形区分顶层、子目录与笔记。打开笔记时，牡丹和枝叶在页首先后展开。
+打开笔记时，外瓣、中瓣与金蕊分层展开。窄窗下保留小幅牡丹和可点击的原生控件。开启系统「减少动态效果」后，保留静态花纹，关闭花开和滚动书签。
 
-![花序页首动效演示](screenshots/petal-motion.gif)
+| 操作 | 花序的反馈 |
+| --- | --- |
+| 新建标签页 | 宽窗以双页花笺排版，左页绘牡丹，右页保留原生操作和快捷键。高度不足时优先显示操作。 |
+| 展开目录、切换笔记 | 花印、叶芽、菱形区分父文件夹、子文件夹和笔记。当前路径上的叶芽着色，选中行落下花印。 |
+| 在实时预览里写作 | 普通文字的当前行带浅色底纹和细金边。章节下划线、标签和表头各有独立样式。 |
+| 滚动阅读或编辑 | 开启限制行宽且笔记栏至少 820 px 时，右页边的流苏随本栏滚动。窄栏保留页眉进度线。 |
+| 阅读提示框、表格、引用和分隔线 | 枝叶点缀 `tip` 提示框，表格跟随悬停行，引用和分隔线留出阅读停顿。 |
+| 打开命令面板、快速切换、搜索或设置 | 花印与金线标注输入焦点、键盘选中项、搜索命中和启用的开关。 |
 
-刊头用层叠花瓣、金色花蕊与枝叶围住居中的衬线标题。切换标签页时，下划线从中间展开。展开目录、悬停章节标题或勾选任务时也会有短暂反馈。正文和输入位置保持稳定。
-
-开启页眉后，阅读视图、实时预览和源码模式都能显示滚动进度。没有滚动空间的短笔记不显示进度。开启系统的「减少动态效果」后，花序会保留静态图案，停用进入动画和进度线。
+[实时预览截图](screenshots/petal-editor.png)　·　[新标签页](screenshots/petal-start.png)　·　[命令面板](screenshots/petal-prompt.png)
 
 | 深色 · Dark | 浅色 · Light |
 | --- | --- |
@@ -140,6 +149,7 @@ body { --nk-cover-display: none; }
 
 清单声明的最低版本为 1.10.6。本次实测环境为 Windows、Obsidian 1.15.1 和默认核心插件。
 
+- v4.5.0 花序在五种窗口宽度、两种配色及三种笔记模式下实测 30 组布局，另测四级目录、章节折叠、任务勾选、输入撤销、新标签页操作、双栏书签和减少动态效果。
 - v4.4.0 仅更新拼色。检查了五种窗口宽度下的明暗配色、阅读视图、实时预览与源码模式，共 30 组布局。另测四色按钮联动、四级目录、分栏滚动、任务勾选、编辑撤销与减少动态效果。
 - v4.3.0 在 1240、820、540、390 和 320 px 宽的窗口中检查了十款主题的明暗配色、阅读视图、实时预览和源码模式，共 300 组布局。
 - 四级示例目录在 192 和 300 px 宽的侧栏中分别测试了明暗配色，共 40 组。检查折叠箭头、层级缩进、选中路径和缩放后的行边界。
@@ -157,7 +167,7 @@ python scripts/build.py --check --package
 
 只构建单款时，使用 `python scripts/build.py --theme atlas`，然后运行 `python scripts/build.py --theme atlas --check --package`。单款包使用各自的版本号，合集包使用 `VERSION`。
 
-在 `src/themes.py` 修改调色板、字体和行宽，在 `src/common.css` 修改通用样式。`src/navigation.css` 管理目录缩进和分支线，`src/reading.css` 提供页眉进度条、任务勾选反馈和窄栏源码表格换行。青芽在自己的样式中实现页边书签及编辑反馈。每款主题的工作区、排版和交互都在 `src/styles/<id>.css` 中单独定义，例如 `src/styles/petal.css` 对应花序。页首图形在 `src/marks.py`。更新源码后重新生成并提交 `themes/`。
+在 `src/themes.py` 修改调色板、字体和行宽，在 `src/common.css` 修改通用样式。`src/navigation.css` 管理目录缩进和分支线，`src/reading.css` 提供页眉进度条、任务勾选反馈和窄栏源码表格换行。青芽在自己的样式中实现页边书签及编辑反馈。每款主题的工作区、排版和交互都在 `src/styles/<id>.css` 中单独定义，例如 `src/styles/petal.css` 对应花序。页首图形在 `src/marks.py`，花序的花枝与流苏在 `src/peony.py`，命令面板等控件在 `src/styles/petal-ui.css`。更新源码后重新生成并提交 `themes/`。
 
 构建会检查正文、次要文字和两种强调色与五种基础底色的对比度是否达到 4.5∶1。`--check` 比对生成文件和仓库内容，`--package` 在 `dist/` 输出整套与单款 ZIP。
 
